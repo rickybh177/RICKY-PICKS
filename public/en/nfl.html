@@ -283,7 +283,9 @@ src="https://www.facebook.com/tr?id=1031713479672830&ev=PageView&noscript=1"
   .chip.bet { background: #15803d; } .chip.maybe { background: #1d4ed8; } .chip.skip { background: #b91c1c; }
 
   /* el pick grande */
-  .pk-zone { display: flex; flex-direction: column; gap: 16px; }
+  .pk-zone, .pl-zone { display: flex; flex-direction: column; gap: 16px; }
+  .pl-zone:empty { display: none; }
+  .pl-h { font-size: 1.25rem; line-height: 1.1; font-weight: 800; letter-spacing: -0.02em; color: #0b1e3f; padding-top: 4px; }
   .hero { border-radius: 18px; padding: 16px; display: flex; flex-direction: column; gap: 10px; }
   .hero.bet { background: #ecfdf3; border: 1.5px solid #86efac; }
   .hero.maybe { background: #eff5ff; border: 1.5px solid #a9c8ff; }
@@ -338,7 +340,6 @@ src="https://www.facebook.com/tr?id=1031713479672830&ev=PageView&noscript=1"
   .pk.skip .pb .gp { border: 1.5px dashed #b91c1c; border-right: 0; box-sizing: border-box; background: #fff; }
   .pb-l { font-family: 'JetBrains Mono', monospace; font-size: 0.62rem; color: #475066; border-left: 3px solid #0b1e3f; padding: 0 0 2px 5px; margin-bottom: -5px; white-space: nowrap; box-sizing: border-box; }
   .pb-l.r { border-left: 0; border-right: 3px solid #0b1e3f; padding: 0 5px 2px 0; text-align: right; }
-  .card:not(.open) .extra { display: none; }
   .state-s { font-family: 'JetBrains Mono', monospace; font-size: 0.69rem; color: var(--muted); }
 
   /* los SKIP, cerrados en un renglón */
@@ -353,7 +354,8 @@ src="https://www.facebook.com/tr?id=1031713479672830&ev=PageView&noscript=1"
 
   .allbtn { width: 100%; min-height: 52px; border-radius: 14px; background: #0b1e3f; color: #fff; font-size: 0.94rem; font-weight: 700; transition: background .15s; }
   .allbtn:hover { background: #14306a; }
-  .full { display: flex; flex-direction: column; gap: 12px; }
+  .lessbtn { width: 100%; min-height: 48px; border-radius: 14px; background: var(--g0); border: 1px solid var(--line-2); color: #0b1e3f; font-size: 0.9rem; font-weight: 700; }
+  .full { display: flex; flex-direction: column; gap: 16px; }
   .full[hidden] { display: none; }
   .full .analysis-box, .full .det-rows, .full .dist { margin-top: 0; }
   .played { background: var(--g1); border: 1px solid var(--line); border-radius: 14px; padding: 16px; display: flex; flex-direction: column; align-items: center; gap: 12px; text-align: center; font-weight: 700; font-size: 0.92rem; }
@@ -607,7 +609,7 @@ const T = {
   also: 'Also worth it', worth: 'Worth it', maybeH: 'Priced about right. Your call',
   skipN: n => n + ' not worth it',
   noLineH: 'No line at your book yet', noLine: 'No line posted yet.', expects: 'Model projects',
-  all: 'See all picks', less: 'See less',
+  all: 'See all picks', less: 'See less', players: 'Player picks',
   loadingP: 'Loading player picks…', noConn: 'No connection.', propsErr: 'Couldn\'t run the player picks.',
   propsLock: 'This game\'s player picks come with your plan.', noPlayers: 'No players with enough history.',
   td: 'Scores a touchdown', q: 'Questionable', newTeam: 'New team', analysis: 'What the model sees',
@@ -785,13 +787,10 @@ function playerItems(d) {
   return out;
 }
 
-/* Orden: los picks del partido (equipo) SIEMPRE arriba de los de
-   jugador, para que no se pierdan cuando cargan los jugadores. Dentro
-   de cada grupo: lo que más rebasa su raya; sin raya, lo más probable. */
+/* Orden: primero lo que más rebasa su raya; sin raya, lo más probable. */
 const exc = it => (it.raya != null && it.p != null ? it.p - it.raya : null);
 function sortItems(a) {
   return a.slice().sort((x, y) => {
-    if (!x.player !== !y.player) return x.player ? 1 : -1;
     const ex = exc(x), ey = exc(y);
     if ((ex != null) !== (ey != null)) return ex != null ? -1 : 1;
     return ex != null ? ey - ex : (y.p || 0) - (x.p || 0);
@@ -824,8 +823,8 @@ function barHTML(it, st) {
     : '<i class="f1" style="flex:' + p.toFixed(1) + '"></i><i class="gp" style="flex:' + (r - p).toFixed(1) + '"></i><i class="tk"></i><i style="flex:' + (100 - r).toFixed(1) + '"></i>';
   return lab + '<div class="pb"' + aria + '>' + segs + '</div>';
 }
-function rowHTML(it, st, extra) {
-  return '<div class="pk ' + esc(it.verdict) + (extra ? ' extra' : '') + '">' +
+function rowHTML(it, st) {
+  return '<div class="pk ' + esc(it.verdict) + '">' +
     '<div class="pk-t"><span class="pk-n">' + (it.dir ? arrow(it.dir) : '') + '<span>' + esc(it.title) + '</span></span>' +
     (it.p != null ? '<span class="pk-p">' + Math.round(it.p * 100) + '%</span>' : '') + '</div>' +
     barHTML(it, st) + (it.note ? '<small class="pk-note">' + esc(it.note) + '</small>' : '') + '</div>';
@@ -840,9 +839,8 @@ function avatar(it) {
   if (it.team) return '<img class="pg-av" src="' + esc(it.team.logo) + '" alt="" loading="lazy" onerror="this.style.visibility=\'hidden\'">';
   return '<span class="pg-av pts" aria-hidden="true">PTS</span>';
 }
-/* Lista de un veredicto, agrupada por jugador. `limit` = cuántos
-   renglones se ven con la tarjeta cerrada; los demás llevan .extra. */
-function listHTML(items, st, limit) {
+/* Lista de un veredicto, agrupada por jugador. */
+function listHTML(items, st) {
   const groups = [], by = new Map();
   sortItems(items).forEach(it => {
     const k = it.player ? 'p' + it.player.id : it.id;
@@ -850,15 +848,13 @@ function listHTML(items, st, limit) {
     if (!gp) { gp = { it, rows: [] }; by.set(k, gp); groups.push(gp); }
     gp.rows.push(it);
   });
-  let n = 0;
   return groups.map(gp => {
-    const first = n;
-    const rows = gp.rows.map(it => rowHTML(it, st, limit != null && n++ >= limit)).join('');
+    const rows = gp.rows.map(it => rowHTML(it, st)).join('');
     const pl = gp.it.player;
     const lab = pl ? '<span class="pg-l">' + esc(pl.name) + ' <small>' + esc(pl.pos) + ' · ' + esc(pl.team) + '</small>' +
       (pl.questionable ? '<span class="badge wx">' + T.q + '</span>' : '') +
       (pl.team_changed ? '<span class="badge neutral">' + T.newTeam + '</span>' : '') + '</span>' : '';
-    return '<div class="pg' + (limit != null && first >= limit ? ' extra' : '') + '">' + avatar(gp.it) + '<div class="pg-b">' + lab + rows + '</div></div>';
+    return '<div class="pg">' + avatar(gp.it) + '<div class="pg-b">' + lab + rows + '</div></div>';
   }).join('');
 }
 
@@ -887,37 +883,41 @@ function heroHTML(it) {
     '<h2>' + esc(it.hero) + '</h2>' + scaleHTML(it.scale) + '<span class="why">' + esc(why) + '</span></div>';
 }
 
-/* Todo lo que cambia cuando llegan los picks de jugador. */
-function zoneHTML(st) {
-  const team = teamItems(st.g);
-  if (!team.length) return '';
-  const hero = pickHero(team);
-  const all = team.filter(x => x !== hero).concat(st.props ? playerItems(st.props) : []);
-  const of = v => all.filter(x => x.verdict === v);
+/* PICK / MAYBE / SKIP de una lista de picks, cada uno con su barra. */
+function sectionsHTML(items, betTitle) {
+  const of = v => items.filter(x => x.verdict === v);
   const mark = { done: false }; // "lo que necesitas" solo sobre la primera raya
   const bets = of('bet'), maybes = of('maybe'), skips = of('skip'), lect = of('lectura');
-  let h = heroHTML(hero);
-  if (st.loading) h += '<div class="state-s">' + T.loadingP + '</div>';
-  else if (st.err) h += '<div class="state-s">' + esc(st.err) + '</div>';
-  if (bets.length) h += '<div class="sec"><div class="sec-h bet"><span class="chip bet">' + VCHIP.bet + '</span>' + (hero && hero.verdict === 'bet' ? T.also : T.worth) + '</div>' + listHTML(bets, mark, 3) + '</div>';
-  if (maybes.length) h += '<div class="sec"><div class="sec-h maybe"><span class="chip maybe">' + VCHIP.maybe + '</span>' + T.maybeH + '</div>' + listHTML(maybes, mark, 2) + '</div>';
+  let h = '';
+  if (bets.length) h += '<div class="sec"><div class="sec-h bet"><span class="chip bet">' + VCHIP.bet + '</span>' + betTitle + '</div>' + listHTML(bets, mark) + '</div>';
+  if (maybes.length) h += '<div class="sec"><div class="sec-h maybe"><span class="chip maybe">' + VCHIP.maybe + '</span>' + T.maybeH + '</div>' + listHTML(maybes, mark) + '</div>';
   if (skips.length || lect.length) {
     h += '<details class="skips"><summary><span class="chip skip">' + VCHIP.skip + '</span><span>' + (skips.length ? T.skipN(skips.length) : T.noLineH) + '</span>' +
       '<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#b91c1c" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"></path></svg></summary>' +
-      '<div class="skips-b">' + listHTML(skips, mark, null) +
-      (lect.length ? (skips.length ? '<div class="skips-h">' + T.noLineH + '</div>' : '') + listHTML(lect, mark, null) : '') + '</div></details>';
+      '<div class="skips-b">' + listHTML(skips, mark) +
+      (lect.length ? (skips.length ? '<div class="skips-h">' + T.noLineH + '</div>' : '') + listHTML(lect, mark) : '') + '</div></details>';
   }
   return h;
 }
+/* Los picks del partido: el grande y los demás de equipo. Se pintan
+   una vez y NO se mueven al abrir la tarjeta ni al cargar jugadores. */
+function zoneHTML(g) {
+  const team = teamItems(g);
+  if (!team.length) return '';
+  const hero = pickHero(team);
+  return heroHTML(hero) + sectionsHTML(team.filter(x => x !== hero), hero && hero.verdict === 'bet' ? T.also : T.worth);
+}
+/* Los picks de jugador: van DEBAJO del botón, en su propio bloque. */
+function playersHTML(st) {
+  if (st.loading) return '<div class="state-s">' + T.loadingP + '</div>';
+  if (st.err) return '<div class="state-s">' + esc(st.err) + '</div>';
+  if (!st.props) return '';
+  return '<div class="pl-h">' + T.players + '</div>' + sectionsHTML(playerItems(st.props), T.worth);
+}
 function redraw(id) {
   const st = CARDS.get(id), card = document.getElementById('g-' + id);
-  const zone = card && card.querySelector('.pk-zone');
-  if (!st || !zone) return;
-  const sk = zone.querySelector('details.skips');
-  const wasOpen = !!(sk && sk.open);
-  zone.innerHTML = zoneHTML(st);
-  const sk2 = zone.querySelector('details.skips');
-  if (sk2 && wasOpen) sk2.open = true;
+  const zone = card && card.querySelector('.pl-zone');
+  if (st && zone) zone.innerHTML = playersHTML(st);
 }
 
 function gameCard(g, i, isFree) {
@@ -932,13 +932,14 @@ function gameCard(g, i, isFree) {
     ? '<div class="played"><div>' + T.playedT + '</div>' +
       '<a href="/en/checkout.html?plan=nfl_mensual">' + T.unlock + '<span data-precio="largo"></span></a></div>'
     : '';
-  const zone = zoneHTML(st);
+  const zone = zoneHTML(g);
   return '<div class="card" id="g-' + esc(g.id) + '" style="--i:' + i + '">' +
     (isFree ? '<span class="freeflag">' + T.freeFlag(currentST === 1, g.state === 'post') + '</span>' : '') +
     metaRow(g) + teamsHTML(g) +
     '<div class="pk-zone">' + zone + '</div>' + playedNote +
     (zone ? '<button type="button" class="allbtn" data-game="' + esc(g.id) + '" aria-expanded="false">' + T.all + '</button>' +
-      '<div class="full" hidden>' + analysis + moreDetails(g) + '</div>' : analysis) +
+      '<div class="full" hidden><div class="pl-zone"></div>' + analysis + moreDetails(g) +
+      '<button type="button" class="lessbtn" data-game="' + esc(g.id) + '">' + T.less + '</button></div>' : analysis) +
   '</div>';
 }
 
@@ -991,8 +992,9 @@ const DET_NOTE = '<div class="det-note">Where no odds are posted, the verdict ru
 
 /* ---- picks de jugador: bajo demanda (cuestan momios), por juego ----
    Se piden cuando el cliente toca "Ver todos los picks" — igual que
-   antes se pedían al abrir "Props de jugador" — y se mezclan en las
-   mismas listas PICK / MAYBE / SKIP de la tarjeta. */
+   antes se pedían al abrir "Props de jugador" — y salen en su propio
+   bloque DEBAJO del botón, con las mismas listas PICK / MAYBE / SKIP.
+   Los picks del partido se quedan arriba, sin moverse. */
 async function fetchProps(st) {
   const q = new URLSearchParams({ game: st.g.id, st: currentST, week: currentWeek });
   if (T.lang) q.set('lang', T.lang);
@@ -1010,7 +1012,6 @@ async function toggleCard(id) {
   const st = CARDS.get(id), card = document.getElementById('g-' + id);
   if (!st || !card) return;
   st.open = !st.open;
-  card.classList.toggle('open', st.open);
   const full = card.querySelector('.full'), btn = card.querySelector('.allbtn');
   if (full) full.hidden = !st.open;
   if (btn) { btn.textContent = st.open ? T.less : T.all; btn.setAttribute('aria-expanded', String(st.open)); }
@@ -1022,8 +1023,15 @@ async function toggleCard(id) {
   }
 }
 $('games').addEventListener('click', e => {
-  const b = e.target.closest && e.target.closest('.allbtn');
-  if (b) toggleCard(b.dataset.game);
+  const b = e.target.closest && e.target.closest('.allbtn, .lessbtn');
+  if (!b) return;
+  toggleCard(b.dataset.game);
+  /* "Ver menos" está al final de la lista: al cerrar, regresar a los
+     picks del partido en vez de dejar al cliente perdido más abajo. */
+  if (b.classList.contains('lessbtn')) {
+    const top = document.querySelector('#g-' + CSS.escape(b.dataset.game) + ' .allbtn');
+    if (top) top.scrollIntoView({ block: 'center' });
+  }
 });
 
 function distChart(m, g) {
