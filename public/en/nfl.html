@@ -245,6 +245,142 @@ src="https://www.facebook.com/tr?id=1031713479672830&ev=PageView&noscript=1"
      así en todo el sitio — si cambia el color, cambia aquí y en ningún
      otro lado. */
   .logo .tip { color: var(--blue); }
+
+  /* ============================================================
+     Tarjeta de partido nueva (23-dic-2026): un pick grande con su
+     porqué, luego PICK / MAYBE con barra contra la raya, los SKIP
+     cerrados y un solo botón para abrir todo. El objetivo del dueño:
+     que de un vistazo se sepa qué meter y por qué.
+     ============================================================ */
+  body { background: var(--g1); }
+  .games { gap: 14px; }
+  .card { background: var(--g0); border-radius: 22px; padding: 18px; display: flex; flex-direction: column; gap: 16px; }
+  .card-meta { margin: 0; justify-content: space-between; font-size: 0.69rem; letter-spacing: 0.08em; color: var(--muted); }
+  .card-meta .bdg { display: flex; flex-wrap: wrap; gap: 6px; }
+  .badge { border-radius: 999px; padding: 4px 9px; font-size: 0.62rem; letter-spacing: 0.06em; }
+  .badge.wx { background: #fef3c7; color: #92400e; }
+  .freeflag { align-self: flex-start; margin: 0; border-radius: 999px; padding: 4px 10px; background: #15803d; }
+
+  .legend { background: var(--g0); border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; display: flex; align-items: center; gap: 14px; font-size: 0.82rem; line-height: 1.35; color: #475066; }
+  .legend b { color: var(--text); }
+  .legend .pb { width: 76px; flex-shrink: 0; }
+
+  /* equipos en un renglón + quién gana según el modelo */
+  .tmw { display: flex; flex-direction: column; gap: 8px; }
+  .tms { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+  .tm { display: flex; align-items: center; gap: 9px; min-width: 0; }
+  .tm img { width: 34px; height: 34px; object-fit: contain; flex-shrink: 0; }
+  .tm-nm { font-size: 1.06rem; font-weight: 700; letter-spacing: -0.01em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+  .tm-n { font-family: 'JetBrains Mono', monospace; font-size: 0.94rem; font-weight: 700; color: #0b1e3f; font-variant-numeric: tabular-nums; }
+  .tm.r .tm-n { color: var(--blue-deep); }
+  .tm-r { font-family: 'JetBrains Mono', monospace; font-size: 0.69rem; color: var(--muted); white-space: nowrap; }
+  .tm-bar { display: flex; gap: 3px; height: 8px; }
+  .tm-bar i { display: block; border-radius: 4px; background: #0b1e3f; min-width: 4px; }
+  .tm-bar i.h { background: var(--blue); }
+
+  /* chips sólidos: se leen de lejos */
+  .chip { font-family: 'JetBrains Mono', monospace; font-size: 0.69rem; font-weight: 700; letter-spacing: 0.1em; color: #fff; border-radius: 999px; padding: 5px 11px; white-space: nowrap; }
+  .chip.bet { background: #15803d; } .chip.maybe { background: #1d4ed8; } .chip.skip { background: #b91c1c; }
+
+  /* el pick grande */
+  .pk-zone { display: flex; flex-direction: column; gap: 16px; }
+  .hero { border-radius: 18px; padding: 16px; display: flex; flex-direction: column; gap: 10px; }
+  .hero.bet { background: #ecfdf3; border: 1.5px solid #86efac; }
+  .hero.maybe { background: #eff5ff; border: 1.5px solid #a9c8ff; }
+  .hero.none { background: var(--g1); border: 1.5px solid var(--line); }
+  .hero-h { display: flex; align-items: center; gap: 9px; flex-wrap: wrap; }
+  .hero-k { font-family: 'JetBrains Mono', monospace; font-size: 0.69rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #15803d; }
+  .hero.maybe .hero-k { color: #1e40af; } .hero.none .hero-k { color: var(--muted); }
+  .hero h2 { font-size: 1.85rem; line-height: 1.05; font-weight: 800; letter-spacing: -0.02em; color: #0b1e3f; text-wrap: balance; }
+  .hero .why { font-size: 0.82rem; font-weight: 600; color: #166534; }
+  .hero.maybe .why { color: #1e40af; } .hero.none .why { color: var(--muted); font-weight: 500; }
+  .sc { display: flex; flex-direction: column; margin-top: 2px; }
+  .sc-l { font-family: 'JetBrains Mono', monospace; font-size: 0.69rem; color: #0b1e3f; border-left: 2px solid #0b1e3f; padding: 0 0 5px 6px; white-space: nowrap; box-sizing: border-box; }
+  .sc-l.r { border-left: 0; border-right: 2px solid #0b1e3f; padding: 0 6px 5px 0; text-align: right; }
+  .sc-l.m { font-weight: 700; color: #15803d; border-color: #15803d; padding-top: 5px; padding-bottom: 0; }
+  .hero.maybe .sc-l.m { color: #1d4ed8; border-color: #1d4ed8; }
+  .sc-t { display: flex; height: 10px; background: #c9f2d8; border-radius: 5px; overflow: hidden; }
+  .sc-t i { display: block; height: 100%; } .sc-t i.on { background: #15803d; }
+  .hero.maybe .sc-t { background: #d5e4ff; } .hero.maybe .sc-t i.on { background: #1d4ed8; }
+
+  /* listas PICK / MAYBE */
+  .sec { display: flex; flex-direction: column; gap: 14px; }
+  .sec ~ .sec { border-top: 1px solid var(--line); padding-top: 16px; }
+  .sec-h { display: flex; align-items: center; gap: 9px; font-size: 0.88rem; font-weight: 700; }
+  .sec-h.bet { color: #166534; } .sec-h.maybe { color: #1e40af; }
+  .pg { display: flex; gap: 12px; }
+  .pg-av { width: 40px; height: 40px; border-radius: 50%; flex-shrink: 0; object-fit: contain; }
+  span.pg-av { position: relative; overflow: hidden; background: #e7ebf1; color: #0b1e3f; font-size: 0.88rem; font-weight: 800; display: flex; align-items: center; justify-content: center; }
+  span.pg-av.pts { font-family: 'JetBrains Mono', monospace; font-size: 0.62rem; font-weight: 700; letter-spacing: 0.04em; }
+  span.pg-av img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; background: #e7ebf1; }
+  .pg-b { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 10px; justify-content: center; }
+  .pg-l { font-size: 0.82rem; font-weight: 700; color: #475066; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 7px; }
+  .pg-l small { font-family: 'JetBrains Mono', monospace; font-size: 0.62rem; font-weight: 500; letter-spacing: 0.06em; color: var(--muted); }
+  .pk { display: flex; flex-direction: column; gap: 5px; }
+  .pk-t { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+  .pk-n { display: flex; align-items: center; gap: 6px; font-size: 0.94rem; font-weight: 700; letter-spacing: -0.01em; min-width: 0; }
+  .pk-n svg { flex-shrink: 0; }
+  .pk-p { font-family: 'JetBrains Mono', monospace; font-size: 0.94rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .pk.bet .pk-p, .pk.bet .pk-n svg { color: #15803d; }
+  .pk.maybe .pk-p, .pk.maybe .pk-n svg { color: #1d4ed8; }
+  .pk.skip .pk-p, .pk.skip .pk-n svg { color: #b91c1c; }
+  .pk.skip .pk-n, .pk.lectura .pk-n { color: #475066; }
+  .pk.lectura .pk-p, .pk.lectura .pk-n svg { color: var(--muted); }
+  .pk-note { font-size: 0.75rem; color: var(--muted); }
+  /* la barra: qué tan seguido pasa; la raya: lo que se necesita */
+  .pb { display: flex; height: 12px; background: #eef1f6; border-radius: 6px; overflow: hidden; }
+  .pb i { display: block; height: 100%; }
+  .pb .tk { flex: 0 0 3px; background: #0b1e3f; }
+  .pb .f1 { background: #86efac; } .pb .f2 { background: #15803d; }
+  .pk.maybe .pb .f1 { background: #a9c8ff; } .pk.maybe .pb .f2 { background: #1d4ed8; }
+  .pk.skip .pb .f1, .pk.skip .pb .f2 { background: #f3a5a5; }
+  .pk.lectura .pb .f1, .pk.lectura .pb .f2 { background: #c3cad6; }
+  .pk.skip .pb .gp { border: 1.5px dashed #b91c1c; border-right: 0; box-sizing: border-box; background: #fff; }
+  .pb-l { font-family: 'JetBrains Mono', monospace; font-size: 0.62rem; color: #475066; border-left: 3px solid #0b1e3f; padding: 0 0 2px 5px; margin-bottom: -5px; white-space: nowrap; box-sizing: border-box; }
+  .pb-l.r { border-left: 0; border-right: 3px solid #0b1e3f; padding: 0 5px 2px 0; text-align: right; }
+  .card:not(.open) .extra { display: none; }
+  .state-s { font-family: 'JetBrains Mono', monospace; font-size: 0.69rem; color: var(--muted); }
+
+  /* los SKIP, cerrados en un renglón */
+  details.skips { background: #fdf1f1; border-radius: 14px; }
+  details.skips summary { list-style: none; cursor: pointer; min-height: 52px; padding: 10px 14px; display: flex; align-items: center; gap: 12px; font-size: 0.94rem; font-weight: 700; user-select: none; }
+  details.skips summary::-webkit-details-marker { display: none; }
+  details.skips summary svg { margin-left: auto; flex-shrink: 0; transition: transform .2s; }
+  details.skips[open] summary svg { transform: rotate(180deg); }
+  .skips-b { padding: 6px 14px 16px; display: flex; flex-direction: column; gap: 14px; }
+  .skips-b .pb { background: #fff; }
+  .skips-h { font-family: 'JetBrains Mono', monospace; font-size: 0.62rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); border-top: 1px solid #f3d3d3; padding-top: 12px; }
+
+  .allbtn { width: 100%; min-height: 52px; border-radius: 14px; background: #0b1e3f; color: #fff; font-size: 0.94rem; font-weight: 700; transition: background .15s; }
+  .allbtn:hover { background: #14306a; }
+  .full { display: flex; flex-direction: column; gap: 12px; }
+  .full[hidden] { display: none; }
+  .full .analysis-box, .full .det-rows, .full .dist { margin-top: 0; }
+  .played { background: var(--g1); border: 1px solid var(--line); border-radius: 14px; padding: 16px; display: flex; flex-direction: column; align-items: center; gap: 12px; text-align: center; font-weight: 700; font-size: 0.92rem; }
+
+  /* partidos bloqueados (invitado): se ve que hay pick, no cuál */
+  .more-h { padding: 10px 6px 0; display: flex; flex-direction: column; gap: 6px; }
+  .more-h h2 { font-size: 1.6rem; line-height: 1.1; font-weight: 800; letter-spacing: -0.02em; color: #0b1e3f; }
+  .more-h p { font-size: 0.88rem; line-height: 1.4; color: #475066; }
+  .lz { position: relative; border-radius: 16px; overflow: hidden; }
+  .lz-b { filter: blur(5px); display: flex; flex-direction: column; gap: 14px; padding: 4px; pointer-events: none; user-select: none; }
+  .lz-b .fh { background: #ecfdf3; border: 1.5px solid #86efac; border-radius: 16px; padding: 14px; display: flex; flex-direction: column; gap: 10px; }
+  .lz-b .fr { display: flex; justify-content: space-between; align-items: center; gap: 9px; }
+  .lz-b b { display: block; border-radius: 5px; }
+  .lz-c { position: absolute; inset: 0; background: rgba(255,255,255,0.6); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; padding: 0 10px; text-align: center; }
+  .lz-k { width: 44px; height: 44px; border-radius: 12px; background: #fff; border: 1px solid var(--line-2); display: flex; align-items: center; justify-content: center; color: #0b1e3f; }
+  .lz-t { font-size: 1.06rem; line-height: 1.2; font-weight: 800; color: #0b1e3f; text-wrap: balance; }
+  .lz-c a, .played a { width: 100%; max-width: 420px; min-height: 50px; border-radius: 14px; background: var(--blue-deep); color: #fff; font-size: 0.94rem; font-weight: 800; text-decoration: none; display: flex; align-items: center; justify-content: center; padding: 8px 12px; }
+  .plans-banner a.founder { background: var(--blue-deep); }
+
+  @media (max-width: 420px) {
+    .tm { gap: 7px; }
+    .tm img { width: 30px; height: 30px; }
+    .tm-nm { font-size: 0.94rem; }
+    .tm-n { font-size: 0.84rem; }
+    .hero h2 { font-size: 1.7rem; }
+  }
+  @media (prefers-reduced-motion: reduce) { details.skips summary svg, .allbtn { transition: none; } }
 </style>
 <script src="/en/barras.js"></script>
 <script src="/en/props-valor.js"></script>
@@ -305,9 +441,9 @@ src="https://www.facebook.com/tr?id=1031713479672830&ev=PageView&noscript=1"
 
 <div class="plans-banner" id="plansBanner">
   <div class="wrap">
-    <div class="txt">Here for the free pick… or the full week?<small>NFL only for $19.99 a month, any three models for $34.99, or every model for $49.99. Cancel anytime.</small></div>
+    <div class="txt">Here for the free pick or the full week?<small>One model, any three, or all of them. Cancel anytime.</small></div>
     <div class="acts">
-      <a class="day" href="/en/checkout.html?plan=nfl_mensual">NFL only $19.99/mo</a>
+      <a class="day" href="/en/checkout.html?plan=nfl_mensual">NFL only<span data-precio="corto"></span></a>
       <a class="founder" href="/en/producto.html?m=nfl">See plans</a>
     </div>
   </div>
@@ -428,89 +564,378 @@ function renderWeek(wk) {
     if (fa !== fb) return fb - fa;
     return new Date(a.date) - new Date(b.date);
   });
-  $('games').innerHTML = sorted.map((g, i) =>
-    g.locked ? lockedCard(g, i) : gameCard(g, i, guest && g.id === wk.featured_id)
-  ).join('');
+  CARDS.clear();
+  const nLocked = sorted.filter(g => g.locked).length;
+  const anyOpen = nLocked < sorted.length;
+  let html = anyOpen ? LEGEND : '', headed = false;
+  sorted.forEach((g, i) => {
+    if (!g.locked) { html += gameCard(g, i, guest && g.id === wk.featured_id); return; }
+    if (!headed) { headed = true; html += '<div class="more-h"><h2>' + T.moreH + '</h2><p>' + T.moreP(nLocked, anyOpen) + '</p></div>'; }
+    html += lockedCard(g, i);
+  });
+  $('games').innerHTML = html;
+  hidratarPrecio();
 }
 
-/* Tarjeta censurada: se ve el partido y la hora, nunca los veredictos. */
+/* ============================================================
+   Tarjeta de partido (23-dic-2026). Cada pick, sea de equipo o de
+   jugador, se convierte al mismo formato para pintarse igual:
+
+     { id, verdict, p, raya, title, dir, team | player | (juego) }
+
+   - p    = qué tan seguido pasa, según el modelo.
+   - raya = lo que se necesita para que convenga: la probabilidad que
+            cobra la casa en su precio. Sin precio publicado no hay
+            raya y la barra va sola.
+   El veredicto NUNCA se decide aquí cuando el servidor ya lo mandó:
+   solo se dibuja.
+   ============================================================ */
+const T = {
+  lang: 'en', loc: 'en-US', tz: undefined,
+  legend: 'If the bar <b>clears the line</b>, your book is overpaying.',
+  best: 'Best of the game', closest: 'Closest call of the game',
+  noPickK: 'No pick in this game', noPickT: 'Your book is underpaying across the board. Let it go.',
+  over: 'Over', under: 'Under',
+  ptsGame: 'points in the game', ptsH1: 'points in the 1st half', ptsOf: n => n + ' points',
+  wins: n => n + ' to win', winsH1: n => n + ' to win the 1st half',
+  heroTotal: (o, l) => (o ? 'Over ' : 'Under ') + l + ' points',
+  heroH1: (o, l) => '1st half: ' + (o ? 'over ' : 'under ') + l + ' points',
+  heroTT: (n, o, l) => n + ': ' + (o ? 'over ' : 'under ') + l + ' points',
+  house: 'Your book', line: 'Line', need: 'You need', model: 'Model', needL: 'what you need',
+  passes: n => 'Hits ' + n + ' times out of 100.',
+  paysMore: 'Your book is overpaying.', even: 'Priced about right. Your call.', noPrice: 'No price yet: compare it with your book.',
+  also: 'Also worth it', worth: 'Worth it', maybeH: 'Priced about right. Your call',
+  skipN: n => n + ' not worth it',
+  noLineH: 'No line at your book yet', noLine: 'No line posted yet.', expects: 'Model projects',
+  all: 'See all picks', less: 'See less',
+  loadingP: 'Loading player picks…', noConn: 'No connection.', propsErr: 'Couldn\'t run the player picks.',
+  propsLock: 'This game\'s player picks come with your plan.', noPlayers: 'No players with enough history.',
+  td: 'Scores a touchdown', q: 'Questionable', newTeam: 'New team', analysis: 'What the model sees',
+  lockT: 'This game\'s picks come with your plan', unlock: 'Unlock the week',
+  price: p => (p.price_usd == null ? null : { largo: '$' + p.price_usd + '/mo', corto: '$' + p.price_usd + '/mo' }),
+  moreH: 'More games this week',
+  moreP: (n, arriba) => (arriba ? 'Your free pick is up top. ' : '') + (n === 1 ? 'This one opens with your plan.' : 'These ' + n + ' open with your plan.'),
+  freeFlag: (pre, played) => 'Free pick of the ' + (pre ? 'preseason' : 'week') + (played ? ' · already played' : ''),
+  playedT: 'This week\'s free pick has already been played. The rest of the week\'s games are still live in the full model.',
+  pre: 'Preseason', live: 'Live', final: 'Final', neutral: 'Neutral site',
+  barAria: (p, r) => 'Hits ' + p + ' times out of 100.' + (r == null ? '' : ' You need ' + r + '.'),
+  winAria: (a, pa, h, ph) => 'The model gives ' + a + ' ' + pa + ' and ' + h + ' ' + ph,
+};
+const CARDS = new Map(); // id del juego -> { g, isFree, open, props, loading, err }
+const IMP110 = 110 / 210;
+const imp = a => { const n = Number(a); if (a == null || !isFinite(n) || n === 0) return null; return n > 0 ? 100 / (n + 100) : -n / (-n + 100); };
+const sg = v => (v > 0 ? '+' : '') + v;
+const ICO = {
+  up: 'M12 19V5M5 12l7-7 7 7', down: 'M12 5v14M5 12l7 7 7-7',
+  lock: '<rect x="5" y="11" width="14" height="10" rx="2"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4"></path>',
+};
+function arrow(dir) {
+  return '<svg role="img" aria-label="' + (dir === 'up' ? T.over : T.under) + '" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="' + ICO[dir] + '"></path></svg>';
+}
+const LEGEND = '<div class="legend"><div class="pb" aria-hidden="true"><i class="f1" style="flex:50"></i><i class="tk"></i><i class="f2" style="flex:30"></i><i style="flex:20"></i></div><span>' + T.legend + '</span></div>';
+
+/* Tarjeta censurada: se ve el partido y la hora, nunca los picks. Lo
+   que hay detrás del candado es relleno fijo, no datos del juego. */
+const FAKE = (function () {
+  const fila = (a, b, c1, c2) =>
+    '<div><div class="fr" style="margin-bottom:6px"><b style="width:' + a + '%;height:14px;background:#14181e"></b><b style="width:34px;height:14px;background:' + c2 + '"></b></div>' +
+    '<div class="pb"><i style="flex:' + b + ';background:' + c1 + '"></i><i style="flex:14;background:' + c2 + '"></i><i style="flex:' + (86 - b) + '"></i></div></div>';
+  return '<div class="fh"><div class="fr" style="justify-content:flex-start"><b style="width:52px;height:22px;border-radius:999px;background:#15803d"></b><b style="width:130px;height:11px;background:#15803d"></b></div>' +
+    '<b style="width:84%;height:26px;background:#0b1e3f"></b>' +
+    '<div class="sc-t"><i style="flex:43"></i><i class="on" style="flex:14"></i><i style="flex:43"></i></div></div>' +
+    fila(62, 52, '#86efac', '#15803d') + fila(48, 44, '#86efac', '#15803d') + fila(34, 50, '#a9c8ff', '#1d4ed8');
+})();
 function lockedCard(g, i) {
-  const fake = ['Spread', 'Total', 'Moneyline', 'Player props']
-    .map(l => '<div class="vrow"><span class="vl">' + l + '</span><span class="vchip maybe">····</span></div>').join('');
-  return '<div class="card" style="--i:' + i + '">' +
-    metaRow(g) + teamRows(g) +
-    '<div class="locked-zone">' +
-      '<div class="verdicts locked-rows">' + fake + '</div>' +
-      '<div class="lock-cta">' +
-        '<div class="lk">🔒</div>' +
-        '<div class="t">This game\'s verdicts come with your plan</div>' +
-        '<a href="/en/checkout.html?plan=nfl_mensual">Unlock the week — $19.99/mo</a>' +
+  return '<div class="card locked" style="--i:' + i + '">' +
+    metaRow(g) + teamsHTML(g, true) +
+    '<div class="lz"><div class="lz-b" aria-hidden="true">' + FAKE + '</div>' +
+      '<div class="lz-c">' +
+        '<span class="lz-k" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">' + ICO.lock + '</svg></span>' +
+        '<div class="lz-t">' + T.lockT + '</div>' +
+        '<a href="/en/checkout.html?plan=nfl_mensual">' + T.unlock + '<span data-precio="largo"></span></a>' +
       '</div>' +
     '</div>' +
   '</div>';
 }
 
+/* El precio nunca va escrito a mano: sale del catálogo público. Si el
+   catálogo no responde, el botón queda sin precio. */
+let _precio = null;
+function precioNFL() {
+  if (!_precio) _precio = fetch('/api/plans-public').then(r => (r.ok ? r.json() : null))
+    .then(d => { const p = d && d.plans && d.plans.nfl_mensual; return p ? T.price(p, d) : null; }).catch(() => null);
+  return _precio;
+}
+function hidratarPrecio() {
+  precioNFL().then(px => {
+    if (!px) return;
+    document.querySelectorAll('[data-precio]').forEach(e => { e.textContent = e.dataset.precio === 'corto' ? '\u00a0' + px.corto : '\u00a0· ' + px.largo; });
+  });
+}
+
 function metaRow(g) {
   const d = new Date(g.date);
-  const day = d.toLocaleDateString('en-US', { weekday: 'short', day: 'numeric', month: 'short' }).replace(/\./g, '').toUpperCase();
-  const time = d.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' });
+  const day = d.toLocaleDateString(T.loc, { weekday: 'short', day: 'numeric', month: 'short', timeZone: T.tz }).replace(/\./g, '').toUpperCase();
+  const time = d.toLocaleTimeString(T.loc, { hour: 'numeric', minute: '2-digit', timeZone: T.tz }).replace(/\./g, '').toUpperCase();
   const live = g.state === 'in', final = g.state === 'post';
   let badges = '';
-  if (currentST === 1) badges += '<span class="badge neutral">Preseason</span>';
-  if (live) badges += '<span class="badge live">Live</span>';
-  if (final) badges += '<span class="badge final">Final</span>';
-  if (g.neutral) badges += '<span class="badge neutral">Neutral site</span>';
+  if (currentST === 1) badges += '<span class="badge neutral">' + T.pre + '</span>';
+  if (live) badges += '<span class="badge live">' + T.live + '</span>';
+  if (final) badges += '<span class="badge final">' + T.final + '</span>';
+  if (g.neutral) badges += '<span class="badge neutral">' + T.neutral + '</span>';
   if (g.weather && g.weather.notes && g.weather.notes.length) badges += '<span class="badge wx">' + esc(g.weather.notes.join(' · ')) + '</span>';
-  return '<div class="card-meta"><span>' + day + ' · ' + time.toUpperCase() + '</span><span class="sep">·</span>' +
-    '<span>' + esc((g.venue || '').toUpperCase()) + '</span><span style="flex:1"></span>' + badges + '</div>';
+  return '<div class="card-meta"><span>' + day + ' · ' + time + '</span>' + (badges ? '<span class="bdg">' + badges + '</span>' : '') + '</div>';
 }
 
-function teamRows(g) {
-  const final = g.state !== 'pre' && g.score;
-  const row = (t, score, sub) =>
-    '<div class="team-row">' +
-    '<img src="' + esc(t.logo) + '" alt="" loading="lazy" onerror="this.style.visibility=\'hidden\'">' +
-    '<div class="team-name">' + esc(t.name) + '<span class="rec2">' + esc(t.record || '') + '</span>' +
-    (sub ? '<span class="sub">' + esc(sub) + '</span>' : '') + '</div>' +
-    '<div class="team-score">' + (final && score != null ? score : '') + '</div>' +
-    '</div>';
-  const rest = g.rest || {};
-  return row(g.away, final ? g.score.away : null, rest.away) + row(g.home, final ? g.score.home : null, rest.home);
+/* Equipos en un renglón. Abierto: el % de ganar del modelo y su barra.
+   Bloqueado: solo el récord (el % es parte de lo que se paga). Con el
+   juego empezado, el marcador va en lugar del %. */
+function teamsHTML(g, locked) {
+  const ml = !locked && g.markets && g.markets.moneyline;
+  const fin = g.state !== 'pre' && g.score;
+  const side = (t, k, right) => {
+    const num = fin && g.score[k] != null ? '<b class="tm-n">' + esc(g.score[k]) + '</b>'
+      : ml && ml[k] != null ? '<b class="tm-n">' + pct(ml[k]) + '</b>'
+      : t.record ? '<span class="tm-r">' + esc(t.record) + '</span>' : '';
+    const logo = '<img src="' + esc(t.logo) + '" alt="" loading="lazy" onerror="this.style.visibility=\'hidden\'">';
+    const nm = '<span class="tm-nm">' + esc(t.name) + '</span>';
+    return '<div class="tm' + (right ? ' r' : '') + '">' + (right ? num + nm + logo : logo + nm + num) + '</div>';
+  };
+  const bar = ml && ml.away != null && ml.home != null
+    ? '<div class="tm-bar" role="img" aria-label="' + esc(T.winAria(g.away.name, pct(ml.away), g.home.name, pct(ml.home))) + '">' +
+      '<i style="flex:' + Math.max(ml.away, 0.01).toFixed(3) + '"></i><i class="h" style="flex:' + Math.max(ml.home, 0.01).toFixed(3) + '"></i></div>'
+    : '';
+  return '<div class="tmw"><div class="tms">' + side(g.away, 'away') + side(g.home, 'home', true) + '</div>' + bar + '</div>';
 }
 
-/* barras de un vistazo: modelo vs. dónde está el dinero (public/barras.js) */
-function barras(g) {
-  const m = g.markets, mo = m && m.market_odds;
-  return window.barrasPartido ? barrasPartido([g.away.abbr, g.home.abbr],
-    m && m.moneyline && [m.moneyline.away, m.moneyline.home],
-    mo && [mo.ml_away, mo.ml_home]) : '';
+/* ---- los picks de equipo de un juego, en el formato común ---- */
+function teamItems(g) {
+  const m = g.markets;
+  if (!m) return [];
+  const mo = m.market_odds || {};
+  const sv = k => (g.verdicts || []).find(x => x.market === k) || null;
+  const out = [];
+  const push = o => { if (o.p != null && isFinite(o.p) && o.verdict) out.push(o); };
+  const vto = sv('total');
+  if (vto && m.total && m.total.over != null) {
+    const over = m.total.over >= 0.5, hay = mo.total != null;
+    push({ id: 'total', verdict: vto.verdict, dir: over ? 'up' : 'down', p: over ? m.total.over : 1 - m.total.over,
+      raya: hay ? (imp(over ? mo.total_over : mo.total_under) || IMP110) : null,
+      title: m.total.line + ' ' + T.ptsGame, hero: T.heroTotal(over, m.total.line),
+      scale: { house: m.total.line, model: m.total.model_total, hl: hay ? T.house : T.line, min: 8 } });
+  }
+  const vsp = sv('spread');
+  if (vsp && m.spread && m.spread.home_cover != null && m.spread.line != null) {
+    const home = m.spread.home_cover >= 0.5, hay = mo.spread != null;
+    const team = home ? g.home : g.away;
+    const line = home ? m.spread.line : -m.spread.line;
+    const fair = m.spread.fair_line == null ? null : (home ? m.spread.fair_line : -m.spread.fair_line);
+    push({ id: 'spread', verdict: vsp.verdict, team, p: home ? m.spread.home_cover : 1 - m.spread.home_cover,
+      raya: hay ? (imp(home ? mo.spread_home : mo.spread_away) || IMP110) : null,
+      title: team.name + ' ' + sg(line), hero: team.name + ' ' + sg(line),
+      scale: fair == null ? null : { house: line, model: fair, hl: hay ? T.house : T.line, fmt: sg, min: 8 } });
+  }
+  const vml = sv('moneyline');
+  if (vml && m.moneyline && m.moneyline.home != null) {
+    const home = m.moneyline.home >= 0.5;
+    const team = home ? g.home : g.away;
+    const p = home ? m.moneyline.home : 1 - m.moneyline.home;
+    const r = imp(home ? mo.ml_home : mo.ml_away);
+    push({ id: 'ml', verdict: vml.verdict, team, p, raya: r, title: T.wins(team.name), hero: T.wins(team.name),
+      scale: r == null ? null : { house: Math.round(r * 100), model: Math.round(p * 100), hl: T.need, fmt: v => v + '%', min: 30 } });
+  }
+  const fh = m.first_half, vh1 = sv('h1_total');
+  if (vh1 && fh && fh.over != null) {
+    const over = fh.over >= 0.5;
+    push({ id: 'h1', verdict: vh1.verdict, dir: over ? 'up' : 'down', p: over ? fh.over : 1 - fh.over, raya: null,
+      title: fh.total_line + ' ' + T.ptsH1, hero: T.heroH1(over, fh.total_line),
+      scale: { house: fh.total_line, model: fh.model_total, hl: T.line, min: 6 } });
+  }
+  /* Sin momio publicado: probabilidad del modelo contra una barra (las
+     mismas barras de la tabla "Todos los mercados"). */
+  ['home', 'away'].forEach(k => {
+    const tt = m.team_totals && m.team_totals[k];
+    if (!tt || tt.over == null) return;
+    const over = tt.over >= 0.5, p = over ? tt.over : 1 - tt.over;
+    push({ id: 'tt_' + k, verdict: barV(p, 0.60, 0.55), team: g[k], dir: over ? 'up' : 'down', p, raya: null,
+      title: tt.line + ' ' + T.ptsOf(g[k].name), hero: T.heroTT(g[k].name, over, tt.line),
+      scale: { house: tt.line, model: tt.mean, hl: T.line, min: 6 } });
+  });
+  if (fh && fh.home_win != null) {
+    const home = fh.home_win >= 0.5, p = home ? fh.home_win : 1 - fh.home_win;
+    const team = home ? g.home : g.away;
+    push({ id: 'h1w', verdict: barV(p, 0.62, 0.56), team, p, raya: null, title: T.winsH1(team.name), hero: T.winsH1(team.name), scale: null });
+  }
+  return out;
+}
+
+/* ---- los picks de jugador (lo que devuelve /api/nfl-props) ---- */
+const lowerFirst = s => (/^[A-ZÁÉÍÓÚ][a-záéíóúñ]/.test(s || '') ? s.charAt(0).toLowerCase() + s.slice(1) : (s || ''));
+function playerItems(d) {
+  const out = [];
+  (d.players || []).forEach(pl => (pl.markets || []).forEach(mk => {
+    const it = { id: 'p' + pl.id + '_' + mk.key, player: pl, verdict: mk.verdict || 'lectura',
+      p: mk.p != null ? mk.p : null, raya: mk.line && mk.line.price != null ? imp(mk.line.price) : null };
+    if (mk.key === 'anytime_td') it.title = T.td;
+    else if (mk.line && mk.line.point != null) { it.dir = mk.side === 'under' ? 'down' : 'up'; it.title = mk.line.point + ' ' + lowerFirst(mk.label); }
+    else it.title = mk.label || '';
+    if (!mk.line) it.note = (mk.key !== 'anytime_td' && mk.model && mk.model.mu != null ? T.expects + ' ' + mk.model.mu + '. ' : '') + T.noLine;
+    out.push(it);
+  }));
+  return out;
+}
+
+/* Orden: primero lo que más rebasa su raya; sin raya, lo más probable. */
+const exc = it => (it.raya != null && it.p != null ? it.p - it.raya : null);
+function sortItems(a) {
+  return a.slice().sort((x, y) => {
+    const ex = exc(x), ey = exc(y);
+    if ((ex != null) !== (ey != null)) return ex != null ? -1 : 1;
+    return ex != null ? ey - ex : (y.p || 0) - (x.p || 0);
+  });
+}
+/* El pick grande sale SOLO de los mercados de equipo: así es el mismo
+   antes y después de cargar los de jugador. */
+function pickHero(items) {
+  for (const v of ['bet', 'maybe']) {
+    const c = sortItems(items.filter(i => i.verdict === v));
+    if (c.length) return c[0];
+  }
+  return null;
+}
+
+const cl = v => Math.max(0, Math.min(100, v));
+function barHTML(it, st) {
+  if (it.p == null) return '';
+  const p = cl(it.p * 100), r = it.raya != null ? cl(it.raya * 100) : null;
+  const aria = ' role="img" aria-label="' + esc(T.barAria(Math.round(p), r == null ? null : Math.round(r))) + '"';
+  if (r == null) return '<div class="pb"' + aria + '><i class="f2" style="flex:' + p.toFixed(1) + '"></i><i style="flex:' + (100 - p).toFixed(1) + '"></i></div>';
+  let lab = '';
+  if (st && !st.done) {
+    st.done = true;
+    lab = r <= 55 ? '<div class="pb-l" style="margin-left:calc(' + r.toFixed(1) + '% - 3px)">' + T.needL + '</div>'
+      : '<div class="pb-l r" style="width:' + r.toFixed(1) + '%">' + T.needL + '</div>';
+  }
+  const segs = p >= r
+    ? '<i class="f1" style="flex:' + r.toFixed(1) + '"></i><i class="tk"></i><i class="f2" style="flex:' + (p - r).toFixed(1) + '"></i><i style="flex:' + (100 - p).toFixed(1) + '"></i>'
+    : '<i class="f1" style="flex:' + p.toFixed(1) + '"></i><i class="gp" style="flex:' + (r - p).toFixed(1) + '"></i><i class="tk"></i><i style="flex:' + (100 - r).toFixed(1) + '"></i>';
+  return lab + '<div class="pb"' + aria + '>' + segs + '</div>';
+}
+function rowHTML(it, st, extra) {
+  return '<div class="pk ' + esc(it.verdict) + (extra ? ' extra' : '') + '">' +
+    '<div class="pk-t"><span class="pk-n">' + (it.dir ? arrow(it.dir) : '') + '<span>' + esc(it.title) + '</span></span>' +
+    (it.p != null ? '<span class="pk-p">' + Math.round(it.p * 100) + '%</span>' : '') + '</div>' +
+    barHTML(it, st) + (it.note ? '<small class="pk-note">' + esc(it.note) + '</small>' : '') + '</div>';
+}
+function avatar(it) {
+  if (it.player) {
+    const ini = String(it.player.name || '').split(/\s+/).filter(Boolean).map(w => w.charAt(0)).filter(c => /[A-Za-zÁÉÍÓÚÑ]/.test(c));
+    const txt = ((ini[0] || '') + (ini.length > 1 ? ini[ini.length - 1] : '')).toUpperCase();
+    return '<span class="pg-av" aria-hidden="true">' + esc(txt) +
+      (/^\d+$/.test(String(it.player.id)) ? '<img src="https://a.espncdn.com/i/headshots/nfl/players/full/' + it.player.id + '.png" alt="" loading="lazy" onerror="this.remove()">' : '') + '</span>';
+  }
+  if (it.team) return '<img class="pg-av" src="' + esc(it.team.logo) + '" alt="" loading="lazy" onerror="this.style.visibility=\'hidden\'">';
+  return '<span class="pg-av pts" aria-hidden="true">PTS</span>';
+}
+/* Lista de un veredicto, agrupada por jugador. `limit` = cuántos
+   renglones se ven con la tarjeta cerrada; los demás llevan .extra. */
+function listHTML(items, st, limit) {
+  const groups = [], by = new Map();
+  sortItems(items).forEach(it => {
+    const k = it.player ? 'p' + it.player.id : it.id;
+    let gp = by.get(k);
+    if (!gp) { gp = { it, rows: [] }; by.set(k, gp); groups.push(gp); }
+    gp.rows.push(it);
+  });
+  let n = 0;
+  return groups.map(gp => {
+    const first = n;
+    const rows = gp.rows.map(it => rowHTML(it, st, limit != null && n++ >= limit)).join('');
+    const pl = gp.it.player;
+    const lab = pl ? '<span class="pg-l">' + esc(pl.name) + ' <small>' + esc(pl.pos) + ' · ' + esc(pl.team) + '</small>' +
+      (pl.questionable ? '<span class="badge wx">' + T.q + '</span>' : '') +
+      (pl.team_changed ? '<span class="badge neutral">' + T.newTeam + '</span>' : '') + '</span>' : '';
+    return '<div class="pg' + (limit != null && first >= limit ? ' extra' : '') + '">' + avatar(gp.it) + '<div class="pg-b">' + lab + rows + '</div></div>';
+  }).join('');
+}
+
+/* El dibujo del pick grande: dónde puso la raya la casa y dónde cae
+   el modelo, en la misma regla. */
+function scaleHTML(sc) {
+  if (!sc || sc.house == null || sc.model == null || !isFinite(sc.house) || !isFinite(sc.model)) return '';
+  const fmt = sc.fmt || (v => String(v));
+  const d = sc.model - sc.house, R = Math.max(sc.min || 8, Math.abs(d) * 2);
+  const ph = 50 - (d / 2) / R * 50, pm = 50 + (d / 2) / R * 50;
+  const lo = Math.min(ph, pm), hi = Math.max(ph, pm);
+  const lab = (pos, txt, c) => pos <= 60
+    ? '<div class="sc-l ' + c + '" style="margin-left:' + pos.toFixed(1) + '%">' + esc(txt) + '</div>'
+    : '<div class="sc-l r ' + c + '" style="width:' + pos.toFixed(1) + '%">' + esc(txt) + '</div>';
+  const th = sc.hl + ' ' + fmt(sc.house), tm = T.model + ' ' + fmt(sc.model);
+  return '<div class="sc" role="img" aria-label="' + esc(th + '. ' + tm + '.') + '">' + lab(ph, th, 'h') +
+    '<div class="sc-t"><i style="flex:' + lo.toFixed(1) + '"></i><i class="on" style="flex:' + Math.max(hi - lo, 1).toFixed(1) + '"></i><i style="flex:' + (100 - hi).toFixed(1) + '"></i></div>' +
+    lab(pm, tm, 'm') + '</div>';
+}
+function heroHTML(it) {
+  if (!it) return '<div class="hero none"><div class="hero-h"><span class="hero-k">' + T.noPickK + '</span></div><p class="why">' + T.noPickT + '</p></div>';
+  const v = it.verdict;
+  const why = T.passes(Math.round(it.p * 100)) + ' ' + (it.raya == null ? T.noPrice : v === 'bet' ? T.paysMore : T.even);
+  return '<div class="hero ' + v + '">' +
+    '<div class="hero-h"><span class="chip ' + v + '">' + VCHIP[v] + '</span><span class="hero-k">' + (v === 'bet' ? T.best : T.closest) + '</span></div>' +
+    '<h2>' + esc(it.hero) + '</h2>' + scaleHTML(it.scale) + '<span class="why">' + esc(why) + '</span></div>';
+}
+
+/* Todo lo que cambia cuando llegan los picks de jugador. */
+function zoneHTML(st) {
+  const team = teamItems(st.g);
+  if (!team.length) return '';
+  const hero = pickHero(team);
+  const all = team.filter(x => x !== hero).concat(st.props ? playerItems(st.props) : []);
+  const of = v => all.filter(x => x.verdict === v);
+  const mark = { done: false }; // "lo que necesitas" solo sobre la primera raya
+  const bets = of('bet'), maybes = of('maybe'), skips = of('skip'), lect = of('lectura');
+  let h = heroHTML(hero);
+  if (st.loading) h += '<div class="state-s">' + T.loadingP + '</div>';
+  else if (st.err) h += '<div class="state-s">' + esc(st.err) + '</div>';
+  if (bets.length) h += '<div class="sec"><div class="sec-h bet"><span class="chip bet">' + VCHIP.bet + '</span>' + (hero && hero.verdict === 'bet' ? T.also : T.worth) + '</div>' + listHTML(bets, mark, 3) + '</div>';
+  if (maybes.length) h += '<div class="sec"><div class="sec-h maybe"><span class="chip maybe">' + VCHIP.maybe + '</span>' + T.maybeH + '</div>' + listHTML(maybes, mark, 2) + '</div>';
+  if (skips.length || lect.length) {
+    h += '<details class="skips"><summary><span class="chip skip">' + VCHIP.skip + '</span><span>' + (skips.length ? T.skipN(skips.length) : T.noLineH) + '</span>' +
+      '<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#b91c1c" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"></path></svg></summary>' +
+      '<div class="skips-b">' + listHTML(skips, mark, null) +
+      (lect.length ? (skips.length ? '<div class="skips-h">' + T.noLineH + '</div>' : '') + listHTML(lect, mark, null) : '') + '</div></details>';
+  }
+  return h;
+}
+function redraw(id) {
+  const st = CARDS.get(id), card = document.getElementById('g-' + id);
+  const zone = card && card.querySelector('.pk-zone');
+  if (!st || !zone) return;
+  const sk = zone.querySelector('details.skips');
+  const wasOpen = !!(sk && sk.open);
+  zone.innerHTML = zoneHTML(st);
+  const sk2 = zone.querySelector('details.skips');
+  if (sk2 && wasOpen) sk2.open = true;
 }
 
 function gameCard(g, i, isFree) {
-  const verdicts = (g.verdicts || []).map(v =>
-    '<div class="vrow ' + esc(v.verdict) + '">' +
-    '<span class="vl">' + esc(v.label) +
-    '<small>' + esc(v.line_txt || '') + ' · ' + pct1(v.prob) + (v.edge != null ? ' · edge ' + (v.edge >= 0 ? '+' : '') + (v.edge * 100).toFixed(1) + '%' : '') + '</small></span>' +
-    '<span class="vchip ' + esc(v.verdict) + '">' + VCHIP[v.verdict] + '</span>' +
-    '</div>'
-  ).join('');
+  const st = { g, isFree, open: false, props: null, loading: false, err: null, noProps: false };
+  CARDS.set(String(g.id), st);
   const analysis = g.analysis
-    ? '<div class="analysis-box"><div class="a-lbl">What the model sees</div>' + esc(g.analysis) + '</div>'
+    ? '<div class="analysis-box"><div class="a-lbl">' + T.analysis + '</div>' + esc(g.analysis) + '</div>'
     : '';
   /* el pick gratis ya se jugó: decirlo de frente y mandar al modelo
      completo, donde vive el resto de la semana */
   const playedNote = (isFree && g.state === 'post')
-    ? '<div class="lock-cta" style="margin-top:12px">' +
-        '<div class="lk">✅</div>' +
-        '<div class="t">This week\'s free pick has already been played. The rest of the week\'s games are still live in the full model.</div>' +
-        '<a href="/en/checkout.html?plan=nfl_mensual">Unlock the week — $19.99/mo</a>' +
-      '</div>'
+    ? '<div class="played"><div>' + T.playedT + '</div>' +
+      '<a href="/en/checkout.html?plan=nfl_mensual">' + T.unlock + '<span data-precio="largo"></span></a></div>'
     : '';
-  return '<div class="card" style="--i:' + i + '">' +
-    (isFree ? '<span class="freeflag">Free pick of the ' + (currentST === 1 ? 'preseason' : 'week') + (g.state === 'post' ? ' · already played' : '') + '</span>' : '') +
-    metaRow(g) + teamRows(g) + barras(g) +
-    '<div class="verdicts">' + verdicts + '</div>' +
-    playedNote + analysis + moreDetails(g) +
+  const zone = zoneHTML(st);
+  return '<div class="card" id="g-' + esc(g.id) + '" style="--i:' + i + '">' +
+    (isFree ? '<span class="freeflag">' + T.freeFlag(currentST === 1, g.state === 'post') + '</span>' : '') +
+    metaRow(g) + teamsHTML(g) +
+    '<div class="pk-zone">' + zone + '</div>' + playedNote +
+    (zone ? '<button type="button" class="allbtn" data-game="' + esc(g.id) + '" aria-expanded="false">' + T.all + '</button>' +
+      '<div class="full" hidden>' + analysis + moreDetails(g) + '</div>' : analysis) +
   '</div>';
 }
 
@@ -550,8 +975,7 @@ function moreDetails(g) {
     det(g.away.name + ' team total (O/U ' + m.team_totals.away.line + ')', 'Over ' + pct1(m.team_totals.away.over) + ' · projected ' + m.team_totals.away.mean + ' · model: ' + tta[1], tta[0]) +
     det('1st half: ' + g.home.name + ' to win', pct1(m.first_half.home_win) + ' · model: ' + esc(h1side), barV(h1p, 0.62, 0.56)) +
     det('1st half: total O/U ' + m.first_half.total_line, 'Over ' + pct1(m.first_half.over) + ' · projected ' + m.first_half.model_total + ' · model: ' + h1t[0], vh1 ? vh1.verdict : barV(h1t[1], 0.58, 0.54));
-  return '<details class="more"><summary>All markets and props</summary>' +
-    '<div class="det-rows">' + rows + DET_NOTE + '</div>' + propsBlock(g) + distChart(m, g) + '</details>';
+  return '<div class="det-rows">' + rows + DET_NOTE + '</div>' + distChart(m, g);
 }
 /* Veredicto en cada fila de la tabla completa. Donde el servidor ya
    calculó uno con momio publicado se usa ese; donde no hay precio, la
@@ -562,62 +986,42 @@ const chipV = v => (v ? '<span class="vchip ' + v + '">' + VCHIP[v] + '</span>' 
 function det(l, v, verdict) { return '<div class="det-row"><span class="dl">' + l + '</span><span class="dv"><span>' + v + '</span>' + chipV(verdict) + '</span></div>'; }
 const DET_NOTE = '<div class="det-note">Where no odds are posted, the verdict runs on the model\'s probability: compare it with what your book is paying.</div>';
 
-/* ---- props de jugador: bajo demanda (cuestan momios), por juego ---- */
-function propsBlock(g) {
-  if (!g.env || g.state === 'post') return '';
-  return '<details class="props" data-game="' + esc(g.id) + '">' +
-    '<summary>Player props — yards, receptions, TDs</summary>' +
-    '<div class="props-body"><div class="props-state">Loading projections and prop odds…</div></div>' +
-    '</details>';
-}
-const PCHIP = { bet: 'PICK', maybe: 'MAYBE', skip: 'SKIP', lectura: 'LEAN' };
-async function loadProps(det) {
-  if (det.dataset.loaded) return;
-  det.dataset.loaded = '1';
-  const body = det.querySelector('.props-body');
-  const q = new URLSearchParams({ game: det.dataset.game, st: currentST, week: currentWeek, lang: 'en' });
+/* ---- picks de jugador: bajo demanda (cuestan momios), por juego ----
+   Se piden cuando el cliente toca "Ver todos los picks" — igual que
+   antes se pedían al abrir "Props de jugador" — y se mezclan en las
+   mismas listas PICK / MAYBE / SKIP de la tarjeta. */
+async function fetchProps(st) {
+  const q = new URLSearchParams({ game: st.g.id, st: currentST, week: currentWeek });
+  if (T.lang) q.set('lang', T.lang);
   const headers = await authHeader();
   let res;
   try { res = await fetch('/api/nfl-props?' + q.toString(), { headers }); }
-  catch (e) { body.innerHTML = '<div class="props-state">No connection.</div>'; det.dataset.loaded = ''; return; }
-  if (res.status === 403) { body.innerHTML = '<div class="props-state">🔒 This game\'s props come with your plan.</div>'; return; }
-  if (!res.ok) { body.innerHTML = '<div class="props-state">Couldn\'t run the props.</div>'; det.dataset.loaded = ''; return; }
+  catch (e) { st.err = T.noConn; return; }
+  if (res.status === 403) { st.err = T.propsLock; st.noProps = true; return; }
+  if (!res.ok) { st.err = T.propsErr; return; }
   const d = await res.json();
-  if (!d.players || !d.players.length) { body.innerHTML = '<div class="props-state">' + esc(d.note || 'No players with enough history.') + '</div>'; return; }
-  const POS = { QB: 0, RB: 1, WR: 2, TE: 3 };
-  const list = d.players.slice().sort((a, b) => (a.side === 'away' ? 0 : 1) - (b.side === 'away' ? 0 : 1) || POS[a.pos] - POS[b.pos]);
-  let html = '<div class="props-meta">Real game logs for every player · prop odds from ' + (d.odds_books || 0) + ' books · ' + d.with_lines + ' markets with a line</div>';
-  for (const p of list) {
-    html += '<div class="player"><div class="player-h">' + esc(p.name) + ' <span class="pp">' + esc(p.pos) + ' · ' + esc(p.team) + '</span>' +
-      (p.questionable ? ' <span class="badge wx">Questionable</span>' : '') +
-      (p.team_changed ? ' <span class="badge neutral">New team</span>' : '') + '</div>';
-    /* Bajo el nombre del jugador: el mercado con su nombre exacto y su
-       línea (como sale en la casa) y debajo la probabilidad y si vale
-       la pena por lo que paga la casa (props-valor.js, 28-oct-2026). La
-       proyección (mu ± sd) y el momio se quitaron a propósito — eran
-       cuatro números por renglón y la gente no sabía cuál era el pick. */
-    for (const mk of p.markets) {
-      const v = mk.verdict || 'lectura';
-      const partes = [];
-      if (mk.line) {
-        [propProb(mk.p), propValor(mk)].forEach(t => { if (t) partes.push(t); });
-      } else {
-        if (mk.key === 'anytime_td') { if (mk.p != null) partes.push(propProb(mk.p)); }
-        else if (mk.model && mk.model.mu != null) partes.push('Model projects ' + mk.model.mu);
-        partes.push('No line posted yet');
-      }
-      html += '<div class="prow ' + esc(v) + '"><span class="pl">' + esc(propTitulo(mk)) +
-        '<small>' + partes.map(t => '<span>' + esc(t) + '</span>').join('') + '</small></span>' +
-        '<span class="vchip ' + esc(v) + '">' + PCHIP[v] + '</span></div>';
-    }
-    html += '</div>';
-  }
-  body.innerHTML = html;
+  if (!d.players || !d.players.length) { st.err = d.note || T.noPlayers; st.noProps = true; return; }
+  st.props = d;
 }
-document.addEventListener('toggle', e => {
-  const t = e.target;
-  if (t && t.matches && t.matches('details.props') && t.open) loadProps(t);
-}, true);
+async function toggleCard(id) {
+  const st = CARDS.get(id), card = document.getElementById('g-' + id);
+  if (!st || !card) return;
+  st.open = !st.open;
+  card.classList.toggle('open', st.open);
+  const full = card.querySelector('.full'), btn = card.querySelector('.allbtn');
+  if (full) full.hidden = !st.open;
+  if (btn) { btn.textContent = st.open ? T.less : T.all; btn.setAttribute('aria-expanded', String(st.open)); }
+  if (st.open && !st.props && !st.loading && !st.noProps && st.g.env && st.g.state !== 'post') {
+    st.loading = true; st.err = null; redraw(id);
+    await fetchProps(st);
+    st.loading = false;
+    if (CARDS.get(id) === st) redraw(id); // la semana pudo cambiar mientras llegaba
+  }
+}
+$('games').addEventListener('click', e => {
+  const b = e.target.closest && e.target.closest('.allbtn');
+  if (b) toggleCard(b.dataset.game);
+});
 
 function distChart(m, g) {
   const d = m.margin_dist || [];
@@ -687,6 +1091,7 @@ $('nextWeek').addEventListener('click', () => {
 });
 $('refreshBtn').addEventListener('click', () => load(currentWeek, true, currentST));
 
+hidratarPrecio();
 load(null);
 </script>
 
