@@ -1455,7 +1455,7 @@ async function renderSession(session){
      compra sigue (le agrega lo demás) y el servidor conserva esos
      pases tal cual — se le avisa abajo. */
   const want = productsOf(planId);
-  const cubiertos = want.filter(p => _entRows.some(r => (TOP[p]||[]).includes(r.plan)));
+  const cubiertos = want.filter(p => _entRows.some(r => r.plan === 'todo_permanente' || (TOP[p]||[]).includes(r.plan)));
   const covered = ent && !buyingCombo && !esUpgradeMensual && cubiertos.length === want.length;
   if(ent && !esUpgradeMensual && !esRegreso && (ent.plan === planId || covered)){
     authStep.style.display='none'; payStep.style.display='none'; entitledStep.style.display='block';

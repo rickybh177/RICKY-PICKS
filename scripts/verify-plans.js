@@ -131,6 +131,7 @@ const ok = msg => console.log('  ✓ ' + msg);
       ['epl_permanente',   400, 'epl_mensual',    true],
       ['nfl_temporada',    20,  'combo_mensual',  true],  // starts_at: el reloj arranca en el kickoff
       ['combo_permanente', 400, 'mlb_mensual',    true],
+      ['todo_permanente',  400, 'todo_mensual',   true],
       ['mx_mensual',       5,   'mx_apertura',    false], // upgrade: la temporada sí pisa al mensual
       ['mlb_mensual',      1,   'mlb_mensual',    false], // renovación: el mismo plan se refresca
       ['mlb_temporada',    140, 'mlb_mensual',    false], // le quedan 10 días: el mensual da más
@@ -144,6 +145,12 @@ const ok = msg => console.log('  ✓ ' + msg);
       const txt = `tiene ${tiene} (hace ${dias} d) y compra ${compra} → ${got ? 'se conserva' : 'se pisa'}`;
       if (got === esperado) ok(txt); else fail(txt + ` (esperaba que ${esperado ? 'se conservara' : 'se pisara'})`);
     }
+  }
+
+  {
+    const { ALL_MODELS: todos } = require('../lib/plans');
+    const faltan = todos.filter(m => !PLANS.todo_permanente.products.includes(m));
+    if (!faltan.length) ok('todo_permanente trae todos los modelos'); else fail('a todo_permanente le falta: ' + faltan.join(', '));
   }
 
   console.log('\n=== 1c. Plan "a elegir" (tres_mensual): elección, cobertura y cancelaciones ===');

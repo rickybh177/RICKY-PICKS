@@ -1,6 +1,6 @@
 /* POST /api/redeem  { code }
    Canjea un código de acceso (gratis) o valida un código de descuento. */
-const { getUserFromToken, grantEntitlement } = require('../lib/supabaseAdmin');
+const { getUserFromToken, grantEntitlement, getAdmin } = require('../lib/supabaseAdmin');
 const { DISCOUNTS, priceWith, labelWith } = require('../lib/discounts');
 const { PLANS, montoDe } = require('../lib/plans');
 
@@ -33,7 +33,21 @@ const CODES = {
   'COMBOMES': 'combo_fundador', // pago por transferencia: MLB + Liga MX por 30 días (sin suscripción; expira solo)
   'SAUTOP': 'combo_permanente', // acceso permanente MLB + Liga MX (código de soporte)
   'FULLMOD': 'full_mes', // TODOS los modelos por 30 días, sin cobro (expira solo)
+  'DANI': 'todo_permanente', // TODOS los modelos de por vida; solo sirve para UNA cuenta (ver UNA_CUENTA)
 };
+
+/* Códigos que solo puede usar una cuenta: la primera que lo canjea se lo
+   queda. DANI es corto, fácil de adivinar y regala todo para siempre, así
+   que no puede quedar abierto como los demás. Se sabe si ya se usó porque
+   existe una fila de su plan en otra cuenta; por eso cada código de esta
+   lista necesita su propio plan. */
+const UNA_CUENTA = ['DANI'];
+async function usadoPorOtro(plan, userId) {
+  const { data, error } = await getAdmin().from('entitlements')
+    .select('user_id').eq('plan', plan).neq('user_id', userId).limit(1);
+  if (error) throw error;
+  return !!(data && data.length);
+}
 
 function bearer(req) {
   const h = req.headers.authorization || '';
@@ -86,6 +100,10 @@ module.exports = async function handler(req, res) {
 
     const user = await getUserFromToken(bearer(req));
     if (!user) return res.status(401).json({ error: 'Inicia sesión para canjear un código.' });
+
+    if (UNA_CUENTA.includes(code) && await usadoPorOtro(plan, user.id)) {
+      return res.status(400).json({ error: 'Código inválido o expirado.' });
+    }
 
     await grantEntitlement(user.id, plan);
     return res.status(200).json({ ok: true, type: 'access', plan });
