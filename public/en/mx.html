@@ -1,0 +1,909 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Meta Pixel Code -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '1031713479672830');
+fbq('track', 'PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none"
+src="https://www.facebook.com/tr?id=1031713479672830&ev=PageView&noscript=1"
+/></noscript>
+<!-- End Meta Pixel Code -->
+<script src="/meta-purchase.js"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="canonical" href="https://dattip.com/en/mx.html">
+<link rel="alternate" hreflang="es" href="https://dattip.com/mx.html">
+<link rel="alternate" hreflang="en" href="https://dattip.com/en/mx.html">
+<link rel="alternate" hreflang="x-default" href="https://dattip.com/mx.html">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="description" content="Apertura 2026, match by match: 3-way moneyline, double chance, total goals and both teams to score, with a verdict against the real odds.">
+<meta property="og:site_name" content="Dattip">
+<meta property="og:title" content="Liga MX Model — Dattip · Apertura 2026, score by score">
+<meta property="og:description" content="Apertura 2026, match by match: 3-way moneyline, double chance, total goals and both teams to score, with a verdict against the real odds.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://dattip.com/en/mx.html">
+<meta property="og:image" content="https://dattip.com/og-dattip.png">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://dattip.com/og-dattip.png">
+<title>Liga MX Model — Dattip · Apertura 2026, score by score</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+  :root {
+    --g0: #ffffff; --g1: #f5f7fa; --g2: #eef2f7;
+    --line: #e7ebf1; --line-2: #d8dfe9;
+    --text: #14181e; --muted: #667084; --faint: #8a93a3;
+    --blue: #2f7bff; --blue-deep: #1d4ed8; --blue-tint: rgba(47,123,255,0.08);
+    --bet: #16a34a; --bet-bg: rgba(22,163,74,0.1);
+    --maybe: #2f7bff; --maybe-bg: rgba(47,123,255,0.08);
+    --skip: #dc2626; --skip-bg: rgba(220,38,38,0.08);
+    --beta: #7c3aed; --beta-bg: rgba(124,58,237,0.09);
+    --alt: #b8922e; --alt-bg: rgba(229,185,74,0.12);
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { background: var(--g0); color: var(--text); font-family: 'Inter Tight', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; line-height: 1.55; -webkit-font-smoothing: antialiased; font-size: 16px; }
+  .mono { font-family: 'JetBrains Mono', ui-monospace, Menlo, monospace; font-variant-numeric: tabular-nums; }
+  .wrap { max-width: 820px; margin: 0 auto; padding: 0 18px; }
+  button { font: inherit; color: inherit; background: none; border: none; cursor: pointer; }
+  a { color: var(--blue); }
+
+  nav { position: sticky; top: 0; z-index: 40; background: rgba(255,255,255,0.82); backdrop-filter: blur(16px) saturate(1.4); -webkit-backdrop-filter: blur(16px) saturate(1.4); border-bottom: 1px solid var(--line); }
+  nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 58px; gap: 8px; }
+  .logo { display: flex; align-items: center; gap: 9px; text-decoration: none; font-weight: 700; font-size: 0.95rem; letter-spacing: -0.01em; color: var(--text); white-space: nowrap; }
+  .logo .mark { width: 27px; height: 27px; border-radius: 8px; border: 1.5px solid var(--blue); color: var(--blue); display: flex; align-items: center; justify-content: center; font-family: 'JetBrains Mono', monospace; font-size: 0.56rem; font-weight: 700; }
+  .logo .tag { font-family: 'JetBrains Mono', monospace; font-size: 0.6rem; font-weight: 700; letter-spacing: 0.12em; color: var(--beta); border: 1px solid rgba(124,58,237,0.4); background: var(--beta-bg); border-radius: 6px; padding: 3px 8px; margin-left: 2px; }
+  .jorn { font-family: 'JetBrains Mono', monospace; font-weight: 600; font-size: 0.8rem; color: var(--muted); }
+  .nav-actions { display: flex; align-items: center; gap: 6px; }
+  .refresh { display: flex; align-items: center; gap: 6px; font-size: 0.78rem; font-weight: 600; color: var(--muted); background: var(--g2); padding: 8px 13px; border-radius: 9px; transition: background .15s; white-space: nowrap; }
+  .refresh:hover { background: var(--line); color: var(--text); }
+
+  /* h1 accesible pero invisible: el dueño quitó la cabecera, pero la
+     página sigue necesitando un encabezado para lectores de pantalla y
+     para Google (mx.html y mlb.html sí se indexan). */
+  .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+  .head { padding: 18px 0 8px; } /* menos aire: la cabecera se quitó */
+  .head .eyebrow { font-family: 'JetBrains Mono', monospace; font-size: 0.64rem; font-weight: 600; letter-spacing: 0.24em; text-transform: uppercase; color: var(--beta); margin-bottom: 12px; display: flex; align-items: center; gap: 9px; }
+  .head .eyebrow::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: var(--beta); box-shadow: 0 0 8px var(--beta); animation: pulse 2s ease-in-out infinite; }
+  @keyframes pulse { 50% { opacity: 0.35; } }
+  .head h1 { font-weight: 800; letter-spacing: -0.035em; line-height: 1.0; font-size: clamp(1.7rem, 6vw, 2.6rem); text-wrap: balance; }
+  .head .lede { color: var(--muted); font-size: 0.96rem; font-weight: 450; margin-top: 12px; max-width: 60ch; }
+  .meta-band { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+  .meta-chip { font-family: 'JetBrains Mono', monospace; font-size: 0.62rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); background: var(--g1); border: 1px solid var(--line); padding: 6px 11px; border-radius: 8px; }
+
+  .games { display: flex; flex-direction: column; gap: 13px; padding: 22px 0 80px; }
+  .day-h { font-family: 'JetBrains Mono', monospace; font-size: 0.66rem; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: var(--faint); padding: 14px 2px 0; }
+  .card { background: var(--g1); border: 1px solid var(--line); border-radius: 14px; padding: 18px; animation: rise .4s ease both; animation-delay: calc(var(--i) * 30ms); }
+  @keyframes rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+  @media (prefers-reduced-motion: reduce) { .card { animation: none; } }
+
+  .card-meta { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; font-family: 'JetBrains Mono', monospace; font-size: 0.66rem; font-weight: 500; color: var(--faint); margin-bottom: 13px; letter-spacing: 0.03em; }
+  .card-meta .sep { opacity: 0.5; }
+  .badge { border-radius: 6px; padding: 3px 8px; font-size: 0.58rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
+  .badge.live { background: var(--skip-bg); color: var(--skip); }
+  .badge.final { background: var(--g2); color: var(--muted); }
+  .badge.alt { background: var(--alt-bg); color: var(--alt); }
+  .badge.noodds { background: var(--blue-tint); color: var(--blue-deep); }
+
+  .team-row { display: grid; grid-template-columns: 34px 1fr auto; align-items: center; gap: 11px; padding: 4px 0; }
+  .team-row img { width: 34px; height: 34px; object-fit: contain; }
+  .team-name { font-weight: 700; font-size: 1.02rem; letter-spacing: -0.015em; min-width: 0; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .form { display: inline-flex; gap: 2.5px; }
+  .form i { width: 13px; height: 13px; border-radius: 3.5px; font-style: normal; font-family: 'JetBrains Mono', monospace; font-size: 0.5rem; font-weight: 700; display: flex; align-items: center; justify-content: center; color: #fff; }
+  .form .W { background: var(--bet); } .form .D { background: #b8922e; } .form .L { background: var(--skip); }
+  .team-sub { display: block; font-size: 0.68rem; color: var(--muted); font-weight: 450; }
+  .team-score { font-family: 'JetBrains Mono', monospace; font-weight: 700; font-size: 1.15rem; min-width: 20px; text-align: right; font-variant-numeric: tabular-nums; }
+
+  .verdicts { display: flex; flex-direction: column; gap: 7px; margin: 13px 0 4px; }
+  .vrow { display: flex; align-items: center; justify-content: space-between; gap: 12px; background: var(--g0); border: 1px solid var(--line); border-radius: 10px; padding: 11px 14px; }
+  .vrow .vl { font-weight: 600; font-size: 0.92rem; letter-spacing: -0.01em; }
+  .vrow .vl small { display: block; font-family: 'JetBrains Mono', monospace; font-size: 0.62rem; font-weight: 500; color: var(--faint); margin-top: 2px; }
+  .vchip { font-family: 'JetBrains Mono', monospace; font-size: 0.6rem; font-weight: 700; letter-spacing: 0.1em; padding: 5px 11px; border-radius: 6px; white-space: nowrap; }
+  .vchip.bet { background: var(--bet-bg); color: var(--bet); border: 1px solid rgba(22,163,74,0.3); }
+  .vchip.maybe { background: var(--maybe-bg); color: var(--maybe); border: 1px solid rgba(47,123,255,0.3); }
+  .vchip.skip { background: var(--skip-bg); color: var(--skip); border: 1px solid rgba(220,38,38,0.25); }
+  .vrow.skip .vl { color: var(--faint); font-weight: 500; }
+
+  /* momios manuales del usuario (opcional) */
+  .uodds-toggle { display: flex; align-items: center; justify-content: center; gap: 7px; margin-top: 9px; font-family: 'JetBrains Mono', monospace; font-size: 0.66rem; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; color: var(--blue-deep); background: var(--blue-tint); border: 1px dashed rgba(47,123,255,0.35); border-radius: 9px; padding: 9px; cursor: pointer; user-select: none; }
+  .uodds-toggle:hover { background: rgba(47,123,255,0.12); }
+  .uodds-panel { display: none; background: var(--g0); border: 1px solid rgba(47,123,255,0.3); border-radius: 10px; padding: 13px 14px; margin-top: 8px; }
+  .uodds-panel.open { display: block; }
+  .uodds-note { font-size: 0.76rem; color: var(--muted); margin-bottom: 10px; line-height: 1.45; }
+  .uodds-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 8px; }
+  .uodds-field label { display: block; font-family: 'JetBrains Mono', monospace; font-size: 0.56rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--faint); margin-bottom: 3px; }
+  .uodds-field input, .uodds-field select { width: 100%; background: var(--g1); border: 1px solid var(--line-2); border-radius: 8px; color: var(--text); padding: 8px 9px; font-family: 'JetBrains Mono', monospace; font-size: 0.82rem; outline: none; }
+  .uodds-field input:focus, .uodds-field select:focus { border-color: var(--blue); }
+  .uodds-actions { display: flex; gap: 8px; margin-top: 4px; }
+  .uodds-apply { flex: 1; background: var(--blue-deep); color: #fff; font-weight: 700; font-size: 0.8rem; padding: 9px; border-radius: 8px; }
+  .uodds-apply:hover { background: var(--blue); }
+  .uodds-reset { font-size: 0.76rem; font-weight: 600; color: var(--muted); padding: 9px 12px; background: var(--g2); border-radius: 8px; }
+  .uodds-badge { font-family: 'JetBrains Mono', monospace; font-size: 0.58rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--blue-deep); background: var(--blue-tint); border: 1px solid rgba(47,123,255,0.3); border-radius: 6px; padding: 3px 8px; margin-bottom: 7px; display: inline-block; }
+  @media (max-width: 620px) { .uodds-grid { grid-template-columns: repeat(2, 1fr); } }
+
+  .analysis-box { background: var(--g0); border: 1px solid var(--line); border-left: 2px solid var(--beta); border-radius: 10px; padding: 14px 16px; margin-top: 11px; font-size: 0.88rem; font-weight: 450; line-height: 1.6; color: var(--muted); }
+  .analysis-box .a-lbl { font-family: 'JetBrains Mono', monospace; font-size: 0.56rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--beta); margin-bottom: 6px; }
+
+  details.more { margin-top: 11px; }
+  details.more summary { list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 7px; font-family: 'JetBrains Mono', monospace; font-size: 0.7rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); background: var(--g0); border: 1px solid var(--line); border-radius: 9px; padding: 10px; transition: color .15s; user-select: none; }
+  details.more summary::-webkit-details-marker { display: none; }
+  details.more summary:hover { color: var(--text); }
+  details.more summary::after { content: '▾'; transition: transform .2s; }
+  details.more[open] summary::after { transform: rotate(180deg); }
+  .det-rows { margin-top: 10px; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: var(--g0); }
+  .det-h { font-family: 'JetBrains Mono', monospace; font-size: 0.58rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--faint); padding: 10px 14px 4px; }
+  .det-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 14px; font-size: 0.82rem; border-bottom: 1px solid var(--line); }
+  .det-row:last-child { border-bottom: none; }
+  .det-row .dl { font-weight: 500; }
+  .det-row .dv { font-family: 'JetBrains Mono', monospace; color: var(--muted); font-weight: 500; white-space: normal; text-align: right; font-variant-numeric: tabular-nums; font-size: 0.76rem;
+    display: flex; align-items: center; justify-content: flex-end; gap: 8px; flex-wrap: wrap; }
+  /* Veredicto en cada fila de la tabla completa (mismo chip, más chico). */
+  .det-row .vchip { font-size: 0.55rem; padding: 4px 8px; }
+  .det-note { padding: 10px 14px; font-size: 0.74rem; color: var(--faint); line-height: 1.45; border-top: 1px solid var(--line); }
+  /* En el celular cada fila se apila: etiqueta arriba, dato y veredicto abajo. */
+  @media (max-width: 600px) {
+    .det-row { flex-direction: column; align-items: flex-start; gap: 4px; }
+    .det-row .dv { width: 100%; justify-content: space-between; text-align: left; }
+  }
+  .scores-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(88px, 1fr)); gap: 7px; padding: 10px 14px 14px; }
+  .score-cell { background: var(--g1); border: 1px solid var(--line); border-radius: 8px; text-align: center; padding: 8px 4px; }
+  .score-cell b { font-family: 'JetBrains Mono', monospace; font-size: 0.95rem; display: block; }
+  .score-cell span { font-family: 'JetBrains Mono', monospace; font-size: 0.62rem; color: var(--faint); }
+  .dist { margin-top: 12px; }
+  .dist-lbl { font-family: 'JetBrains Mono', monospace; font-size: 0.56rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--faint); margin-bottom: 6px; display: flex; justify-content: space-between; }
+  .dist svg { width: 100%; height: 60px; display: block; }
+
+  .state { text-align: center; padding: 80px 20px; color: var(--muted); font-weight: 450; }
+  .state h2 { font-weight: 800; color: var(--text); margin-bottom: 8px; font-size: 1.2rem; letter-spacing: -0.02em; }
+  .spinner { width: 26px; height: 26px; border: 2.5px solid var(--line-2); border-top-color: var(--beta); border-radius: 50%; margin: 0 auto 16px; animation: spin 0.8s linear infinite; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  .lockwrap { max-width: 380px; margin: 70px auto; padding: 0 18px; }
+  .lockbox { background: var(--g1); border: 1px solid var(--line-2); border-radius: 16px; padding: 30px 28px; text-align: center; }
+  .lockbox .ic { font-size: 2rem; margin-bottom: 10px; }
+  .lockbox h2 { font-weight: 800; font-size: 1.2rem; letter-spacing: -0.02em; margin-bottom: 6px; }
+  .lockbox p { color: var(--muted); font-size: 0.86rem; font-weight: 450; margin-bottom: 18px; }
+  .lockbox input { width: 100%; background: var(--g0); border: 1px solid var(--line-2); border-radius: 10px; color: var(--text); padding: 12px 14px; font: inherit; font-size: 0.9rem; margin-bottom: 10px; outline: none; }
+  .lockbox input:focus { border-color: var(--blue); }
+  .lockbox .go { width: 100%; background: var(--blue-deep); color: #fff; font-weight: 700; padding: 13px; border-radius: 10px; transition: background .15s; }
+  .lockbox .go:hover { background: var(--blue); }
+  .lockbox .err { color: var(--skip); font-size: 0.78rem; margin-top: 10px; min-height: 1.2em; }
+
+  /* toggle entre modelos (mismo patrón que mlb.html / mis-modelos) */
+  .model-toggle { display: inline-flex; flex-wrap: wrap; background: var(--g2); border: 1px solid var(--line); border-radius: 22px; padding: 4px; gap: 2px; margin: 14px 0 4px; }
+  .model-toggle .mt-opt { display: flex; align-items: center; justify-content: center; gap: 7px; font-size: 0.86rem; font-weight: 600; color: var(--muted); padding: 9px 20px; border-radius: 980px; text-decoration: none; cursor: pointer; transition: color .15s, background .15s; white-space: nowrap; }
+  .model-toggle .mt-opt:hover { color: var(--text); }
+  .model-toggle .mt-opt.active { background: var(--g0); color: var(--blue-deep); box-shadow: 0 2px 10px -4px rgba(20,24,30,0.18); }
+  @media (max-width: 620px) {
+    .model-toggle { display: flex; width: 100%; }
+    .model-toggle .mt-opt { flex: 1 1 30%; padding: 10px 6px; font-size: 0.8rem; }
+  }
+
+  /* barra de invitado (freemium) */
+  /* Banner de planes: el mismo que MLB y NFL. Liga MX no lo tenía —
+     el invitado solo veía la barra de arriba, sin precios ni CTA de
+     compra al pie. Los importes salen de lib/plans.js (mx_mensual 349,
+     tres_mensual 599, todo_mensual 899); si cambian allá, hay que
+     actualizarlos aquí. */
+  .plans-banner { position: sticky; bottom: 0; z-index: 30; background: rgba(255,255,255,0.9); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border-top: 1px solid var(--line-2); padding: 12px 0 calc(12px + env(safe-area-inset-bottom)); display: none; }
+  .plans-banner.on { display: block; }
+  .plans-banner .wrap { display: flex; align-items: center; justify-content: space-between; gap: 14px; }
+  .plans-banner .txt { font-size: 0.86rem; font-weight: 600; }
+  .plans-banner .txt small { display: block; font-weight: 450; color: var(--muted); font-size: 0.74rem; }
+  .plans-banner .acts { display: flex; gap: 8px; white-space: nowrap; }
+  .plans-banner .acts a { display: inline-block; text-decoration: none; font-weight: 700; font-size: 0.82rem; padding: 11px 16px; border-radius: 10px; }
+  .plans-banner a.day { background: var(--g2); color: var(--text); border: 1px solid var(--line-2); }
+  .plans-banner a.founder { background: var(--beta); color: #fff; }
+  @media (max-width: 620px) {
+    .plans-banner .wrap { flex-direction: column; align-items: stretch; gap: 9px; }
+    .plans-banner .txt { font-size: 0.82rem; text-align: center; }
+    .plans-banner .acts a { flex: 1; text-align: center; }
+  }
+  .guest-bar { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; background: var(--blue-tint); border: 1px solid rgba(47,123,255,0.25); border-radius: 12px; padding: 13px 16px; margin-top: 16px; font-size: 0.88rem; font-weight: 500; }
+  .guest-bar .gb-cta { background: var(--blue-deep); color: #fff; font-weight: 700; font-size: 0.82rem; padding: 9px 16px; border-radius: 9px; text-decoration: none; white-space: nowrap; }
+  .guest-bar .gb-cta:hover { background: var(--blue); }
+  .guest-bar .gb-login { font-size: 0.8rem; color: var(--blue-deep); font-weight: 600; white-space: nowrap; }
+
+  /* partido bloqueado (invitado) */
+  .badge.free { background: var(--bet-bg); color: var(--bet); }
+  .lockedbox { position: relative; margin: 13px 0 4px; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+  .lockedbox .fake { filter: blur(7px); opacity: 0.55; pointer-events: none; user-select: none; padding: 11px 14px; display: flex; flex-direction: column; gap: 7px; }
+  .lockedbox .fake .frow { height: 40px; background: var(--g0); border: 1px solid var(--line); border-radius: 10px; }
+  .lockedbox .over { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; text-align: center; padding: 12px; }
+  .lockedbox .over .lk-t { font-weight: 700; font-size: 0.92rem; letter-spacing: -0.01em; }
+  .lockedbox .over .lk-s { font-family: 'JetBrains Mono', monospace; font-size: 0.64rem; color: var(--muted); }
+  .lockedbox .over a { background: var(--blue-deep); color: #fff; font-weight: 700; font-size: 0.8rem; padding: 9px 16px; border-radius: 9px; text-decoration: none; }
+  .lockedbox .over a:hover { background: var(--blue); }
+
+  footer { border-top: 1px solid var(--line); padding: 26px 0 44px; color: var(--faint); font-size: 0.74rem; font-weight: 450; }
+  footer .wrap { display: flex; flex-direction: column; gap: 6px; }
+  :focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; border-radius: 4px; }
+
+  @media (max-width: 620px) {
+    .logo .word { display: none; }
+    .refresh span { display: none; }
+    .card { padding: 15px 13px; }
+  }
+
+  /* ---- vertical (uniforme en las 4 páginas de modelo, 8-sep-2026) ----
+     La barra de modelos se desliza de lado dentro de su recuadro (7
+     modelos ya no caben en filas) y el banner de planes ocupa lo justo:
+     una línea de texto y dos botones iguales. */
+  @media (max-width: 620px) {
+    .model-toggle { display: flex; flex-wrap: nowrap; width: 100%; max-width: 100%; overflow-x: auto; overflow-y: hidden;
+      -webkit-overflow-scrolling: touch; scroll-snap-type: x proximity; scrollbar-width: none; border-radius: 980px; }
+    .model-toggle::-webkit-scrollbar { display: none; }
+    .model-toggle .mt-opt { flex: 0 0 auto; padding: 10px 14px; font-size: 0.82rem; scroll-snap-align: center; }
+    .plans-banner { padding: 10px 0 calc(10px + env(safe-area-inset-bottom)); }
+    .plans-banner .wrap { flex-direction: column; align-items: stretch; gap: 8px; }
+    .plans-banner .txt { font-size: 0.84rem; text-align: center; }
+    .plans-banner .txt small { display: none; }
+    .plans-banner .acts { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; white-space: normal; }
+    .plans-banner .acts a { display: flex; align-items: center; justify-content: center; text-align: center; padding: 10px 8px; font-size: 0.8rem; line-height: 1.25; }
+    .plans-banner a.founder { background: var(--blue-deep); }
+  }
+  /* Logotipo partido: DAT en tinta, TIP en azul. La marca se escribe
+     así en todo el sitio — si cambia el color, cambia aquí y en ningún
+     otro lado. */
+  .logo .tip { color: var(--blue); }
+</style>
+<script src="/en/barras.js"></script>
+<link rel="icon" type="image/png" href="/img/favicon.png">
+<link rel="apple-touch-icon" href="/img/icono-180.png">
+<link rel="stylesheet" href="/marca.css">
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a class="logo" href="/en/">
+      <span class="mark"><i class="dt-dot"></i></span>
+      <span class="word">DAT<i class="dt-dot"></i><span class="tip">TIP</span></span><span class="tag">LIGA MX</span>
+    </a>
+    <div class="jorn" id="jornChip" style="display:none">—</div>
+    <div class="nav-actions">
+      <button class="refresh" id="refreshBtn" title="Rerun with the latest data">⟳ <span>Refresh</span></button>
+      <a class="refresh" data-lang="es" href="/mx.html" aria-label="Ver en español">ES</a>
+    </div>
+  </div>
+</nav>
+
+<!-- candado admin -->
+<div class="lockwrap" id="lockWrap" style="display:none">
+  <div class="lockbox">
+    <div class="ic">🔒</div>
+    <h2>Log in to your account</h2>
+    <p>Log in to turn on your access to the Liga MX model.</p>
+    <input id="lkEmail" type="email" placeholder="Email" autocomplete="email">
+    <input id="lkPass" type="password" placeholder="Password" autocomplete="current-password">
+    <button class="go" id="lkGo">Log in</button>
+    <div class="err" id="lkErr"></div>
+    <button id="lkGuest" style="margin-top:14px;background:none;border:none;color:var(--muted);font-size:0.82rem;text-decoration:underline;cursor:pointer">Continue as a guest — see the free pick</button>
+  </div>
+</div>
+
+<div id="appWrap" style="display:none">
+<header class="head">
+  <div class="wrap">
+    <h1 class="sr-only">Every match, solved score by score.</h1>
+    <div class="model-toggle" role="tablist" aria-label="Switch model">
+      <span class="mt-opt active" role="tab" aria-selected="true">⚽ Liga MX</span>
+      <a class="mt-opt" role="tab" aria-selected="false" href="/en/nfl.html">🏈 NFL</a>
+      <a class="mt-opt" role="tab" aria-selected="false" href="/en/nba.html">🏀 NBA</a>
+      <a class="mt-opt" role="tab" aria-selected="false" data-liga="epl" href="/en/europa.html?liga=epl">🏴󠁧󠁢󠁥󠁮󠁧󠁿 Premier</a>
+      <a class="mt-opt" role="tab" aria-selected="false" data-liga="laliga" href="/en/europa.html?liga=laliga">🇪🇸 LaLiga</a>
+      <a class="mt-opt" role="tab" aria-selected="false" data-liga="bundesliga" href="/en/europa.html?liga=bundesliga">🇩🇪 Bundesliga</a>
+      <a class="mt-opt" role="tab" aria-selected="false" data-liga="ucl" href="/en/europa.html?liga=ucl">🏆 Champions</a>
+      <a class="mt-opt" role="tab" aria-selected="false" href="/en/nhl.html">🏒 NHL</a>
+      <a class="mt-opt" role="tab" aria-selected="false" data-liga="seriea" href="/en/europa.html?liga=seriea">🇮🇹 Serie A</a>
+      <a class="mt-opt" role="tab" aria-selected="false" data-liga="ligue1" href="/en/europa.html?liga=ligue1">🇫🇷 Ligue 1</a>
+      <a class="mt-opt" role="tab" aria-selected="false" data-liga="uel" href="/en/europa.html?liga=uel">🏆 Europa League</a>
+      <a class="mt-opt" role="tab" aria-selected="false" data-liga="uecl" href="/en/europa.html?liga=uecl">🏆 Conference</a>
+      <a class="mt-opt" role="tab" aria-selected="false" data-liga="mls" href="/en/europa.html?liga=mls">🇺🇸 MLS</a>
+    </div>
+    <!-- Upgrade para el combo legado (MLB+Liga MX): agregar NFL -->
+    <div id="comboUpgrade" style="display:none;position:relative;margin:14px 0 0;background:linear-gradient(135deg,#12203f,#0e1729);color:#e9edf4;border:1px solid rgba(120,160,255,0.3);border-radius:14px;padding:18px 20px">
+      <button id="comboUpgradeClose" aria-label="Close" style="position:absolute;top:10px;right:12px;color:rgba(233,237,244,0.5);font-size:1rem;background:none;border:none;cursor:pointer">✕</button>
+      <div style="font-family:'JetBrains Mono',monospace;font-size:0.62rem;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:#8fb0f5;margin-bottom:8px">Your combo can grow</div>
+      <div style="font-weight:700;font-size:1.02rem;letter-spacing:-0.015em;margin-bottom:4px">Add the NFL to your combo 🏈</div>
+      <div style="font-size:0.86rem;color:rgba(233,237,244,0.72);margin-bottom:14px">You already have MLB + Liga MX. Move up to the <strong style="color:#fff">Combo Total</strong> with <strong style="color:#fff">a single payment of <span class="combo-px">$64.99</span></strong> and get all 3 models, NFL included. If you have a monthly subscription, cancel it under "Manage subscription" so you don't pay twice.</div>
+      <a href="/en/checkout.html?plan=combo_2026" style="display:inline-block;text-decoration:none;background:#fff;color:#12203f;font-weight:700;font-size:0.88rem;padding:11px 22px;border-radius:10px">Combo Total — <span class="combo-px">$64.99</span> one-time</a>
+    </div>
+    <div class="guest-bar" id="guestBar" style="display:none">
+      <span id="guestMsg">You're looking at the matchday's <strong>free pick</strong>. The rest of the matches are locked.</span>
+      <a class="gb-cta" href="/en/producto.html?m=mx">Unlock the matchday</a>
+      <a class="gb-login" href="#" id="guestLogin">Already have access? Log in</a>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="games" id="games">
+    <div class="state"><div class="spinner"></div>The model is solving the matchday, score by score…</div>
+  </div>
+</main>
+
+<div class="plans-banner" id="plansBanner">
+  <div class="wrap">
+    <div class="txt">Here for the free pick… or the full matchday?<small>Liga MX only for $19.99 a month, any three models for $34.99, or every model for $49.99. Cancel anytime.</small></div>
+    <div class="acts">
+      <a class="day" href="/en/checkout.html?plan=mx_mensual">Liga MX only $19.99/mo</a>
+      <a class="founder" href="/en/producto.html?m=mx">See plans</a>
+    </div>
+  </div>
+</div>
+
+</div>
+
+<footer>
+  <div class="wrap">
+    <div>Statistical analysis for informational purposes only. Not betting advice. Gambling problem? Call 1-800-GAMBLER.</div>
+    <div>Play responsibly. 21+ only.</div>
+  </div>
+</footer>
+
+<script>
+const SUPABASE_URL = 'https://juzfncioexyerhwweaui.supabase.co';
+const SUPABASE_KEY = 'sb_publishable_9l3PIKomRJ5nQF3nXPXkgQ_0Osam0vj';
+let sb = null;
+try { sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY); } catch (e) {}
+
+const $ = id => document.getElementById(id);
+const MX_TZ = 'America/Mexico_City';
+/* Etiqueta visible del veredicto. La LLAVE sigue siendo 'bet' (es el
+   dato que manda el modelo y viaja en la API); solo cambia lo que lee
+   el cliente: BET → PICK (decisión del dueño, 13-sep-2026). */
+const VCHIP = { bet: 'PICK', maybe: 'MAYBE', skip: 'SKIP' };
+let currentAccess = 'full';
+let featuredId = null;
+let gamesById = {};
+/* momios manuales guardados por partido (persisten entre recargas) */
+let userOdds = {};
+try { userOdds = JSON.parse(localStorage.getItem('rp_mx_odds') || '{}') || {}; } catch (e) {}
+
+function pct(p) { return p == null ? '—' : Math.round(p * 100) + '%'; }
+function pct1(p) { return p == null ? '—' : (p * 100).toFixed(1) + '%'; }
+function am(v) { return v == null ? '—' : (v > 0 ? '+' + v : String(v)); }
+function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+
+async function authHeader() {
+  if (!sb) return {};
+  try {
+    const { data } = await sb.auth.getSession();
+    const t = data && data.session && data.session.access_token;
+    return t ? { Authorization: 'Bearer ' + t } : {};
+  } catch (e) { return {}; }
+}
+
+/* Precio del Combo Total para ESTE cliente: quien tiene un modelo
+   permanente paga $799 (lo decide el servidor; aquí solo se refleja
+   para que ningún banner anuncie un precio distinto al que se cobra). */
+async function syncComboPrice() {
+  const spots = document.querySelectorAll('.combo-px');
+  if (!spots.length) return;
+  const headers = await authHeader();
+  if (!headers.Authorization) return;
+  try {
+    const res = await fetch('/api/my-access?lang=en', { headers });
+    if (!res.ok) return;
+    const a = await res.json();
+    if (!a.combo_2026_discount) return;
+    if (a.combo_2026_price_usd == null) return;
+    const usd = Number(a.combo_2026_price_usd);
+    const px = '$' + usd.toLocaleString('en-US', usd % 1 ? { minimumFractionDigits: 2, maximumFractionDigits: 2 } : { maximumFractionDigits: 0 });
+    spots.forEach(el => { el.textContent = px; });
+  } catch (e) { /* si falla, se queda el precio de lista */ }
+}
+syncComboPrice();
+if (sb) sb.auth.onAuthStateChange(() => { syncComboPrice(); });
+
+
+async function load(refresh) {
+  $('games').innerHTML = '<div class="state"><div class="spinner"></div>The model is solving the matchday, score by score…</div>';
+  const q = new URLSearchParams();
+  q.set('lang', 'en');
+  if (refresh) q.set('refresh', '1');
+  // dev: ?as=guest en la URL de la página fuerza la vista de invitado
+  if (new URLSearchParams(location.search).get('as') === 'guest') q.set('as', 'guest');
+  const headers = await authHeader();
+  let res;
+  try {
+    res = await fetch('/api/mx-picks?' + q.toString(), { headers });
+  } catch (e) { return renderError('Can\'t reach the server.'); }
+  if (res.status === 403) {
+    // 403 CON sesión iniciada = cuenta válida pero sin acceso a la beta
+    showLock(headers.Authorization ? 'This account doesn\'t have access to the private beta.' : '');
+    return;
+  }
+  if (!res.ok) return renderError('The model couldn\'t run this matchday. Try refreshing.');
+  const bd = await res.json();
+  currentAccess = bd.access || 'full';
+  $('lockWrap').style.display = 'none';
+  $('appWrap').style.display = 'block';
+  $('jornChip').style.display = 'block';
+  $('jornChip').textContent = 'MATCHDAY ' + bd.jornada;
+  $('guestBar').style.display = currentAccess === 'guest' ? 'flex' : 'none';
+  $('plansBanner').classList.toggle('on', currentAccess === 'guest');
+  renderMeta(bd);
+  renderBoard(bd);
+  return bd;
+}
+
+function showLock(msg) {
+  $('appWrap').style.display = 'none';
+  $('jornChip').style.display = 'none';
+  $('lockWrap').style.display = 'block';
+  $('lkErr').textContent = msg || '';
+}
+
+function renderError(msg) {
+  // destapar el contenedor: en la primera carga #appWrap sigue oculto
+  $('lockWrap').style.display = 'none';
+  $('appWrap').style.display = 'block';
+  $('games').innerHTML = '<div class="state"><h2>Something went wrong</h2>' + esc(msg) + '</div>';
+}
+
+function renderMeta(bd) {
+  const chips = [
+    esc(bd.tournament),
+    'Matchday ' + bd.jornada,
+    'Exact score matrix',
+    bd.games_learned > 0 ? 'Ratings current through ' + bd.games_learned + ' matches this tournament' : 'Base ratings: ' + (bd.league ? bd.league.fit_games : '—') + ' matches, 2024-26',
+    'Odds: ' + esc(bd.odds_source || '—'),
+    'Adjusted for venue altitude',
+  ];
+  const mb = $('metaBand'); // la cabecera se quitó: el contenedor puede no existir
+  if (mb) mb.innerHTML = chips.map(c => '<span class="meta-chip">' + c + '</span>').join('');
+}
+
+function dayKey(iso) {
+  return new Date(iso).toLocaleDateString('en-US', { weekday: 'long', day: 'numeric', month: 'long' });
+}
+
+function renderBoard(bd) {
+  featuredId = bd.featured_id || null;
+  gamesById = {};
+  (bd.games || []).forEach(g => { if (!g.error) gamesById[g.id] = g; });
+  /* la página siempre al día: los partidos ya jugados no se muestran
+     (el destacado gratis sí, aunque haya terminado — es el pick de
+     la jornada del invitado) */
+  const games = (bd.games || []).filter(g =>
+    !g.error && (g.state !== 'post' || g.id === featuredId));
+  if (!games.length) {
+    $('games').innerHTML = '<div class="state"><h2>No matches on the board</h2>Liga MX is on a break. Check back closer to the next matchday.</div>';
+    return;
+  }
+  // agrupar por día requiere orden cronológico (el API manda los
+  // terminados al final)
+  games.sort((a, b) => new Date(a.date) - new Date(b.date));
+  /* El pick gratis va SIEMPRE hasta arriba, con su propio encabezado de
+     día: la tarjeta solo muestra la HORA, así que sin encabezado se
+     quedaría sin fecha. El resto sigue agrupado por día, del partido
+     más próximo al más lejano. */
+  const destacado = games.find(g => g.id === featuredId);
+  const resto = destacado ? games.filter(g => g !== destacado) : games;
+  let html = '', lastDay = '', i = 0;
+  if (destacado) {
+    html += '<div class="day-h">' + esc(dayKey(destacado.date).toUpperCase()) + '</div>';
+    html += gameCard(destacado, i++);
+  }
+  for (const g of resto) {
+    const d = dayKey(g.date);
+    if (d !== lastDay) { html += '<div class="day-h">' + esc(d.toUpperCase()) + '</div>'; lastDay = d; }
+    html += gameCard(g, i++);
+  }
+  $('games').innerHTML = html;
+  reapplyUserOdds();
+}
+
+function metaRow(g) {
+  const d = new Date(g.date);
+  const time = d.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' });
+  const live = g.state === 'in', final = g.state === 'post';
+  let badges = '';
+  if (currentAccess === 'guest' && g.id === featuredId && !g.locked) badges += '<span class="badge free">Free pick</span>';
+  if (live) badges += '<span class="badge live">Live</span>';
+  if (final) badges += '<span class="badge final">Final</span>';
+  if (g.altitude_m >= 700) badges += '<span class="badge alt">+' + g.altitude_m.toLocaleString('en-US') + ' m for the away side</span>';
+  if (!g.market_source && !final && !live) badges += '<span class="badge noodds">No odds yet</span>';
+  return '<div class="card-meta"><span>' + time.toUpperCase() + '</span><span class="sep">·</span>' +
+    '<span>' + esc((g.venue || '').toUpperCase()) + '</span><span style="flex:1"></span>' + badges + '</div>';
+}
+
+function formDots(f) {
+  if (!f) return '';
+  return '<span class="form">' + f.slice(0, 5).split('').map(c =>
+    '<i class="' + (c === 'W' ? 'W' : c === 'D' ? 'D' : 'L') + '">' + (c === 'W' ? 'W' : c === 'D' ? 'D' : 'L') + '</i>'
+  ).join('') + '</span>';
+}
+
+function teamRows(g) {
+  const final = g.state !== 'pre' && g.score;
+  const row = (t, score) =>
+    '<div class="team-row">' +
+    '<img src="' + esc(t.logo) + '" alt="" loading="lazy" onerror="this.style.visibility=\'hidden\'">' +
+    '<div><div class="team-name">' + esc(t.name) + ' ' + formDots(t.form) + '</div>' +
+    (t.record ? '<span class="team-sub mono">' + esc(t.record) + ' (W-D-L)</span>' : '') + '</div>' +
+    '<div class="team-score">' + (final && score != null ? score : '') + '</div>' +
+    '</div>';
+  // convención Liga MX: el LOCAL va arriba (a diferencia de MLB/NFL)
+  return row(g.home, final ? g.score.home : null) + row(g.away, final ? g.score.away : null);
+}
+
+/* barras de un vistazo: modelo vs. dónde está el dinero (public/barras.js) */
+function barras(g) {
+  const m = g.markets, mo = m && m.market_odds;
+  return window.barrasPartido ? barrasPartido([g.home.abbr || g.home.name, 'Draw', g.away.abbr || g.away.name],
+    m && m.moneyline && [m.moneyline.home, m.moneyline.draw, m.moneyline.away],
+    mo && [mo.ml_home, mo.ml_draw, mo.ml_away]) : '';
+}
+
+function gameCard(g, i) {
+  // invitado: partido bloqueado — equipos visibles, veredictos censurados
+  // (el candado es del servidor: aquí no hay datos que esconder)
+  if (g.locked) {
+    return '<div class="card" style="--i:' + (i % 12) + '">' +
+      metaRow(g) + teamRows(g) +
+      '<div class="lockedbox">' +
+      '<div class="fake"><div class="frow"></div><div class="frow"></div><div class="frow"></div></div>' +
+      '<div class="over">' +
+      '<div class="lk-t">4 verdicts ready for this match</div>' +
+      '<div class="lk-s">3-WAY MONEYLINE · DOUBLE CHANCE · TOTAL GOALS · BOTH TEAMS TO SCORE</div>' +
+      '<a href="/en/producto.html?m=mx">Unlock the matchday</a>' +
+      '</div></div></div>';
+  }
+  const analysis = g.analysis
+    ? '<div class="analysis-box"><div class="a-lbl">What the model sees</div>' + esc(g.analysis) + '</div>'
+    : '';
+  return '<div class="card" style="--i:' + (i % 12) + '">' +
+    metaRow(g) + teamRows(g) + barras(g) +
+    '<div class="verdicts" id="v-' + esc(g.id) + '">' + vrowsHtml(g.verdicts) + '</div>' +
+    (g.state === 'pre' ? uoddsHtml(g) : '') +
+    analysis + moreDetails(g) +
+  '</div>';
+}
+
+/* filas de veredicto (reutilizable: render inicial y recálculo con
+   los momios del usuario) */
+function vrowsHtml(verdicts, customBadge) {
+  const rows = (verdicts || []).map(v =>
+    '<div class="vrow ' + esc(v.verdict) + '">' +
+    '<span class="vl">' + esc(v.label) +
+    '<small>' + esc(v.line_txt || '') + ' · ' + pct1(v.prob) + (v.edge != null ? ' · EV ' + (v.edge >= 0 ? '+' : '') + (v.edge * 100).toFixed(1) + '%' : '') + '</small></span>' +
+    '<span class="vchip ' + esc(v.verdict) + '">' + VCHIP[v.verdict] + '</span>' +
+    '</div>'
+  ).join('');
+  return (customBadge ? '<span class="uodds-badge">Verdicts on YOUR odds</span>' : '') + rows;
+}
+
+/* ---- momios manuales (opcional): panel por partido ---- */
+function uoddsHtml(g) {
+  const id = esc(g.id);
+  const mo = (g.markets && g.markets.market_odds) || {};
+  const val = x => (x == null ? '' : (x > 0 ? '+' + x : String(x)));
+  const saved = userOdds[g.id] || {};
+  const pick = (k, fallback) => saved[k] != null ? (saved[k] > 0 ? '+' + saved[k] : String(saved[k])) : fallback;
+  return '<div class="uodds-toggle" data-uo="' + id + '">⚙ Enter my book\'s odds (optional — sharper analysis)</div>' +
+    '<div class="uodds-panel" id="uo-' + id + '">' +
+    '<div class="uodds-note">Type in your sportsbook\'s <strong>American</strong> odds (e.g. -150 or +240). The model reruns the value and the verdicts against <strong>your</strong> numbers — sharper than the market consensus.</div>' +
+    '<div class="uodds-grid">' +
+    field(id, 'mlh', esc(g.home.name) + ' to win', pick('mlh', val(mo.ml_home))) +
+    field(id, 'mld', 'Draw', pick('mld', val(mo.ml_draw))) +
+    field(id, 'mla', esc(g.away.name) + ' to win', pick('mla', val(mo.ml_away))) +
+    '<div class="uodds-field"><label>Goal line (total)</label><select id="uo-' + id + '-line">' +
+      [1.5, 2.5, 3.5].map(l => '<option value="' + l + '"' + ((saved.line || mo.total_line || 2.5) === l ? ' selected' : '') + '>O/U ' + l + '</option>').join('') +
+    '</select></div>' +
+    field(id, 'ovr', 'Over', pick('ovr', val(mo.total_over))) +
+    field(id, 'und', 'Under', pick('und', val(mo.total_under))) +
+    field(id, 'btsy', 'Both to score: YES', pick('btsy', '')) +
+    field(id, 'btsn', 'Both to score: NO', pick('btsn', '')) +
+    '</div>' +
+    '<div class="uodds-actions">' +
+    '<button class="uodds-apply" data-uoapply="' + id + '">Rerun with my odds</button>' +
+    '<button class="uodds-reset" data-uoreset="' + id + '">Reset</button>' +
+    '</div></div>';
+}
+function field(id, key, label, value) {
+  return '<div class="uodds-field"><label>' + label + '</label>' +
+    '<input id="uo-' + id + '-' + key + '" inputmode="text" placeholder="-110" value="' + esc(value || '') + '"></div>';
+}
+
+/* Veredicto en cada fila de la tabla completa. Donde el servidor ya
+   calculó uno con momio publicado se usa ese; donde no hay precio, la
+   probabilidad del modelo contra una barra (la misma idea que usa el
+   servidor para los mercados sin momio). */
+const barV = (p, bet, maybe) => (p == null ? null : p >= bet ? 'bet' : p >= maybe ? 'maybe' : 'skip');
+const chipV = v => (v ? '<span class="vchip ' + v + '">' + VCHIP[v] + '</span>' : '');
+function det(l, v, verdict) { return '<div class="det-row"><span class="dl">' + l + '</span><span class="dv"><span>' + v + '</span>' + chipV(verdict) + '</span></div>'; }
+const DET_NOTE = '<div class="det-note">Where no odds are posted, the verdict runs on the model\'s probability: compare it with what your book is paying.</div>';
+const ev1x2 = (p, amOdd, mk) => evOf(p, amOdd, mk, 0.2, 0.03, 0.01);
+
+function moreDetails(g) {
+  const m = g.markets;
+  if (!m) return '';
+  const H = g.home.name, A = g.away.name;
+  const ml = m.moneyline, fair = ml.fair || {};
+  const mo = m.market_odds || {};
+  const sv = k => (g.verdicts || []).find(x => x.market === k) || null;
+  const v1 = sv('1x2'), vdc = sv('double_chance'), vt = sv('total'), vb = sv('btts');
+  // momio real del mercado + el que calcula el modelo, lado a lado
+  const vs = (mkt, fairAm) => (mkt != null ? 'market ' + am(mkt) + ' · ' : '') + 'model ' + am(fairAm);
+  /* 1X2: el lado que eligió el servidor lleva su veredicto; los otros
+     dos, EV con el momio publicado o barra si no lo hay. */
+  const has3 = mo.ml_home != null && mo.ml_draw != null && mo.ml_away != null;
+  const dv3 = has3 ? devigN([mo.ml_home, mo.ml_draw, mo.ml_away]) : [null, null, null];
+  const side1 = (label, p, amOdd, mk) => {
+    if (v1 && v1.label === label) return v1.verdict;
+    if (amOdd != null) { const r = ev1x2(p, amOdd, mk); return r ? r.verdict : 'skip'; }
+    return barV(p, 1.01, 0.52);
+  };
+  const dcV = (label, p) => (vdc && vdc.label === label) ? vdc.verdict : barV(p, 0.76, 0.70);
+  /* Totales: la línea que eligió el servidor lleva su veredicto (si
+     eligió "Menos", el "Más" de esa línea es SKIP); las demás, barra. */
+  const totV = t => {
+    if (vt && vt.line_txt && vt.line_txt.indexOf(' ' + t.line + ' ') >= 0) return vt.line_txt.charAt(0) === 'O' ? vt.verdict : 'skip';
+    return barV(t.over, 1.01, 0.575);
+  };
+  const best3 = (h, d, a) => { const arr = [[h, H], [d, 'draw'], [a, A]].sort((x, y) => (y[0] || 0) - (x[0] || 0))[0]; return arr; };
+  const ht = best3(m.first_half.home, m.first_half.draw, m.first_half.away);
+  const cSide = m.corners.over >= 0.5 ? 'Over' : 'Under';
+  const cP = m.corners.over >= 0.5 ? m.corners.over : 1 - m.corners.over;
+  let rows =
+    '<div class="det-h">Result (odds: market vs. model)</div>' +
+    det(H + ' to win', pct1(ml.home) + ' · ' + vs(mo.ml_home, fair.home), side1(H + ' to win', ml.home, mo.ml_home, dv3[0])) +
+    det('Draw', pct1(ml.draw) + ' · ' + vs(mo.ml_draw, fair.draw), side1('Draw', ml.draw, mo.ml_draw, dv3[1])) +
+    det(A + ' to win', pct1(ml.away) + ' · ' + vs(mo.ml_away, fair.away), side1(A + ' to win', ml.away, mo.ml_away, dv3[2])) +
+    det(H + ' or draw (1X)', pct1(m.double_chance.home_draw), dcV(H + ' or draw (1X)', m.double_chance.home_draw)) +
+    det(A + ' or draw (X2)', pct1(m.double_chance.away_draw), dcV(A + ' or draw (X2)', m.double_chance.away_draw)) +
+    det('Either team to win (12)', pct1(m.double_chance.home_away), barV(m.double_chance.home_away, 0.76, 0.70)) +
+    det('Draw no bet: ' + H, pct1(m.dnb.home), barV(m.dnb.home, 0.62, 0.56)) +
+    (m.asian_handicap && m.asian_handicap.line != null
+      ? det('Spread ' + H + ' ' + (m.asian_handicap.line > 0 ? '+' : '') + m.asian_handicap.line, pct1(m.asian_handicap.home_cover) + ' to cover', barV(m.asian_handicap.home_cover, 0.58, 0.54))
+      : '') +
+    '<div class="det-h">Goals</div>' +
+    (mo.total_line != null
+      ? det('Market total O/U ' + mo.total_line, 'Over ' + am(mo.total_over) + ' · Under ' + am(mo.total_under) + (vt ? ' · model: ' + esc(vt.label) : ''), vt ? vt.verdict : null)
+      : '') +
+    m.totals.map(t => det('Over ' + t.line + ' goals', pct1(t.over), totV(t))).join('') +
+    det('Both teams to score', 'Yes ' + pct1(m.btts.yes) + ' · No ' + pct1(m.btts.no) + (vb ? ' · model: ' + (/YES|SÍ/.test(vb.label) ? 'yes' : 'no') : ''), vb ? vb.verdict : barV(Math.max(m.btts.yes, m.btts.no), 0.555, 0.535)) +
+    det(H + ' to score', 'expected ' + m.team_totals.home.mean + ' goals · scores ' + pct1(m.team_totals.home.over_05) + ' · 2+ ' + pct1(m.team_totals.home.over_15), barV(m.team_totals.home.over_05, 0.82, 0.75)) +
+    det(A + ' to score', 'expected ' + m.team_totals.away.mean + ' goals · scores ' + pct1(m.team_totals.away.over_05) + ' · 2+ ' + pct1(m.team_totals.away.over_15), barV(m.team_totals.away.over_05, 0.82, 0.75)) +
+    det(H + ' clean sheet', pct1(m.clean_sheet.home), barV(m.clean_sheet.home, 0.58, 0.52)) +
+    det(A + ' clean sheet', pct1(m.clean_sheet.away), barV(m.clean_sheet.away, 0.58, 0.52)) +
+    '<div class="det-h">1st half</div>' +
+    det('At halftime: ' + H + ' / draw / ' + A, pct1(m.first_half.home) + ' / ' + pct1(m.first_half.draw) + ' / ' + pct1(m.first_half.away) + ' · model: ' + esc(ht[1]), barV(ht[0], 0.55, 0.48)) +
+    det('Goal before halftime (O 0.5)', pct1(m.first_half.over_05), barV(m.first_half.over_05, 0.80, 0.72)) +
+    det('1st half: over 1.5 goals', pct1(m.first_half.over_15), barV(m.first_half.over_15, 0.60, 0.55)) +
+    '<div class="det-h">Corners</div>' +
+    det('Total corners O/U ' + m.corners.line, 'Over ' + pct1(m.corners.over) + ' · model expects ' + m.corners.model_total + ' · model: ' + cSide, barV(cP, 0.60, 0.55));
+
+  const scores = (m.exact_scores || []).map(e =>
+    '<div class="score-cell"><b>' + esc(e.score) + '</b><span>' + pct1(e.p) + '</span></div>'
+  ).join('');
+
+  return '<details class="more"><summary>All markets</summary>' +
+    '<div class="det-rows">' + rows +
+    '<div class="det-h">Most likely correct scores (' + esc(g.home.abbr) + '-' + esc(g.away.abbr) + ')</div>' +
+    '<div class="scores-grid">' + scores + '</div>' + DET_NOTE +
+    '</div>' + distChart(m, g) + '</details>';
+}
+
+function distChart(m, g) {
+  const d = m.margin_dist || [];
+  if (!d.length) return '';
+  const W = 720, H = 60, n = d.length, gap = 6;
+  const bw = (W - gap * (n - 1)) / n;
+  const max = Math.max(...d, 0.001);
+  let bars = '';
+  for (let i = 0; i < n; i++) {
+    const margin = i - 4; // -4 .. +4 (margen del local)
+    const h = Math.max(1.5, (d[i] / max) * (H - 18));
+    const x = i * (bw + gap);
+    bars += '<rect x="' + x + '" y="' + (H - 16 - h) + '" width="' + bw + '" height="' + h +
+      '" rx="2.5" fill="' + (margin > 0 ? '#2f7bff' : margin < 0 ? '#d8dfe9' : '#b8922e') + '"></rect>';
+    const lbl = margin === 0 ? 'D' : (margin > 0 ? '+' + margin : margin);
+    bars += '<text x="' + (x + bw / 2) + '" y="' + H + '" text-anchor="middle" font-size="9" fill="#8a93a3" font-family="JetBrains Mono,monospace">' + lbl + '</text>';
+  }
+  return '<div class="dist">' +
+    '<div class="dist-lbl"><span>How the score lands: ' + esc(g.home.name) + '\'s margin (D = draw)</span></div>' +
+    '<svg viewBox="0 0 ' + W + ' ' + H + '" preserveAspectRatio="none" role="img" aria-label="Margin distribution">' + bars + '</svg></div>';
+}
+
+/* ============================================================
+   MOMIOS MANUALES DEL USUARIO — recalcula el valor y los
+   veredictos contra los momios de SU casa. Réplica exacta de la
+   lógica de EV del servidor (solo usa probabilidades que ya son
+   públicas en el payload; los coeficientes nunca viajan).
+   ============================================================ */
+const amProb = a => { const n = Number(String(a).replace('+', '')); if (!isFinite(n) || n === 0) return null; return n > 0 ? 100 / (n + 100) : -n / (-n + 100); };
+const parseAm = raw => { if (raw == null) return null; const s = String(raw).trim().replace('+', ''); if (!s) return null; const n = Number(s); return (isFinite(n) && Math.abs(n) >= 100) ? n : null; };
+function devigN(arr) { const c = arr.map(amProb); if (c.some(x => x == null)) return arr.map(() => null); const s = c.reduce((a, b) => a + b, 0); return s > 0 ? c.map(x => x / s) : c; }
+/* mismo blend y barras que el servidor (22% mercado; bet 3%/2.5%) */
+function evOf(p, amOdd, pMkt, floor, betBar, maybeBar) {
+  const imp = amProb(amOdd); if (imp == null || p == null) return null;
+  const pb = pMkt != null ? 0.78 * p + 0.22 * pMkt : p;
+  const ev = pb * (1 / imp) - 1;
+  const verdict = (pb >= floor && ev >= betBar) ? 'bet' : (pb >= floor && ev >= maybeBar) ? 'maybe' : 'skip';
+  return { ev: +ev.toFixed(3), verdict };
+}
+function readUoInputs(gid) {
+  const V = k => { const el = document.getElementById('uo-' + gid + '-' + k); return el ? parseAm(el.value) : null; };
+  const lineEl = document.getElementById('uo-' + gid + '-line');
+  return { mlh: V('mlh'), mld: V('mld'), mla: V('mla'), line: lineEl ? Number(lineEl.value) : 2.5, ovr: V('ovr'), und: V('und'), btsy: V('btsy'), btsn: V('btsn') };
+}
+const fmtAm = a => (a > 0 ? '+' : '') + a;
+
+function recalcUserVerdicts(gid, o) {
+  const g = gamesById[gid];
+  if (!g || !g.markets) return null;
+  const m = g.markets;
+  const repl = {};
+  // 1X2 (requiere los tres momios)
+  if (o.mlh != null && o.mld != null && o.mla != null) {
+    const dv = devigN([o.mlh, o.mld, o.mla]);
+    const opts = [
+      { label: g.home.name + ' to win', p: m.moneyline.home, am: o.mlh, mk: dv[0], txt: '1X2 ' + g.home.abbr },
+      { label: 'Draw', p: m.moneyline.draw, am: o.mld, mk: dv[1], txt: '1X2 draw' },
+      { label: g.away.name + ' to win', p: m.moneyline.away, am: o.mla, mk: dv[2], txt: '1X2 ' + g.away.abbr },
+    ];
+    opts.forEach(x => { const r = evOf(x.p, x.am, x.mk, 0.2, 0.03, 0.01); x.ev = r ? r.ev : null; x.verdict = r ? r.verdict : 'skip'; });
+    const value = opts.filter(x => x.verdict !== 'skip').sort((a, b) => b.ev - a.ev)[0];
+    const best = value || opts.slice().sort((a, b) => b.p - a.p)[0];
+    repl['1x2'] = { label: best.label, prob: best.p, edge: best.ev, verdict: best.verdict, line_txt: best.txt + ' · your odds ' + fmtAm(best.am) };
+  }
+  // Total (línea 1.5/2.5/3.5 + ambos precios)
+  if (o.ovr != null && o.und != null) {
+    const t = (m.totals || []).find(t => t.line === o.line);
+    if (t) {
+      const dv = devigN([o.ovr, o.und]);
+      const sides = [
+        { side: 'Over', p: t.over, am: o.ovr, mk: dv[0], pre: 'O ' },
+        { side: 'Under', p: 1 - t.over, am: o.und, mk: dv[1], pre: 'U ' },
+      ];
+      sides.forEach(x => { const r = evOf(x.p, x.am, x.mk, 0.3, 0.025, 0.01); x.ev = r ? r.ev : null; x.verdict = r ? r.verdict : 'skip'; });
+      const best = sides.slice().sort((a, b) => ((b.ev == null ? -9 : b.ev) - (a.ev == null ? -9 : a.ev)))[0];
+      repl['total'] = { label: best.side + ' ' + o.line + ' goals', prob: best.p, edge: best.ev, verdict: best.verdict, line_txt: best.pre + o.line + ' · your odds ' + fmtAm(best.am) };
+    }
+  }
+  // Ambos anotan (ambos precios)
+  if (o.btsy != null && o.btsn != null) {
+    const dv = devigN([o.btsy, o.btsn]);
+    const sides = [
+      { side: 'YES', p: m.btts.yes, am: o.btsy, mk: dv[0] },
+      { side: 'NO', p: m.btts.no, am: o.btsn, mk: dv[1] },
+    ];
+    sides.forEach(x => { const r = evOf(x.p, x.am, x.mk, 0.2, 0.025, 0.01); x.ev = r ? r.ev : null; x.verdict = r ? r.verdict : 'skip'; });
+    const best = sides.slice().sort((a, b) => ((b.ev == null ? -9 : b.ev) - (a.ev == null ? -9 : a.ev)))[0];
+    repl['btts'] = { label: 'Both teams to score: ' + best.side, prob: best.p, edge: best.ev, verdict: best.verdict, line_txt: 'BTTS · your odds ' + fmtAm(best.am) };
+  }
+  if (!Object.keys(repl).length) return null;
+  // misma estructura y orden que el servidor; DC se conserva tal cual
+  return (g.verdicts || []).map(v => repl[v.market] || v);
+}
+
+function saveUserOdds() { try { localStorage.setItem('rp_mx_odds', JSON.stringify(userOdds)); } catch (e) {} }
+
+function applyUserOdds(gid) {
+  const o = readUoInputs(gid);
+  const list = recalcUserVerdicts(gid, o);
+  const box = document.getElementById('v-' + gid);
+  if (!list || !box) return;
+  userOdds[gid] = o; saveUserOdds();
+  box.innerHTML = vrowsHtml(list, true);
+}
+function resetUserOdds(gid) {
+  delete userOdds[gid]; saveUserOdds();
+  const g = gamesById[gid];
+  const box = document.getElementById('v-' + gid);
+  if (g && box) box.innerHTML = vrowsHtml(g.verdicts);
+  const panel = document.getElementById('uo-' + gid);
+  if (panel) panel.classList.remove('open');
+}
+/* re-aplicar los momios guardados tras cada render */
+function reapplyUserOdds() {
+  for (const gid in userOdds) {
+    if (!gamesById[gid]) continue;
+    const list = recalcUserVerdicts(gid, userOdds[gid]);
+    const box = document.getElementById('v-' + gid);
+    if (list && box) box.innerHTML = vrowsHtml(list, true);
+  }
+}
+$('games').addEventListener('click', e => {
+  const t = e.target.closest('[data-uo],[data-uoapply],[data-uoreset]');
+  if (!t) return;
+  if (t.dataset.uo != null) { const p = document.getElementById('uo-' + t.dataset.uo); if (p) p.classList.toggle('open'); }
+  else if (t.dataset.uoapply != null) applyUserOdds(t.dataset.uoapply);
+  else if (t.dataset.uoreset != null) resetUserOdds(t.dataset.uoreset);
+});
+
+/* ---- login (candado) ---- */
+$('lkGo').addEventListener('click', async () => {
+  $('lkErr').textContent = '';
+  try {
+    const { error } = await sb.auth.signInWithPassword({
+      email: $('lkEmail').value.trim(), password: $('lkPass').value,
+    });
+    if (error) { $('lkErr').textContent = 'Wrong email or password.'; return; }
+    load();
+  } catch (e) { $('lkErr').textContent = 'Couldn\'t log you in.'; }
+});
+$('lkPass').addEventListener('keydown', e => { if (e.key === 'Enter') $('lkGo').click(); });
+
+$('refreshBtn').addEventListener('click', () => load(true));
+
+/* Combo legado (MLB+MX): ofrecer el upgrade al Combo Total. */
+(async () => {
+  if (!sb) return;
+  try {
+    const { data } = await sb.auth.getSession();
+    if (!data || !data.session) return;
+    if (sessionStorage.getItem('comboUpgradeDismissed')) return;
+    const q = await sb.from('entitlements').select('plan,active').eq('active', true);
+    if ((q.data || []).some(r => r.active && r.plan === 'combo_fundador')) {
+      $('comboUpgrade').style.display = 'block';
+      $('comboUpgradeClose').addEventListener('click', () => {
+        sessionStorage.setItem('comboUpgradeDismissed', '1');
+        $('comboUpgrade').style.display = 'none';
+      });
+    }
+  } catch (e) {}
+})();
+$('guestLogin').addEventListener('click', e => { e.preventDefault(); showLock(''); });
+/* Volver al pick gratis sin registrarse: el candado no debe ser
+   una calle sin salida. */
+$('lkGuest').addEventListener('click', () => {
+  $('lockWrap').style.display = 'none';
+  $('appWrap').style.display = 'block';
+  $('jornChip').style.display = '';
+});
+
+/* Al volver del pago (?pago=ok): el webhook puede tardar unos
+   segundos en otorgar el acceso — reintentamos hasta verlo. */
+const _params = new URLSearchParams(location.search);
+if (_params.get('pago') === 'ok') {
+  $('guestMsg').innerHTML = 'Payment received — <strong>turning on your access…</strong>';
+  let _tries = 0;
+  (async function poll() {
+    const bd = await load();
+    if (bd && bd.access === 'full') { history.replaceState(null, '', '/en/mx.html'); return; }
+    if (++_tries < 6) setTimeout(poll, 1800);
+    else $('guestMsg').innerHTML = 'Your payment is still processing. If your access doesn\'t show up in a few minutes, reload the page or reach out to us.';
+  })();
+} else {
+  load();
+}
+</script>
+
+<script>
+/* barra de modelos deslizable (celular): el modelo activo queda a la vista */
+(function () {
+  function centra() {
+    var bar = document.querySelector('.model-toggle');
+    var act = bar && (bar.querySelector('.active') || bar.querySelector('[aria-selected="true"]'));
+    if (!bar || !act || bar.scrollWidth <= bar.clientWidth) return;
+    bar.scrollLeft = Math.max(0, act.offsetLeft - (bar.clientWidth - act.offsetWidth) / 2);
+  }
+  centra(); window.addEventListener('load', centra); setTimeout(centra, 400); /* la barra puede pintarse por JS después */
+})();
+</script>
+<!-- aviso de lanzamiento NBA (27-oct-2026): a todos, 3 veces por cuenta (o por navegador sin sesión); quitar cuando ya no haga falta -->
+<script src="/en/nba-aviso.js" defer></script>
+<script src="/en/telefono.js"></script>
+<script src="/en/telefono-aviso.js" defer></script>
+<script src="/huella.js" defer></script>
+<script src="/lang.js" defer></script>
+</body>
+</html>

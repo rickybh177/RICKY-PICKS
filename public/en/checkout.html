@@ -849,15 +849,15 @@ const modelUrl = p => {
   p = p || '';
   if(p.startsWith('mlb_') || p === 'circulo_fundador') return '/mlb.html';
   if(p.startsWith('nfl_')) return '/en/nfl.html';
-  if(p.startsWith('mx_') || p.startsWith('combo_')) return '/mx.html';
-  if(p.startsWith('epl_')) return '/europa.html?liga=epl';
-  if(p.startsWith('laliga_')) return '/europa.html?liga=laliga';
-  if(p.startsWith('bundesliga_')) return '/europa.html?liga=bundesliga';
-  if(p.startsWith('ucl_')) return '/europa.html?liga=ucl';
-  for(const l of ['seriea','ligue1','uel','uecl','mls']) if(p.startsWith(l + '_')) return '/europa.html?liga=' + l;
-  if(p.startsWith('nhl_')) return '/nhl.html';
+  if(p.startsWith('mx_') || p.startsWith('combo_')) return '/en/mx.html';
+  if(p.startsWith('epl_')) return '/en/europa.html?liga=epl';
+  if(p.startsWith('laliga_')) return '/en/europa.html?liga=laliga';
+  if(p.startsWith('bundesliga_')) return '/en/europa.html?liga=bundesliga';
+  if(p.startsWith('ucl_')) return '/en/europa.html?liga=ucl';
+  for(const l of ['seriea','ligue1','uel','uecl','mls']) if(p.startsWith(l + '_')) return '/en/europa.html?liga=' + l;
+  if(p.startsWith('nhl_')) return '/en/nhl.html';
   if(p.startsWith('nba_')) return '/en/nba.html';
-  if(p.startsWith('europa_')) return '/europa.html';
+  if(p.startsWith('europa_')) return '/en/europa.html';
   return '/en/mis-modelos.html';
 };
 /* Pega parámetros a una URL que puede o no traer query ya. */
@@ -879,22 +879,22 @@ const conQuery = (url, q) => url + (url.includes('?') ? '&' : '?') + q;
     go.href = '/mlb.html';
     go.textContent = 'Go to the MLB Model →';
   } else if(planId.startsWith('mx_')){
-    go.href = '/mx.html';
+    go.href = '/en/mx.html';
     go.textContent = 'Go to the Liga MX Model →';
   } else if(planId.startsWith('combo_')){
-    go.href = '/mx.html';
+    go.href = '/en/mx.html';
     go.textContent = 'Go to your models →';
   } else if(planId.startsWith('epl_')){
-    go.href = '/europa.html?liga=epl';
+    go.href = '/en/europa.html?liga=epl';
     go.textContent = 'Go to the Premier League Model →';
   } else if(planId.startsWith('laliga_')){
-    go.href = '/europa.html?liga=laliga';
+    go.href = '/en/europa.html?liga=laliga';
     go.textContent = 'Go to the LaLiga Model →';
   } else if(planId.startsWith('bundesliga_')){
-    go.href = '/europa.html?liga=bundesliga';
+    go.href = '/en/europa.html?liga=bundesliga';
     go.textContent = 'Go to the Bundesliga Model →';
   } else if(planId.startsWith('ucl_')){
-    go.href = '/europa.html?liga=ucl';
+    go.href = '/en/europa.html?liga=ucl';
     go.textContent = 'Go to the Champions League Model →';
   } else if(['seriea','ligue1','uel','uecl','mls','nhl'].some(l => planId.startsWith(l + '_'))){
     const m = planId.split('_')[0];

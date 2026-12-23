@@ -1124,7 +1124,7 @@ function refreshUI(){
    botones que llevan a los planes de ese modelo lo mandan directo a su
    modelo. Sin sesión, o sin ese modelo, todo sigue igual. Lo decide
    /api/my-access, nunca el navegador. */
-const MODEL_PAGE = { mlb: '/mlb.html', mx: '/mx.html', nfl: '/en/nfl.html', nba: '/en/nba.html', epl: '/europa.html?liga=epl', laliga: '/europa.html?liga=laliga', bundesliga: '/europa.html?liga=bundesliga', ucl: '/europa.html?liga=ucl', nhl: '/nhl.html', seriea: '/europa.html?liga=seriea', ligue1: '/europa.html?liga=ligue1', uel: '/europa.html?liga=uel', uecl: '/europa.html?liga=uecl', mls: '/europa.html?liga=mls' };
+const MODEL_PAGE = { mlb: '/mlb.html', mx: '/en/mx.html', nfl: '/en/nfl.html', nba: '/en/nba.html', epl: '/en/europa.html?liga=epl', laliga: '/en/europa.html?liga=laliga', bundesliga: '/en/europa.html?liga=bundesliga', ucl: '/en/europa.html?liga=ucl', nhl: '/en/nhl.html', seriea: '/en/europa.html?liga=seriea', ligue1: '/en/europa.html?liga=ligue1', uel: '/en/europa.html?liga=uel', uecl: '/en/europa.html?liga=uecl', mls: '/en/europa.html?liga=mls' };
 const MODEL_NAME = { mlb: 'MLB', mx: 'Liga MX', nfl: 'NFL', nba: 'NBA', epl: 'Premier', laliga: 'LaLiga', bundesliga: 'Bundesliga', ucl: 'Champions', nhl: 'NHL', seriea: 'Serie A', ligue1: 'Ligue 1', uel: 'Europa League', uecl: 'Conference', mls: 'MLS' };
 let _acceso = null, _accesoDe = null;
 async function atajosDeCliente(){

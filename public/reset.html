@@ -1,6 +1,16 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
+<script>
+/* El correo de restablecer siempre apunta aquí (es la dirección dada de
+   alta en Supabase). Quien usa el sitio en inglés se pasa a su gemela
+   ANTES de leer el enlace, conservando el token que viene en la URL. */
+(function () {
+  var c = /(?:^|;\s*)lang=(en|es)\b/.exec(document.cookie || '');
+  var en = c ? c[1] === 'en' : /^en/i.test(navigator.language || '');
+  if (en) location.replace('/en/reset.html' + location.search + location.hash);
+})();
+</script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="canonical" href="https://dattip.com/reset.html">

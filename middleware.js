@@ -23,7 +23,7 @@
    Para sumar una página: agregarla a `matcher` y a public/lang.js.
    ============================================================ */
 export const config = {
-  matcher: ['/', '/index.html', '/producto.html', '/checkout.html', '/mis-modelos.html', '/nfl.html', '/nba.html'],
+  matcher: ['/', '/index.html', '/producto.html', '/checkout.html', '/mis-modelos.html', '/nfl.html', '/nba.html', '/nhl.html', '/mx.html', '/europa.html'],
 };
 
 const BOT = /bot|crawl|spider|slurp|facebookexternalhit|meta-externalagent|whatsapp|telegram|twitter|linkedin|pinterest|preview|lighthouse|pagespeed|headless|curl|wget|python|vercel/i;

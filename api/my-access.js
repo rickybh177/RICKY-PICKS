@@ -88,7 +88,9 @@ module.exports = async function handler(req, res) {
          tarjeta. El principal es el de pesos: es lo que se cobra por
          default en las dos pasarelas. */
       const us = precioDe(pl, ents, 'USD', { sinFundador });
-      ofertas[pl] = { ...o, usd: us ? us.price : null, lista_usd: us ? us.lista : null };
+      ofertas[pl] = { ...o, usd: us ? us.price : null, lista_usd: us ? us.lista : null,
+        /* cuánto más al mes, en dólares (lo pinta el sitio en inglés) */
+        sube_usd: us && us.sube != null ? us.sube : null };
     }
 
     /* Lo vencido AGRUPADO POR PLAN, para poder hablarle a cada quien de
@@ -116,6 +118,10 @@ module.exports = async function handler(req, res) {
         const lista = montoDe(g.plan, 'MXN');
         const fundador = founder && founder.plan === g.plan ? founder.precios.MXN : null;
         const precio = fundador != null ? fundador : lista;
+        /* lo mismo en dólares, para el sitio en inglés (null si ese plan no se vende en USD) */
+        const listaUsd = montoDe(g.plan, 'USD');
+        const fundadorUsd = founder && founder.plan === g.plan && founder.precios.USD != null ? founder.precios.USD : null;
+        const precio_usd = fundadorUsd != null ? fundadorUsd : listaUsd;
         /* A dónde mandarlo: si su plan sigue a la venta, al checkout de
            ese plan; si ya no existe (semanas, combos legado), a la
            página del primer modelo que tenía. */
@@ -123,7 +129,7 @@ module.exports = async function handler(req, res) {
         const reactivar = vendible
           ? require('../lib/en').prefijo(req) + '/checkout.html?plan=' + encodeURIComponent(g.plan)
           : require('../lib/en').prefijo(req) + '/producto.html?m=' + encodeURIComponent(g.products[0] || 'mlb');
-        return { ...g, tipo, precio, precio_lista: lista, es_fundador: precio != null && lista != null && precio < lista, reactivar };
+        return { ...g, tipo, precio, precio_usd, precio_lista: lista, es_fundador: precio != null && lista != null && precio < lista, reactivar };
       });
     })();
     /* Plan "a elegir" que tenga: tres_mensual o cinco_mensual (el campo

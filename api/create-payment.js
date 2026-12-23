@@ -42,7 +42,7 @@ function destForPlanEs(planId) {
 /* Sitio en inglés (?lang=en): las páginas que ya existen en /en/ regresan ahí. */
 function destForPlan(planId, en) {
   const d = destForPlanEs(planId);
-  return en && /^(nfl|nba|mis-modelos)\.html/.test(d) ? 'en/' + d : d;
+  return en && /^(nfl|nba|nhl|mx|europa|mis-modelos)\.html/.test(d) ? 'en/' + d : d;
 }
 const sep = dest => (dest.includes('?') ? '&' : '?');
 

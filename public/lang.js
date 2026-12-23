@@ -11,7 +11,7 @@
    botón EN (el <a> se esconde si su página no está en la lista).
    ============================================================ */
 (function () {
-  var EN = ['/', '/index.html', '/producto.html', '/checkout.html', '/mis-modelos.html', '/nfl.html', '/nba.html'];
+  var EN = ['/', '/index.html', '/producto.html', '/checkout.html', '/mis-modelos.html', '/nfl.html', '/nba.html', '/nhl.html', '/mx.html', '/europa.html', '/reset.html'];
   var path = location.pathname;
   var enIngles = /^\/en(\/|$)/.test(path);
   var base = enIngles ? (path.replace(/^\/en/, '') || '/') : path;

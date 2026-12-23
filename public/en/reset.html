@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="canonical" href="https://dattip.com/en/reset.html">
+<meta name="robots" content="noindex, nofollow">
+<meta property="og:site_name" content="Dattip">
+<meta property="og:title" content="Reset password — Dattip">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://dattip.com/en/reset.html">
+<meta property="og:image" content="https://dattip.com/og-dattip.png">
+<meta property="og:locale" content="es_MX">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://dattip.com/og-dattip.png">
+<title>Reset password — Dattip</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text','Inter','Segoe UI',Roboto,sans-serif;background:#f5f7fa;color:#16181d;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px;-webkit-font-smoothing:antialiased}
+  .card{background:#fff;border:1px solid #e7ebf1;border-radius:24px;padding:34px 30px;width:100%;max-width:400px;box-shadow:0 10px 40px -18px rgba(22,24,29,.18);text-align:center}
+  .card img{width:64px;height:64px;border-radius:50%;margin-bottom:14px}
+  h2{font-size:22px;font-weight:800;letter-spacing:-.02em;margin-bottom:8px}
+  p{font-size:14px;color:#6e7787;margin-bottom:24px}
+  input{width:100%;background:#f5f7fa;border:1.5px solid #e7ebf1;border-radius:14px;padding:13px 15px;color:#16181d;font-size:15px;outline:none;margin-bottom:10px;font-family:inherit}
+  input:focus{border-color:#2f7bff;background:#fff}
+  button{width:100%;background:#2f7bff;color:#fff;border:none;border-radius:980px;padding:14px;font-size:15px;font-weight:700;cursor:pointer;font-family:inherit;margin-top:6px}
+  button:hover:not(:disabled){background:#1d4ed8}
+  button:disabled{opacity:.5;cursor:not-allowed}
+  .msg{margin-top:14px;font-size:13px;text-align:center;padding:12px;border-radius:14px;display:none}
+  .msg.ok{display:block;background:rgba(22,163,74,.08);color:#16a34a}
+  .msg.bad{display:block;background:rgba(220,38,38,.06);color:#dc2626}
+  a{color:#2f7bff;text-decoration:none;font-size:13px;font-weight:500}
+</style>
+<link rel="icon" type="image/png" href="/img/favicon.png">
+<link rel="apple-touch-icon" href="/img/icono-180.png">
+<link rel="stylesheet" href="/marca.css">
+</head>
+<body>
+<div class="card">
+  <img src="/img/icono-180.png" alt="Dattip" style="border-radius:0">
+  <h2>New password</h2>
+  <p>Enter your new password to get into Dattip.</p>
+  <input type="password" id="pass1" placeholder="New password" autocomplete="new-password">
+  <input type="password" id="pass2" placeholder="Confirm password" autocomplete="new-password">
+  <button id="btn">Save password</button>
+  <div class="msg" id="msg"></div>
+  <div style="text-align:center;margin-top:20px"><a href="/en/">← Back to home</a></div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<script>
+const SUPA_URL = 'https://juzfncioexyerhwweaui.supabase.co';
+const SUPA_KEY = 'sb_publishable_9l3PIKomRJ5nQF3nXPXkgQ_0Osam0vj';
+const sb = supabase.createClient(SUPA_URL, SUPA_KEY);
+
+const btn = document.getElementById('btn');
+const msg = document.getElementById('msg');
+
+function showMsg(text, type){ msg.textContent=text; msg.className='msg '+type; }
+
+// Deshabilitar botón hasta que la sesión de recovery esté lista
+btn.disabled = true;
+btn.textContent = 'Checking link…';
+
+sb.auth.onAuthStateChange((event, session) => {
+  if (event === 'PASSWORD_RECOVERY') {
+    btn.disabled = false;
+    btn.textContent = 'Save password';
+  } else if (!session) {
+    showMsg('Invalid or expired link. Request a new one.', 'bad');
+    btn.disabled = true;
+  }
+});
+
+btn.addEventListener('click', async () => {
+  const p1 = document.getElementById('pass1').value;
+  const p2 = document.getElementById('pass2').value;
+  if(!p1 || p1.length < 6){ showMsg('Your password must be at least 6 characters.','bad'); return; }
+  if(p1 !== p2){ showMsg('Passwords don’t match.','bad'); return; }
+  btn.disabled = true; btn.textContent = 'Guardando…';
+  const { error } = await sb.auth.updateUser({ password: p1 });
+  if(error){ showMsg(error.message,'bad'); btn.disabled=false; btn.textContent='Save password'; return; }
+  showMsg('Password updated! Redirecting…','ok');
+  setTimeout(() => { location.href = '/en/'; }, 2000);
+});
+</script>
+</body>
+</html>
