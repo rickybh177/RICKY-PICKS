@@ -1,0 +1,1180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Meta Pixel Code -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '1031713479672830');
+fbq('track', 'PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none"
+src="https://www.facebook.com/tr?id=1031713479672830&ev=PageView&noscript=1"
+/></noscript>
+<!-- End Meta Pixel Code -->
+<meta charset="UTF-8">
+<script src="/en/telefono.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="canonical" href="https://dattip.com/en/">
+<link rel="alternate" hreflang="es" href="https://dattip.com/">
+<link rel="alternate" hreflang="en" href="https://dattip.com/en/">
+<link rel="alternate" hreflang="x-default" href="https://dattip.com/">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta property="og:site_name" content="Dattip">
+<meta property="og:title" content="Dattip — Data beats the cappers">
+<meta property="og:description" content="A model plays every game 10,000 times and flags where your sportsbook is overpaying. NFL, NBA, NHL, MLS, Premier League, Champions League and more. Free pick every week.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://dattip.com/en/">
+<meta property="og:image" content="https://dattip.com/og-dattip.png">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://dattip.com/og-dattip.png">
+<title>Dattip — Data beats the cappers</title>
+<meta name="description" content="A model plays every game 10,000 times and flags where your sportsbook is overpaying. NFL, NBA, NHL, MLS, Premier League, Champions League and more. Free pick every week.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+  /* ============================================================
+     LANDING (21-sep-2026) — una columna, una idea por pantalla, un
+     solo botón que se repite y el precio visible desde el hero.
+     El pick gratis en vivo ES el hero; el visitante prueba el
+     producto antes de que se le pida nada.
+     ============================================================ */
+  :root {
+    --g0: #ffffff; --g1: #f5f7fa; --g2: #eef2f7;
+    --line: #e7ebf1; --line-2: #d8dfe9;
+    --text: #14181e; --muted: #667084; --faint: #8a93a3;
+    --ink: #0b1e3f;
+    --blue: #2f7bff; --blue-deep: #1d4ed8; --blue-tint: rgba(47,123,255,0.08);
+    --bet: #16a34a; --bet-bg: rgba(22,163,74,0.1);
+    --maybe: #2f7bff; --maybe-bg: rgba(47,123,255,0.08);
+    --skip: #dc2626; --skip-bg: rgba(220,38,38,0.08);
+    --col: 640px;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { background: var(--g0); color: var(--text);
+    font-family: 'Inter Tight', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    line-height: 1.5; -webkit-font-smoothing: antialiased; font-size: 16px;
+    /* espacio para la barra pegada abajo */
+    padding-bottom: 84px; }
+  a { color: var(--blue); }
+  button { font: inherit; color: inherit; background: none; border: none; cursor: pointer; }
+  .mono { font-family: 'JetBrains Mono', monospace; }
+  .wrap { max-width: var(--col); margin: 0 auto; padding: 0 20px; }
+
+  /* ---- NAV ---- */
+  nav { position: sticky; top: 0; z-index: 40; background: rgba(255,255,255,0.86);
+    backdrop-filter: blur(16px) saturate(1.4); -webkit-backdrop-filter: blur(16px) saturate(1.4);
+    border-bottom: 1px solid transparent; transition: border-color .2s; }
+  nav.scrolled { border-bottom-color: var(--line); }
+  nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 58px; gap: 10px; max-width: 1180px; }
+  .logo { display: flex; align-items: center; gap: 9px; text-decoration: none; font-weight: 700;
+    font-size: 0.95rem; letter-spacing: -0.01em; color: var(--text); white-space: nowrap; }
+  .logo .mark { width: 27px; height: 27px; border-radius: 8px; border: 1.5px solid var(--blue);
+    color: var(--blue); display: flex; align-items: center; justify-content: center;
+    font-family: 'JetBrains Mono', monospace; font-size: 0.56rem; font-weight: 700; }
+  /* Logotipo partido: DAT en tinta, TIP en azul. La marca se escribe
+     así en todo el sitio — si cambia el color, cambia aquí y en ningún
+     otro lado. */
+  .logo .tip { color: var(--blue); }
+  .nav-actions { display: flex; align-items: center; gap: 8px; }
+  .nav-btn { font-size: 0.82rem; font-weight: 600; color: var(--text); border: 1px solid var(--line-2);
+    padding: 9px 15px; border-radius: 10px; white-space: nowrap; transition: border-color .15s; text-decoration: none; }
+  .nav-btn:hover { border-color: var(--blue); }
+
+  /* ---- SECCIONES ---- */
+  section { padding: 64px 0; }
+  section + section { border-top: 1px solid var(--line); }
+  .eyebrow { display: block; font-family: 'JetBrains Mono', monospace; font-size: 0.66rem; font-weight: 700;
+    letter-spacing: 0.24em; text-transform: uppercase; color: var(--blue); margin-bottom: 14px; }
+  h1, h2 { font-weight: 800; letter-spacing: -0.035em; line-height: 1.04; text-wrap: balance; }
+  h1 { font-size: clamp(2.1rem, 7.4vw, 3rem); color: var(--ink); margin-bottom: 22px; }
+  h1 em { font-style: normal; color: var(--blue); }
+  h2 { font-size: clamp(1.7rem, 5.6vw, 2.3rem); margin-bottom: 14px; }
+  .lede { color: var(--muted); font-size: 1.02rem; margin-bottom: 18px; max-width: 58ch; }
+  .lede strong { color: var(--text); font-weight: 600; }
+
+  /* ---- BOTÓN ÚNICO ---- */
+  .cta { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%;
+    padding: 16px 18px; border-radius: 14px; font-weight: 700; font-size: 1rem;
+    background: var(--blue); color: #fff; text-decoration: none; transition: background .15s, transform .15s; }
+  .cta:hover { background: var(--blue-deep); }
+  .cta:active { transform: translateY(1px); }
+  .under { font-family: 'JetBrains Mono', monospace; font-size: 0.7rem; color: var(--muted);
+    text-align: center; margin-top: 10px; letter-spacing: 0.02em; }
+
+  /* ---- HERO: el pick gratis en vivo ---- */
+  .hero { padding: 34px 0 56px; background: linear-gradient(180deg, #ffffff 0%, #f4f7ff 45%, #eaf0ff 100%); }
+  .hero .wrap { max-width: 600px; }
+
+  /* Selector de liga: el mismo de producto.html, pero cambia el pick en
+     su sitio en vez de navegar. Se desliza a los lados en el celular. */
+  .model-toggle { display: flex; background: var(--g2); border: 1px solid var(--line);
+    border-radius: 980px; padding: 4px; gap: 2px; margin-bottom: 22px;
+    overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+  .model-toggle::-webkit-scrollbar { display: none; }
+  .model-toggle button { display: flex; align-items: center; justify-content: center; gap: 7px; flex: none;
+    font-size: 0.86rem; font-weight: 600; color: var(--muted); padding: 9px 16px; border-radius: 980px;
+    transition: color .15s, background .15s; white-space: nowrap; }
+  .model-toggle button:hover { color: var(--text); }
+  .model-toggle button[aria-selected="true"] { background: var(--g0); color: var(--blue-deep);
+    box-shadow: 0 2px 10px -4px rgba(20,24,30,0.18); }
+
+  .live-head { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }
+  .live-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--bet);
+    box-shadow: 0 0 8px var(--bet); animation: pulse 2s ease-in-out infinite; }
+  @keyframes pulse { 50% { opacity: 0.35; } }
+  .live-lbl { font-family: 'JetBrains Mono', monospace; font-size: 0.64rem; font-weight: 700;
+    letter-spacing: 0.18em; text-transform: uppercase; color: var(--bet); }
+  .live-sub { font-family: 'JetBrains Mono', monospace; font-size: 0.64rem; font-weight: 600;
+    letter-spacing: 0.06em; color: var(--faint); margin-left: auto; white-space: nowrap; }
+
+  /* ---- LO QUE VES ADENTRO ---- */
+  .wow { display: grid; gap: 14px; padding: 26px 0; border-top: 1px solid var(--line); }
+  .wow:first-of-type { border-top: 0; }
+  .wow-txt b { display: block; font-size: 1.2rem; font-weight: 800; letter-spacing: -0.025em; margin-bottom: 6px; color: var(--ink); }
+  .wow-txt span { color: var(--muted); font-size: 0.95rem; }
+  .wow-card { background: #0e131c; border-radius: 16px; padding: 16px 18px; color: #e9edf4;
+    box-shadow: 0 24px 60px -30px rgba(11,30,63,0.55); }
+  .wc-meta { font-family: 'JetBrains Mono', monospace; font-size: 0.6rem; font-weight: 600; letter-spacing: 0.08em;
+    text-transform: uppercase; color: #8b96a8; margin-bottom: 10px; }
+  .wc-row { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; padding: 8px 0;
+    border-top: 1px solid #1e2634; font-size: 0.9rem; }
+  .wc-row:first-of-type { border-top: 0; }
+  .wc-row span { color: #b9c3d3; }
+  /* Sobre la card oscura los chips van sólidos, como el chip de la card del pick. */
+  .wow-card .vchip { display: inline-block; border: 0; padding: 6px 12px; }
+  .wow-card .vchip.bet { background: #16a34a; color: #04220f; }
+  .wow-card .vchip.maybe { background: #2f7bff; color: #04122e; }
+  .wow-card .vchip.skip { background: #f2695c; color: #2b0606; }
+  .wc-row b { font-family: 'JetBrains Mono', monospace; font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .wc-row.hi b { color: #6ea2ff; font-size: 1.15rem; }
+  .wc-bar { position: relative; height: 6px; border-radius: 4px; background: #1e2634; margin: 14px 0 26px; }
+  .wc-bar i { display: block; height: 100%; border-radius: 4px; background: #46536b; }
+  .wc-bar em { position: absolute; top: 10px; transform: translateX(-50%); font-style: normal;
+    font-family: 'JetBrains Mono', monospace; font-size: 0.6rem; color: #8b96a8; }
+  .wc-bar u { position: absolute; top: -5px; width: 16px; height: 16px; border-radius: 50%; background: #2f7bff;
+    transform: translateX(-50%); box-shadow: 0 0 0 4px rgba(47,123,255,0.25); }
+  .wc-pick { display: flex; align-items: center; gap: 10px; background: rgba(22,163,74,0.1);
+    border: 1px solid rgba(22,163,74,0.32); border-radius: 10px; padding: 10px 12px; font-weight: 700; font-size: 0.92rem; }
+  .wc-pick .pk-chip { font-family: 'JetBrains Mono', monospace; font-size: 0.58rem; font-weight: 700; letter-spacing: 0.12em;
+    padding: 4px 8px; border-radius: 6px; background: #16a34a; color: #04220f; }
+  .wc-scores { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 10px; }
+  .wc-scores div { border: 1px solid #1e2634; border-radius: 10px; padding: 10px 6px; text-align: center; }
+  .wc-scores div.on { border-color: #2f7bff; background: rgba(47,123,255,0.12); }
+  .wc-scores b { display: block; font-size: 1.25rem; font-weight: 800; letter-spacing: -0.03em; }
+  .wc-scores span { font-family: 'JetBrains Mono', monospace; font-size: 0.66rem; color: #8b96a8; }
+  .wc-scores div.on span { color: #6ea2ff; }
+  .wc-hist { display: flex; align-items: flex-end; gap: 4px; height: 64px; margin: 4px 0 12px; }
+  .wc-hist i { flex: 1; background: #46536b; border-radius: 2px 2px 0 0; }
+  .wc-hist i.h { background: #2f7bff; }
+  @media (min-width: 700px) { .wow { grid-template-columns: 1fr 1fr; align-items: center; } }
+
+  /* ---- Y EL TIPSTER: franja azul marino, el único quiebre de la página ---- */
+  .tipster { background: var(--ink); color: #fff; border-top: 0; }
+  .tipster .eyebrow { color: #8fb3ff; }
+  .tipster h2 { color: #fff; }
+  .tipster .lede { color: #b9c6e0; }
+  .li { display: grid; grid-template-columns: 34px 1fr; gap: 12px; padding: 14px 0; border-top: 1px solid var(--line); }
+  .li:first-of-type { border-top: 0; }
+  .li b { display: block; font-weight: 700; letter-spacing: -0.01em; }
+  .li span { color: var(--muted); font-size: 0.92rem; display: block; }
+  .li span strong { color: var(--text); font-weight: 700; }
+  .li .n { font-family: 'JetBrains Mono', monospace; font-size: 0.78rem; color: var(--blue); font-weight: 700; padding-top: 3px; }
+  .li .x { width: 22px; height: 22px; border-radius: 50%; background: rgba(242,105,92,0.2); color: #ff8a7a;
+    display: grid; place-items: center; font-weight: 800; font-size: 0.8rem; }
+  .tipster .li { border-top-color: rgba(255,255,255,0.12); }
+  .tipster .li .vs { display: block; margin-top: 4px; color: #8fb3ff; font-weight: 600; font-size: 0.92rem; }
+
+  /* ---- CÓMO FUNCIONA ---- */
+  .ligas { display: flex; flex-wrap: wrap; gap: 8px; margin: 6px 0 4px; }
+  .liga { border: 1.5px solid var(--line-2); border-radius: 12px; padding: 7px 12px; font-weight: 700;
+    font-size: 0.82rem; color: var(--text); text-decoration: none; transition: border-color .15s, color .15s; }
+  .liga:hover { border-color: var(--blue); color: var(--blue-deep); }
+
+  /* Los mismos chips de veredicto que la página del modelo. */
+  .li .vline { display: flex; align-items: flex-start; gap: 14px; margin-top: 12px; }
+  .vchip { flex: none; font-style: normal; font-family: 'JetBrains Mono', monospace; font-size: 0.6rem; font-weight: 700;
+    letter-spacing: 0.1em; padding: 5px 11px; border-radius: 6px; white-space: nowrap; margin-top: 2px; }
+  .vchip.bet { background: var(--bet-bg); color: var(--bet); border: 1px solid rgba(22,163,74,0.3); }
+  .vchip.maybe { background: var(--maybe-bg); color: var(--maybe); border: 1px solid rgba(47,123,255,0.3); }
+  .vchip.skip { background: var(--skip-bg); color: var(--skip); border: 1px solid rgba(220,38,38,0.25); }
+
+  /* ---- COMPARA ---- */
+  .cmp { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+  .cmp th { font-family: 'JetBrains Mono', monospace; font-size: 0.64rem; letter-spacing: 0.16em; text-transform: uppercase;
+    text-align: left; padding: 8px 6px; color: var(--muted); border-bottom: 1px solid var(--line); font-weight: 700; }
+  .cmp th.d { color: var(--blue); }
+  .cmp td { padding: 11px 6px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  .cmp td:first-child { color: var(--muted); width: 32%; }
+  .cmp td.d { font-weight: 600; }
+
+  /* ---- RÉCORD + PRECIOS ---- */
+  .big { font-family: 'JetBrains Mono', monospace; font-size: clamp(3.4rem, 14vw, 4.6rem); font-weight: 700;
+    letter-spacing: -0.04em; line-height: 1; color: var(--blue); margin: 0 0 34px; }
+  .big small { font-size: 1rem; color: var(--muted); font-weight: 500; letter-spacing: 0; display: block;
+    margin-top: 8px; font-family: 'Inter Tight', sans-serif; max-width: 34ch; }
+  .price { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 14px 0; border-top: 1px solid var(--line); }
+  .price:first-of-type { border-top: 0; }
+  .price b { display: block; font-weight: 700; }
+  .price span { color: var(--muted); font-size: 0.84rem; }
+  .price .amt { font-family: 'JetBrains Mono', monospace; font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; font-size: 1.05rem; }
+  .price .amt i { font-style: normal; color: var(--muted); font-weight: 500; font-size: 0.72rem; }
+  .price.hot { background: var(--blue-tint); margin: 0 -12px; padding: 14px 12px; border-radius: 12px; border-top: 0; }
+  .price.hot + .price { border-top: 0; }
+  .precios-note { font-family: 'JetBrains Mono', monospace; font-size: 0.7rem; color: var(--muted); margin-top: 12px; letter-spacing: 0.02em; }
+
+  /* ---- RESEÑAS: capturas de Instagram en carril horizontal ---- */
+  .reviews { margin: 0 0 40px; }
+  .rv-title { color: var(--blue); }
+  .rv-track { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 4px 0 10px;
+    scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+  .rv-track::-webkit-scrollbar { display: none; }
+  .rv-track img { flex: none; width: 210px; aspect-ratio: 9 / 16; object-fit: cover; border-radius: 16px;
+    border: 1px solid var(--line); scroll-snap-align: start; background: var(--g1); }
+  .rv-track:empty { display: none; }
+  .rv-more { display: inline-block; margin-top: 6px; font-size: 0.9rem; font-weight: 700; color: var(--blue); text-decoration: none; }
+
+  /* ---- FAQ ---- */
+  details { border-top: 1px solid var(--line); padding: 13px 0; }
+  details:first-of-type { border-top: 0; }
+  summary { font-weight: 600; cursor: pointer; list-style: none; display: flex; justify-content: space-between; gap: 12px; }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: "+"; color: var(--muted); font-family: 'JetBrains Mono', monospace; }
+  details[open] summary::after { content: "–"; }
+  details p { margin-top: 8px; color: var(--muted); font-size: 0.92rem; }
+
+  /* ---- CIERRE ---- */
+  .final h2 { margin-bottom: 8px; }
+
+  /* ---- BARRA PEGADA ABAJO: aparece cuando el botón del hero sale de cuadro ---- */
+  .sticky-cta { position: fixed; left: 0; right: 0; bottom: 0; z-index: 30; padding: 10px 16px 16px;
+    background: linear-gradient(180deg, rgba(255,255,255,0), #fff 40%);
+    transform: translateY(110%); transition: transform .25s ease; }
+  .sticky-cta.on { transform: none; }
+  .sticky-cta .cta { max-width: var(--col); margin: 0 auto; box-shadow: 0 12px 30px -12px rgba(47,123,255,0.6); }
+
+  /* ---- FOOTER ---- */
+  footer { border-top: 1px solid var(--line); padding: 34px 0 30px; }
+  footer .wrap { display: flex; flex-direction: column; gap: 14px; }
+  .social { display: inline-flex; align-items: center; gap: 7px; font-size: 0.86rem; font-weight: 600;
+    color: var(--muted); text-decoration: none; }
+  .social svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.8; }
+  .resp { font-size: 0.74rem; color: var(--faint); line-height: 1.55; }
+  .resp strong { color: var(--muted); }
+
+  /* ---- CARRUSEL DEL PICK GRATIS (el mismo de producto.html) ----
+     Paleta en duro: la card es oscura sobre un hero claro. */
+  .freepick { min-width: 0; width: 100%; }
+  .freepick .deck { position: relative; min-width: 0; }
+  .freepick .viewport { overflow: hidden; min-width: 0; transition: height .3s ease; }
+  .freepick .slides { display: flex; align-items: flex-start; gap: 16px;
+    transition: transform .34s cubic-bezier(.22,.61,.36,1); will-change: transform; }
+  .freepick .slide { flex: 0 0 100%; min-width: 0; }
+  .freepick .dots-row { display: flex; align-items: center; justify-content: center; gap: 16px; margin-top: 14px; }
+  .freepick .arrow { width: 34px; height: 34px; border-radius: 50%; background: #fff;
+    border: 1px solid #d8dfe9; flex: none; display: flex; align-items: center; justify-content: center; color: #0b1e3f;
+    transition: opacity .15s ease, background .15s ease, color .15s ease, border-color .15s ease; }
+  .freepick .arrow:hover { background: #2f7bff; border-color: #2f7bff; color: #fff; }
+  .freepick .arrow.off { opacity: 0.25; pointer-events: none; }
+  .freepick .arrow svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2.2;
+    stroke-linecap: round; stroke-linejoin: round; }
+  .freepick .dots { display: flex; justify-content: center; gap: 7px; }
+  .freepick .dots button { width: 7px; height: 7px; border-radius: 50%; background: #d8dfe9; transition: all .18s; }
+  .freepick .dots button.on { background: #2f7bff; width: 20px; border-radius: 4px; }
+  /* En pantallas anchas las flechas viven a los lados de la card, a la
+     altura del porcentaje grande, como en producto.html. */
+  @media (min-width: 700px) {
+    .hero .wrap { max-width: 690px; }
+    .freepick { position: relative; padding: 0 44px; }
+    .live-head, .cta, .under, .model-toggle, h1 { margin-left: 44px; margin-right: 44px; }
+    .freepick .dots-row .arrow { position: absolute; top: 45%; transform: translateY(-50%); z-index: 5;
+      box-shadow: 0 12px 28px -10px rgba(11,30,63,0.35); }
+    .freepick .arrow.off { opacity: 0; }
+    .freepick .arrow.prev { left: 0; } .freepick .arrow.next { right: 0; }
+  }
+
+  .freepick .pk { background: #0e131c; border-radius: 18px; padding: 22px; color: #e9edf4;
+    box-shadow: 0 30px 70px -34px rgba(11,30,63,0.55); }
+  .freepick .pk-meta { font-family: 'JetBrains Mono', monospace; font-size: 0.62rem; font-weight: 600;
+    letter-spacing: 0.08em; text-transform: uppercase; color: #8b96a8; margin-bottom: 16px; }
+  .freepick .pk-team { display: grid; grid-template-columns: 38px 1fr auto; gap: 13px; align-items: center; padding: 9px 0; }
+  .freepick .pk-team img { width: 38px; height: 38px; object-fit: contain; }
+  .freepick .pk-team .tn { font-weight: 700; font-size: 1.05rem; letter-spacing: -0.015em; }
+  .freepick .pk-team .tn small { display: block; font-weight: 450; font-size: 0.74rem; color: #8b96a8; }
+  .freepick .pk-team .pr { font-family: 'JetBrains Mono', monospace; font-weight: 700; font-size: 1.2rem;
+    font-variant-numeric: tabular-nums; color: #8b96a8; }
+  .freepick .pk-team.fav .pr { color: #6ea2ff; }
+  .freepick .pk-bar { display: flex; height: 5px; border-radius: 4px; overflow: hidden; margin: 14px 0 16px; background: #1e2634; }
+  .freepick .pk-bar i { display: block; height: 100%; }
+  .freepick .pk-bar .a { background: #46536b; } .freepick .pk-bar .h { background: #2f7bff; }
+  .freepick .pk-pick { display: flex; align-items: center; gap: 12px; background: rgba(22,163,74,0.1);
+    border: 1px solid rgba(22,163,74,0.32); border-radius: 12px; padding: 13px 15px; }
+  .freepick .pk-pick.is-maybe { background: rgba(47,123,255,0.1); border-color: rgba(47,123,255,0.34); }
+  .freepick .pk-pick.is-skip { background: rgba(242,105,92,0.1); border-color: rgba(242,105,92,0.3); }
+  .freepick .pk-chip { font-family: 'JetBrains Mono', monospace; font-size: 0.6rem; font-weight: 700;
+    letter-spacing: 0.12em; padding: 5px 10px; border-radius: 7px; background: #16a34a; color: #04220f; }
+  .freepick .pk-pick.is-maybe .pk-chip { background: #2f7bff; color: #04122e; }
+  .freepick .pk-pick.is-skip .pk-chip { background: #f2695c; color: #2b0606; }
+  .freepick .pk-sel { font-weight: 700; font-size: 0.98rem; letter-spacing: -0.01em; }
+  .freepick .pk-odds { font-family: 'JetBrains Mono', monospace; font-size: 0.74rem; color: #8b96a8; margin-left: auto; white-space: nowrap; }
+  .freepick .pk-foot { display: flex; justify-content: space-between; gap: 10px; margin-top: 15px;
+    font-family: 'JetBrains Mono', monospace; font-size: 0.6rem; letter-spacing: 0.08em;
+    text-transform: uppercase; color: #5f6a7d; }
+  .freepick .pk-beta { text-align: center; padding: 26px 10px; }
+  .freepick .pk-beta .pk-sel { font-size: 1.05rem; }
+  .freepick .pk-beta small { display: block; color: #8b96a8; font-size: 0.82rem; font-weight: 450; margin-top: 8px; line-height: 1.5; }
+  .freepick .fp-skeleton { height: 300px; border-radius: 18px;
+    background: linear-gradient(100deg, #e9eef7 30%, #dfe6f2 50%, #e9eef7 70%);
+    background-size: 200% 100%; animation: fpshine 1.3s linear infinite; }
+  @keyframes fpshine { to { background-position: -200% 0; } }
+
+
+  /* ---- MODAL DE SESIÓN ---- */
+  .overlay { display: none; position: fixed; inset: 0; z-index: 100; background: rgba(6,8,12,0.7);
+    backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); align-items: flex-start;
+    justify-content: center; padding: 24px 14px; overflow-y: auto; }
+  .overlay.open { display: flex; }
+  .modal { background: var(--g0); border: 1px solid var(--line-2); border-radius: 16px; width: 100%; max-width: 420px;
+    margin: auto; box-shadow: 0 50px 120px -30px rgba(0,0,0,0.5); animation: pop .25s cubic-bezier(.2,.65,.25,1) both; }
+  @keyframes pop { from { opacity: 0; transform: translateY(10px) scale(.98); } }
+  .modal-head { display: flex; align-items: center; justify-content: space-between; padding: 22px 24px 12px; }
+  .modal-head h3 { font-weight: 700; font-size: 1.2rem; letter-spacing: -0.02em; }
+  .modal-head .day { font-family: 'JetBrains Mono', monospace; font-size: 0.72rem; color: var(--faint); margin-top: 3px; }
+  .modal-close { background: var(--g2); width: 34px; height: 34px; border-radius: 9px; font-size: 0.95rem; color: var(--muted); line-height: 1; }
+  .modal-close:hover { background: var(--line); color: var(--text); }
+  .modal-body { padding: 4px 24px 24px; }
+  .tlab { display: block; font-family: 'JetBrains Mono', monospace; font-size: 0.58rem; font-weight: 700;
+    text-transform: uppercase; letter-spacing: 0.08em; color: var(--faint); margin-bottom: 5px; }
+  .auth-input { width: 100%; background: var(--g1); border: 1px solid var(--line-2); color: var(--text); font: inherit;
+    font-size: 0.95rem; padding: 12px 14px; border-radius: 10px; outline: none; }
+  .auth-input:focus { border-color: var(--blue); }
+  .tool-run { margin-top: 16px; width: 100%; font-weight: 700; font-size: 0.94rem; padding: 13px; border-radius: 11px;
+    background: var(--blue-deep); color: #fff; transition: background .15s ease; }
+  .tool-run:hover:not(:disabled) { background: var(--blue); }
+  .tool-run:disabled { opacity: 0.6; cursor: default; }
+  .auth-toggle { text-align: center; margin-top: 16px; font-size: 0.85rem; font-weight: 500; color: var(--blue); cursor: pointer; }
+  .auth-toggle:hover { text-decoration: underline; }
+  .redeem-msg { margin-top: 18px; padding: 13px 15px; border-radius: 10px; font-size: 0.88rem; display: none; line-height: 1.5; font-weight: 500; }
+  .redeem-msg.ok { display: block; background: var(--bet-bg); color: var(--bet); }
+  .redeem-msg.bad { display: block; background: var(--skip-bg); color: var(--skip); }
+
+  /* ---- REVELADO SUAVE: solo con JS, y solo si el visitante no pidió menos movimiento ---- */
+  html.js .reveal { opacity: 0; transform: translateY(14px); transition: opacity .55s ease, transform .55s ease; }
+  html.js .reveal.in { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) {
+    * { animation: none !important; transition: none !important; }
+    html.js .reveal { opacity: 1; transform: none; }
+  }
+  :focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; border-radius: 8px; }
+
+  /* ---- ESCRITORIO: misma columna, más aire; las reseñas se abren a lo
+     ancho y la barra pegada se vuelve una píldora discreta. ---- */
+  @media (min-width: 1000px) {
+    section { padding: 88px 0; }
+    .hero { padding: 56px 0 72px; }
+    .hero .wrap { max-width: 760px; }
+    h1 { font-size: 3.4rem; }
+    h2 { font-size: 2.5rem; }
+    .lede { font-size: 1.08rem; }
+    /* Se abre más allá de la columna sin transform: un transform deja
+       el ancho original en el scroll y la página se desliza a los lados. */
+    .reviews { --rvw: min(1060px, 100vw - 40px); width: var(--rvw); margin-left: calc(50% - var(--rvw) / 2); }
+    .rv-track img { width: 240px; }
+    .wow { padding: 34px 0; gap: 40px; }
+    .sticky-cta { padding: 0 16px 22px; background: none; pointer-events: none; }
+    .sticky-cta .cta { max-width: 380px; padding: 14px 18px; pointer-events: auto;
+      box-shadow: 0 16px 40px -12px rgba(11,30,63,0.45); }
+    footer .wrap { flex-direction: row; align-items: center; flex-wrap: wrap; gap: 20px 32px; }
+    footer .resp { flex-basis: 100%; }
+  }
+
+  @media (max-width: 600px) {
+    section { padding: 52px 0; }
+    .hero { padding: 22px 0 46px; }
+    nav .wrap { height: 54px; }
+  }
+</style>
+<link rel="icon" type="image/png" href="/img/favicon.png">
+<link rel="apple-touch-icon" href="/img/icono-180.png">
+<link rel="stylesheet" href="/marca.css">
+</head>
+<body>
+
+<nav id="topnav">
+  <div class="wrap">
+    <a href="/en/" class="logo" aria-label="Dattip"><span class="mark"><i class="dt-dot"></i></span><span class="brand-word">DAT<i class="dt-dot"></i><span class="tip">TIP</span></span></a>
+    <div class="nav-actions">
+      <a class="nav-btn" data-lang="es" href="/" aria-label="Ver en español">ES</a>
+      <a class="nav-btn" href="/en/mis-modelos.html">My models</a>
+      <button class="nav-btn" id="authBtn">Log in</button>
+    </div>
+  </div>
+</nav>
+
+<main>
+
+<!-- ============ HERO: el pick gratis en vivo ============ -->
+<section class="hero" id="inicio">
+  <div class="wrap">
+    <h1>Not sure <em>what to bet?</em></h1>
+
+    <div class="model-toggle" role="tablist" aria-label="Switch league" id="ligaTabs">
+      <button type="button" role="tab" data-m="nfl" aria-selected="false">🏈 NFL</button>
+      <button type="button" role="tab" data-m="nba" aria-selected="false">🏀 NBA</button>
+      <button type="button" role="tab" data-m="mx" aria-selected="false">⚽ Liga MX</button>
+      <button type="button" role="tab" data-m="ucl" aria-selected="false">🏆 Champions</button>
+      <button type="button" role="tab" data-m="epl" aria-selected="false">🏴󠁧󠁢󠁥󠁮󠁧󠁿 Premier</button>
+      <button type="button" role="tab" data-m="laliga" aria-selected="false">🇪🇸 LaLiga</button>
+      <button type="button" role="tab" data-m="bundesliga" aria-selected="false">🇩🇪 Bundesliga</button>
+      <button type="button" role="tab" data-m="nhl" aria-selected="false">🏒 NHL</button>
+      <button type="button" role="tab" data-m="seriea" aria-selected="false">🇮🇹 Serie A</button>
+      <button type="button" role="tab" data-m="ligue1" aria-selected="false">🇫🇷 Ligue 1</button>
+      <button type="button" role="tab" data-m="uel" aria-selected="false">🏆 Europa League</button>
+      <button type="button" role="tab" data-m="uecl" aria-selected="false">🏆 Conference</button>
+      <button type="button" role="tab" data-m="mls" aria-selected="false">🇺🇸 MLS</button>
+    </div>
+
+    <div class="live-head">
+      <span class="live-dot"></span>
+      <span class="live-lbl">Free pick</span>
+      <span class="live-sub" id="liveSub"></span>
+    </div>
+
+    <div class="freepick" id="fp" tabindex="0" aria-label="This week's free pick">
+      <div class="deck">
+        <div class="viewport"><div class="slides"><div class="slide"><div class="fp-skeleton"></div></div></div></div>
+      </div>
+      <div class="dots-row">
+        <button class="arrow prev off" type="button" aria-label="Previous"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+        <div class="dots"></div>
+        <button class="arrow next off" type="button" aria-label="Next"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+      </div>
+    </div>
+
+
+    <a class="cta" id="ctaHero" style="margin-top:22px" href="/en/producto.html?m=nfl">See NFL</a>
+    <p class="under" id="underHero">No contract · Cancel anytime</p>
+  </div>
+</section>
+
+<!-- ============ LO QUE VES ADENTRO ============ -->
+<section id="adentro">
+  <div class="wrap">
+    <span class="eyebrow reveal">What the model gives you</span>
+    <h2 class="reveal">Everyone watches the game. You see what’s coming.</h2>
+
+    <div class="wow reveal">
+      <div class="wow-txt">
+        <b>The exact yards.</b>
+        <span>How many the quarterback throws for, how many the running back runs for. When your book posts the line, you already know which side it lands on.</span>
+      </div>
+      <div class="wow-card">
+        <div class="wc-meta">NFL · QB props</div>
+        <div class="wc-row"><span>Passing yards · Mahomes</span><b>Line 267.5</b></div>
+        <div class="wc-row hi"><span>The model expects</span><b>294</b></div>
+        <div class="wc-bar"><i style="width:58%"></i><em style="left:58%">267.5</em><u style="left:74%"></u></div>
+        <div class="wc-pick"><span class="pk-chip">PICK</span>Over 267.5 yards</div>
+      </div>
+    </div>
+
+    <div class="wow reveal">
+      <div class="wow-txt">
+        <b>The score before kickoff.</b>
+        <span>2–1, 1–0, 0–0. The model plays the match 10,000 times and tells you which scores come up most. You pick yours with the number in hand.</span>
+      </div>
+      <div class="wow-card">
+        <div class="wc-meta">Premier League · Most likely scores</div>
+        <div class="wc-scores">
+          <div class="on"><b>2–1</b><span>13%</span></div>
+          <div><b>1–1</b><span>12%</span></div>
+          <div><b>1–0</b><span>11%</span></div>
+          <div><b>2–0</b><span>9%</span></div>
+        </div>
+        <div class="wc-row"><span>Both teams to score</span><b>57%</b></div>
+        <div class="wc-row"><span>Over 2.5 goals</span><b>54%</b></div>
+      </div>
+    </div>
+
+    <div class="wow reveal">
+      <div class="wow-txt">
+        <b>The markets your book hides.</b>
+        <span>Corners, spreads, first half, alt totals. Where nobody looks is where books overpay the most. That’s where the model shines.</span>
+      </div>
+      <div class="wow-card">
+        <div class="wc-meta">Premier League · Side markets</div>
+        <div class="wc-row"><span>Corners · over 9.5</span><b><em class="vchip bet">PICK</em></b></div>
+        <div class="wc-row"><span>Double chance · 1X</span><b><em class="vchip maybe">MAYBE</em></b></div>
+        <div class="wc-row"><span>Spread −1.5</span><b><em class="vchip skip">SKIP</em></b></div>
+        <div class="wc-row"><span>First half · under 1.5</span><b><em class="vchip bet">PICK</em></b></div>
+      </div>
+    </div>
+
+    <div class="wow reveal">
+      <div class="wow-txt">
+        <b>10,000 futures in your pocket.</b>
+        <span>Every game gets played ten thousand times on the computer. You see how they land. It’s like having the replay before the game.</span>
+      </div>
+      <div class="wow-card">
+        <div class="wc-meta">NFL · How the points land across 10,000 futures</div>
+        <div class="wc-hist"><i style="height:12%"></i><i style="height:26%"></i><i style="height:48%"></i><i style="height:72%"></i><i style="height:100%"></i><i style="height:88%"></i><i style="height:66%"></i><i class="h" style="height:50%"></i><i class="h" style="height:34%"></i><i class="h" style="height:22%"></i><i class="h" style="height:12%"></i><i class="h" style="height:6%"></i></div>
+        <div class="wc-row"><span>Book line 44.5 · the model</span><b>Over · 56%</b></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CÓMO FUNCIONA ============ -->
+<section id="como">
+  <div class="wrap">
+    <span class="eyebrow reveal">How it works</span>
+    <div class="reveal">
+      <div class="li"><span class="n">01</span><div><b>Pick your league</b><span>Every league has its own model.</span>
+        <div class="ligas">
+          <a class="liga" href="/en/producto.html?m=nfl">NFL</a>
+          <a class="liga" href="/en/producto.html?m=mx">Liga MX</a>
+          <a class="liga" href="/en/producto.html?m=ucl">Champions</a>
+          <a class="liga" href="/en/producto.html?m=epl">Premier</a>
+          <a class="liga" href="/en/producto.html?m=laliga">LaLiga</a>
+          <a class="liga" href="/en/producto.html?m=bundesliga">Bundesliga</a>
+          <a class="liga" href="/en/producto.html?m=nba">NBA</a>
+          <a class="liga" href="/en/producto.html?m=nhl">NHL</a>
+          <a class="liga" href="/en/producto.html?m=seriea">Serie A</a>
+          <a class="liga" href="/en/producto.html?m=ligue1">Ligue 1</a>
+          <a class="liga" href="/en/producto.html?m=uel">Europa League</a>
+          <a class="liga" href="/en/producto.html?m=uecl">Conference</a>
+          <a class="liga" href="/en/producto.html?m=mls">MLS</a>
+        </div>
+      </div></div>
+      <div class="li"><span class="n">02</span><div><b>The computer plays every game 10,000 times</b><span>Using each team’s form, injuries and schedule. Not what somebody said on social.</span></div></div>
+      <div class="li"><span class="n">03</span><div><b>It tells you:</b>
+        <span class="vline"><em class="vchip bet">PICK</em>Your book pays more than it should. Take it.</span>
+        <span class="vline"><em class="vchip maybe">MAYBE</em>The odds match what it pays. Your call.</span>
+        <span class="vline"><em class="vchip skip">SKIP</em>Your book pays less than it should. Pass.</span>
+      </div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ Y EL TIPSTER ============ -->
+<section class="tipster" id="tipster">
+  <div class="wrap">
+    <h2 class="reveal">Cappers are the past. Data is now.</h2>
+    <p class="lede reveal">A capper is a person with an opinion. This is stats and hard data.</p>
+    <div class="reveal">
+      <div class="li"><span class="x">×</span><div><b>Has opinions</b><span class="vs">Dattip counts.</span></div></div>
+      <div class="li"><span class="x">×</span><div><b>Tells you who</b><span class="vs">Dattip tells you what it’s worth.</span></div></div>
+      <div class="li"><span class="x">×</span><div><b>Charges for the VIP group</b><span class="vs">Dattip costs less than dinner out.</span></div></div>
+      <div class="li"><span class="x">×</span><div><b>Never tells you no</b><span class="vs">Dattip says SKIP when it’s not worth it.</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ COMPARA ============ -->
+<section id="compara">
+  <div class="wrap">
+    <span class="eyebrow reveal">Compare</span>
+    <h2 class="reveal">Two ways to decide.</h2>
+    <table class="cmp reveal">
+      <thead><tr><th></th><th>Capper</th><th class="d">Dattip</th></tr></thead>
+      <tbody>
+        <tr><td>Decides with</td><td>What he thinks</td><td class="d">10,000 games played</td></tr>
+        <tr><td>Tells you why</td><td>No</td><td class="d">Yes, with the number</td></tr>
+        <tr><td>Games</td><td>The ones that suit him</td><td class="d">All of them, every week</td></tr>
+        <tr><td>Tells you when NOT to</td><td>Never</td><td class="d">SKIP on every game</td></tr>
+        <tr><td>Price</td><td>VIP group, $99+/mo</td><td class="d" id="cmpPrecio">From $19.99</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ============ RÉCORD + PRECIOS ============ -->
+<section id="precios">
+  <div class="wrap">
+    <p class="big reveal">7/10<small>of the model’s picks cash.</small></p>
+    <!-- Reseñas reales: capturas de las historias destacadas de Instagram.
+         Van en /img/reviews/1.jpg, 2.jpg, … (formato vertical 9:16). Una
+         imagen que no exista se esconde sola. -->
+    <div class="reviews reveal" id="reviews">
+      <h2 class="rv-title">What customers say.</h2>
+      <div class="rv-track">
+        <img src="/img/reviews/1.jpg" alt="Customer review" loading="lazy" onerror="this.remove()">
+        <img src="/img/reviews/2.jpg" alt="Customer review" loading="lazy" onerror="this.remove()">
+        <img src="/img/reviews/3.jpg" alt="Customer review" loading="lazy" onerror="this.remove()">
+        <img src="/img/reviews/4.jpg" alt="Customer review" loading="lazy" onerror="this.remove()">
+        <img src="/img/reviews/5.jpg" alt="Customer review" loading="lazy" onerror="this.remove()">
+        <img src="/img/reviews/6.jpg" alt="Customer review" loading="lazy" onerror="this.remove()">
+        <img src="/img/reviews/7.jpg" alt="Customer review" loading="lazy" onerror="this.remove()">
+        <img src="/img/reviews/8.jpg" alt="Customer review" loading="lazy" onerror="this.remove()">
+        <img src="/img/reviews/9.jpg" alt="Customer review" loading="lazy" onerror="this.remove()">
+        <img src="/img/reviews/10.jpg" alt="Customer review" loading="lazy" onerror="this.remove()">
+        <img src="/img/reviews/11.jpg" alt="Customer review" loading="lazy" onerror="this.remove()">
+        <img src="/img/reviews/12.jpg" alt="Customer review" loading="lazy" onerror="this.remove()">
+      
+      <a class="rv-more" href="https://www.instagram.com/stories/highlights/17926258743363733/" target="_blank" rel="noopener noreferrer">See them all on Instagram →</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PREGUNTAS ============ -->
+<section id="faq">
+  <div class="wrap">
+    <span class="eyebrow reveal">Questions</span>
+    <div class="reveal">
+      <details><summary>Do I need to know stats?</summary><p>No. You read the chip: PICK take it, MAYBE your call, SKIP pass.</p></details>
+      <details><summary>Is this a sportsbook?</summary><p>No. Dattip doesn’t take bets. It gives you the analysis and you bet where you already bet.</p></details>
+      <details><summary>How do I get the picks?</summary><p>Open dattip.com on your phone. Every slate shows up on its own, no Telegram or Discord group.</p></details>
+      <details><summary>What if the model misses?</summary><p>It misses 3 out of 10. That’s why it tells you what each pick is worth and when to pass.</p></details>
+      <details><summary>Can I switch leagues?</summary><p>Yes. On the three-model plan you swap one model every month from your account.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CIERRE ============ -->
+<section class="final" id="final">
+  <div class="wrap">
+    <h2 class="reveal">There’s one like this in every game.</h2>
+    <p class="lede reveal" id="finalLede">Today’s is free. Your league’s come with your plan.</p>
+    <a class="cta reveal" href="/en/producto.html?m=nfl" data-cta>See NFL</a>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <a href="/en/" class="logo" aria-label="Dattip"><span class="mark"><i class="dt-dot"></i></span><span class="brand-word">DAT<i class="dt-dot"></i><span class="tip">TIP</span></span></a>
+    <a class="social" href="https://www.instagram.com/dattip.ai/" target="_blank" rel="noopener noreferrer">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1.1" fill="currentColor" stroke="none"/></svg>
+      @dattip.ai
+    </a>
+    <div class="resp">
+      <strong>Play responsibly. 21+ only.</strong><br>
+      Dattip is not a sportsbook and does not take bets. Predictions are statistical analysis based on historical data; they are not financial advice or a guarantee of any result. Only bet what you can afford to lose. Gambling problem? Call 1-800-GAMBLER.
+    </div>
+  </div>
+</footer>
+
+<!-- Barra pegada abajo: el mismo botón del hero, cuando ese ya no se ve. -->
+<div class="sticky-cta" id="stickyCta">
+  <a class="cta" href="/en/producto.html?m=nfl" data-cta>See NFL</a>
+</div>
+
+<!-- AUTH MODAL -->
+<div class="overlay" id="authOverlay">
+  <div class="modal">
+    <div class="modal-head">
+      <div>
+        <h3 id="authTitle">Log in</h3>
+        <div class="day">To get to your models</div>
+      </div>
+      <button class="modal-close" id="authClose" aria-label="Close">✕</button>
+    </div>
+    <div class="modal-body">
+      <label class="tlab" for="authEmail">Email</label>
+      <input id="authEmail" type="email" class="auth-input" placeholder="you@email.com" autocomplete="email">
+      <label class="tlab" for="authPass" style="margin-top:12px">Password</label>
+      <input id="authPass" type="password" class="auth-input" placeholder="••••••••" autocomplete="current-password">
+      <!-- Teléfono: obligatorio al crear cuenta (pedido del dueño, 28-oct-2026). -->
+      <label class="tlab" for="authTel" id="authTelLab" style="margin-top:12px;display:none">Phone</label>
+      <div id="authTelRow" style="display:none;gap:8px">
+        <select id="authTelPais" class="auth-input" aria-label="Country" style="width:auto;flex:none;padding-right:8px"></select>
+        <input id="authTel" type="tel" class="auth-input" placeholder="10 digits" autocomplete="tel" inputmode="tel" style="flex:1;min-width:0">
+      </div>
+      <button class="tool-run" id="authSubmit">Log in</button>
+      <div class="auth-toggle" id="authToggle">No account? Sign up</div>
+      <div id="forgotWrap" style="text-align:center;margin-top:8px;display:none"><a href="#" id="forgotLink" style="font-size:13px;color:var(--faint);text-decoration:underline">Forgot your password?</a></div>
+      <div class="redeem-msg" id="authMsg"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+document.documentElement.classList.add('js');
+
+/* ============================================================
+   NAV — marca el borde al hacer scroll.
+   ============================================================ */
+(function () {
+  const nav = document.getElementById('topnav');
+  const onScroll = () => nav.classList.toggle('scrolled', window.scrollY > 30);
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+})();
+
+/* ============================================================
+   PICK GRATIS — la misma card de producto.html, una por liga, en un
+   carrusel: deslizar o las flechas cambian de liga, y las pestañas de
+   arriba van sincronizadas. Las ocho se piden en paralelo; cada una
+   pinta su diapositiva en cuanto llega.
+   ============================================================ */
+const LIGAS = [
+  { m: 'nfl',        nombre: 'NFL',            api: '/api/nfl-picks?as=guest&lang=en' },
+  { m: 'nba',        nombre: 'NBA',            api: '/api/nba-free?lang=en' },
+  { m: 'mx',         nombre: 'Liga MX',        api: '/api/mx-free?lang=en' },
+  { m: 'ucl',        nombre: 'Champions',      api: '/api/euro-free?liga=ucl&lang=en', euro: true },
+  { m: 'epl',        nombre: 'Premier League', api: '/api/euro-free?liga=epl&lang=en', euro: true },
+  { m: 'laliga',     nombre: 'LaLiga',         api: '/api/euro-free?liga=laliga&lang=en', euro: true },
+  { m: 'bundesliga', nombre: 'Bundesliga',     api: '/api/euro-free?liga=bundesliga&lang=en', euro: true },
+  /* 11-nov-2026 */
+  { m: 'nhl',        nombre: 'NHL',            api: '/api/nhl-free?lang=en' },
+  { m: 'seriea',     nombre: 'Serie A',        api: '/api/euro-free?liga=seriea&lang=en', euro: true },
+  { m: 'ligue1',     nombre: 'Ligue 1',        api: '/api/euro-free?liga=ligue1&lang=en', euro: true },
+  { m: 'uel',        nombre: 'Europa League',  api: '/api/euro-free?liga=uel&lang=en', euro: true },
+  { m: 'uecl',       nombre: 'Conference',     api: '/api/euro-free?liga=uecl&lang=en', euro: true },
+  { m: 'mls',        nombre: 'MLS',            api: '/api/euro-free?liga=mls&lang=en', euro: true },
+];
+let ligaActual = 'nfl';
+
+(function () {
+  const E = v => String(v == null ? '' : v).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const pct = p => (p == null ? '—' : Math.round(p * 100) + '%');
+  const MX_TZ = 'America/Mexico_City';
+  /* Etiqueta visible del veredicto: la llave sigue siendo el dato que
+     manda el modelo ('bet'); lo que lee el cliente es PICK. */
+  const VCHIP = { bet: 'PICK', maybe: 'MAYBE', skip: 'SKIP' };
+  const chipTxt = v => VCHIP[v] || String(v || '').toUpperCase();
+  const ORDEN = { bet: 3, maybe: 2, skip: 1 };
+  const mejorVeredicto = vs => {
+    const l = (vs || []).filter(v => v && v.label);
+    if (!l.length) return null;
+    return l.slice().sort((a, b) => {
+      const d = (ORDEN[b.verdict] || 0) - (ORDEN[a.verdict] || 0);
+      return d !== 0 ? d : (b.prob || 0) - (a.prob || 0);
+    })[0];
+  };
+  const chipClase = v => v === 'bet' ? '' : ' is-' + v;
+
+  function cardHTML(o) {
+    const fila = (t, favorito) =>
+      '<div class="pk-team' + (favorito ? ' fav' : '') + '">' +
+        (t.logo ? '<img src="' + E(t.logo) + '" alt="">' : '<span></span>') +
+        '<span class="tn">' + E(t.name) + (t.sub ? '<small>' + E(t.sub) + '</small>' : '') + '</span>' +
+        '<span class="pr">' + E(t.prob) + '</span>' +
+      '</div>';
+    return '<div class="pk">' +
+      '<div class="pk-meta">' + E(o.meta) + '</div>' +
+      fila(o.away, o.favAway) + fila(o.home, !o.favAway) +
+      '<div class="pk-bar"><i class="a" style="width:' + o.barA + '%"></i><i class="h" style="width:' + (100 - o.barA) + '%"></i></div>' +
+      '<div class="pk-pick' + chipClase(o.verdict) + '">' +
+        '<span class="pk-chip">' + E(chipTxt(o.verdict)) + '</span>' +
+        '<span class="pk-sel">' + E(o.label) + '</span>' +
+        '<span class="pk-odds">' + E(o.odds) + '</span>' +
+      '</div>' +
+      '<div class="pk-foot"><span>10,000 simulations</span><span>' + E(o.venue) + '</span></div>' +
+    '</div>';
+  }
+  const cardVacia = (titulo, texto) =>
+    '<div class="pk pk-beta"><div class="pk-meta">' + E(titulo) + '</div><div class="pk-sel">' + E(texto) + '</div></div>';
+
+  const fecha = iso => new Date(iso).toLocaleString('en-US',
+    { day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' }).toUpperCase();
+
+  /* De la respuesta de cada API a la card. */
+  function arma(cfg, d) {
+    const m = cfg.m;
+    let o = null, sub = '';
+    if (m === 'mlb' && d.game) {
+      const g = d.game, v = g.verdict || null;
+      const favH = (g.moneyline.home || 0) >= (g.moneyline.away || 0);
+      o = { meta: fecha(g.game_date),
+        away: { name: g.away.name, sub: g.pitchers && g.pitchers.away ? 'Starter: ' + g.pitchers.away.name : '', prob: pct(g.moneyline.away), logo: 'https://www.mlbstatic.com/team-logos/team-cap-on-light/' + g.away.id + '.svg' },
+        home: { name: g.home.name, sub: g.pitchers && g.pitchers.home ? 'Starter: ' + g.pitchers.home.name : '', prob: pct(g.moneyline.home), logo: 'https://www.mlbstatic.com/team-logos/team-cap-on-light/' + g.home.id + '.svg' },
+        favAway: !favH, barA: Math.round((g.moneyline.away || 0.5) * 100),
+        verdict: v ? v.verdict : 'bet', label: v ? v.label : 'Model pick',
+        odds: v ? pct(v.prob) : '', venue: g.venue || '' };
+      sub = 'TODAY';
+    } else if ((m === 'mx' || m === 'nba' || m === 'nhl' || cfg.euro) && d.game) {
+      /* /api/euro-free trae la MISMA forma que /api/mx-free (más
+         league_id / league_name): card idéntica. */
+      const g = d.game, ml = g.moneyline || {}, v = g.pick || null;
+      const favH = (ml.home || 0) >= (ml.away || 0);
+      o = { meta: fecha(g.date),
+        away: { name: g.away.name, sub: 'Away', prob: pct(ml.away), logo: g.away.logo },
+        home: { name: g.home.name, sub: 'Home', prob: pct(ml.home), logo: g.home.logo },
+        favAway: !favH, barA: Math.round((ml.away || 0.33) * 100),
+        verdict: v ? v.verdict : 'bet', label: v ? v.label : 'Model pick',
+        odds: v ? pct(v.prob) : '', venue: g.venue || '' };
+      sub = cfg.euro
+        ? ((d.league_name || cfg.nombre) + (d.jornada ? ' · MD' + d.jornada : '')).toUpperCase()
+        : (m === 'nba' || m === 'nhl') ? (cfg.nombre + ' · ' + fecha(g.date)).toUpperCase()
+        : (d.jornada ? 'MATCHDAY ' + d.jornada : '');
+    } else if (m === 'nfl') {
+      const g = (d.games || []).find(x => x.id === d.featured_id);
+      if (g) {
+        /* El servidor puede fijar qué mercado enseña la card (override
+           manual); si no lo manda, se calcula aquí como siempre. */
+        const v = d.featured_pick || mejorVeredicto(g.verdicts);
+        const mk = g.markets || {};
+        const ml = mk.moneyline || {};
+        const favH = (ml.home || 0) >= (ml.away || 0);
+        o = { meta: fecha(g.date),
+          away: { name: g.away.name, sub: g.away.city || '', prob: pct(ml.away), logo: g.away.logo },
+          home: { name: g.home.name, sub: g.home.city || '', prob: pct(ml.home), logo: g.home.logo },
+          favAway: !favH, barA: Math.round((ml.away || 0.5) * 100),
+          verdict: v ? v.verdict : 'bet', label: v ? v.label : 'Model pick',
+          odds: v ? pct(v.prob) : '', venue: g.venue || '' };
+        sub = (g.preseason ? 'PRESEASON ' : 'WEEK ') + (d.week || '');
+      }
+    }
+    if (!o) return { html: cardVacia(cfg.nombre + ' · No games right now', 'Check back when the next slate starts.'), sub: '' };
+    return { html: cardHTML(o), sub };
+  }
+
+  /* ---- el carrusel: una diapositiva por liga ---- */
+  const root = document.getElementById('fp');
+  const track = root.querySelector('.slides');
+  const dots = root.querySelector('.dots');
+  const prev = root.querySelector('.arrow.prev'), next = root.querySelector('.arrow.next');
+  const liveSub = document.getElementById('liveSub');
+  const tabs = [...document.querySelectorAll('#ligaTabs button')];
+  const subs = {};
+  let i = 0;
+
+  track.innerHTML = LIGAS.map(l => '<div class="slide" data-m="' + l.m + '"><div class="fp-skeleton"></div></div>').join('');
+  const slides = [...track.querySelectorAll('.slide')];
+  dots.innerHTML = LIGAS.map((l, k) => '<button type="button" aria-label="See ' + E(l.nombre) + '"></button>').join('');
+
+  function ajustaAlto() {
+    if (slides[i]) track.parentElement.style.height = slides[i].offsetHeight + 'px';
+  }
+  function pinta() {
+    const m = LIGAS[i].m;
+    ligaActual = m;
+    track.style.transform = 'translateX(calc(' + (-i * 100) + '% - ' + (i * 16) + 'px))';
+    prev.classList.toggle('off', i === 0);
+    next.classList.toggle('off', i >= slides.length - 1);
+    [...dots.children].forEach((b, k) => b.classList.toggle('on', k === i));
+    slides.forEach((sl, k) => sl.setAttribute('aria-hidden', k === i ? 'false' : 'true'));
+    tabs.forEach(b => b.setAttribute('aria-selected', b.dataset.m === m ? 'true' : 'false'));
+    liveSub.textContent = subs[m] || '';
+    /* El botón único siempre lleva a los planes de la liga que se está
+       viendo. Los atajos de cliente (más abajo) se recalculan. */
+    document.querySelectorAll('#ctaHero, [data-cta]').forEach(a => {
+      a.href = '/en/producto.html?m=' + m;
+      a.textContent = 'See ' + LIGAS[i].nombre;
+      delete a.dataset.plansHref; delete a.dataset.plansText;
+    });
+    if (window.recalculaAtajos) window.recalculaAtajos();
+    ajustaAlto();
+  }
+  function irA(k, scrollTab) {
+    i = Math.max(0, Math.min(slides.length - 1, k));
+    pinta();
+    const on = tabs[i];
+    if (on && scrollTab) on.scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'smooth' });
+  }
+  prev.onclick = () => irA(i - 1, true);
+  next.onclick = () => irA(i + 1, true);
+  [...dots.children].forEach((b, k) => b.addEventListener('click', () => irA(k, true)));
+  tabs.forEach(b => b.addEventListener('click', () => irA(LIGAS.findIndex(l => l.m === b.dataset.m), true)));
+  /* Deslizar con el dedo, que en el celular es como se navega. */
+  let x0 = null;
+  track.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; }, { passive: true });
+  track.addEventListener('touchend', e => {
+    if (x0 == null) return;
+    const dx = e.changedTouches[0].clientX - x0;
+    x0 = null;
+    if (Math.abs(dx) > 45) irA(i + (dx < 0 ? 1 : -1), true);
+  }, { passive: true });
+  root.addEventListener('keydown', e => {
+    if (e.key === 'ArrowRight') irA(i + 1, true);
+    if (e.key === 'ArrowLeft') irA(i - 1, true);
+  });
+  /* Los escudos cambian de alto al terminar de cargar. */
+  if (window.ResizeObserver) {
+    const ro = new ResizeObserver(ajustaAlto);
+    slides.forEach(sl => ro.observe(sl));
+  }
+  addEventListener('resize', ajustaAlto);
+
+  /* ---- carga de las ocho, en paralelo ---- */
+  LIGAS.forEach(async (cfg, k) => {
+    let out;
+    try {
+      const r = await fetch(cfg.api);
+      const d = await r.json().catch(() => null);
+      /* Liga europea en beta privada: el servidor contesta 403 {beta:true}
+         a quien no es admin. No es un error — se muestra como tal. */
+      if (r.status === 403 && d && d.beta) {
+        out = { html: cardVacia(cfg.nombre + ' · Private beta', 'The model is running, but still in private.'), sub: 'BETA' };
+      } else if (!r.ok || !d) {
+        throw new Error('sin datos');
+      } else {
+        out = arma(cfg, d);
+      }
+    } catch (e) {
+      out = { html: cardVacia(cfg.nombre, 'We couldn’t load the pick. Try again in a moment.'), sub: '' };
+    }
+    subs[cfg.m] = out.sub;
+    slides[k].innerHTML = out.html;
+    if (k === i) { liveSub.textContent = out.sub || ''; ajustaAlto(); }
+  });
+
+  const q = new URLSearchParams(location.search).get('m');
+  const k0 = LIGAS.findIndex(l => l.m === q);
+  irA(k0 >= 0 ? k0 : 0, k0 >= 0);
+})();
+
+/* ============================================================
+   PRECIOS — de /api/plans-public, nunca escritos a mano.
+   ============================================================ */
+(function () {
+  const money = n => '$' + Number(n).toLocaleString('en-US', { minimumFractionDigits: Number(n) % 1 ? 2 : 0, maximumFractionDigits: 2 });
+  fetch('/api/plans-public?lang=en', { cache: 'no-store' })
+    .then(r => r.ok ? r.json() : null)
+    .then(d => {
+      const plans = d && d.plans;
+      if (!plans) throw new Error('sin planes');
+      const lista = Array.isArray(plans) ? plans : Object.values(plans);
+      /* "Un modelo": el más barato de los mensuales por liga. Hoy todos
+         cuestan lo mismo; si algún día no, "desde" sigue siendo cierto. */
+      /* Sitio en inglés: se publica en DÓLARES (price_usd). Un plan sin
+         precio en dólares no cuenta. */
+      const mensuales = lista.filter(p => p && p.recurring && p.price_usd != null && /_mensual$/.test(p.id) && !p.choose && !/^(tres|todo)_/.test(p.id));
+      const uno = mensuales.length ? Math.min.apply(null, mensuales.map(p => p.price_usd)) : null;
+            if (uno != null) {
+        document.getElementById('underHero').textContent = 'From ' + money(uno) + ' a month · No contract · Cancel anytime';
+        document.getElementById('cmpPrecio').textContent = 'From ' + money(uno);
+        document.getElementById('finalLede').textContent = 'Today’s is free. Your league’s start at ' + money(uno) + ' a month.';
+      }
+    })
+    .catch(() => {
+      /* Sin catálogo no se inventa ningún número. */
+      document.getElementById('cmpPrecio').textContent = 'Less than a VIP group';
+    });
+})();
+
+/* ============================================================
+   BARRA PEGADA ABAJO — aparece cuando el botón del hero ya salió de
+   cuadro por arriba, y se esconde cuando el botón final está a la
+   vista. Se mide en cada scroll (un IntersectionObserver aquí se
+   quedaba sin disparar en algunos navegadores tras el primer aviso).
+   ============================================================ */
+(function () {
+  const bar = document.getElementById('stickyCta');
+  const hero = document.getElementById('ctaHero');
+  const fin = document.querySelector('#final [data-cta]');
+  let tick = false;
+  function mide() {
+    tick = false;
+    const h = hero.getBoundingClientRect();
+    const f = fin.getBoundingClientRect();
+    const heroFuera = h.bottom < 0;
+    const finVisible = f.top < window.innerHeight - 40;
+    bar.classList.toggle('on', heroFuera && !finVisible);
+  }
+  const onScroll = () => { if (!tick) { tick = true; requestAnimationFrame(mide); } };
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll);
+  mide();
+})();
+
+/* ============================================================
+   REVELADOS AL SCROLL
+   ============================================================ */
+(function () {
+  const io = new IntersectionObserver(entries => {
+    for (const e of entries) {
+      if (!e.isIntersecting) continue;
+      e.target.classList.add('in');
+      io.unobserve(e.target);
+    }
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+})();
+</script>
+
+<script>
+/* ============================================================
+   SESIÓN — mismo comportamiento que el resto del sitio.
+   ============================================================ */
+const SUPABASE_URL = 'https://juzfncioexyerhwweaui.supabase.co';
+const SUPABASE_KEY = 'sb_publishable_9l3PIKomRJ5nQF3nXPXkgQ_0Osam0vj';
+
+let sb = null;
+function initSupabase(){
+  if (sb) return true;
+  if (window.supabase && window.supabase.createClient){
+    try { sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY); return true; }
+    catch(e){ return false; }
+  }
+  return false;
+}
+initSupabase();
+
+const authOverlay = document.getElementById('authOverlay');
+const authTitle   = document.getElementById('authTitle');
+const authSubmit  = document.getElementById('authSubmit');
+const authToggle  = document.getElementById('authToggle');
+const authMsg     = document.getElementById('authMsg');
+const authEmail   = document.getElementById('authEmail');
+const authPass    = document.getElementById('authPass');
+const authBtn     = document.getElementById('authBtn');
+let authMode = 'login'; // por defecto iniciar sesión (8-sep-2026)
+
+function openAuth(mode){ authMode = mode||'login'; renderAuthMode(); authMsg.className='redeem-msg'; authMsg.textContent=''; authOverlay.classList.add('open'); }
+function closeAuth(){ authOverlay.classList.remove('open'); }
+document.getElementById('authClose').addEventListener('click', closeAuth);
+authOverlay.addEventListener('click', e => { if(e.target===authOverlay) closeAuth(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeAuth(); });
+
+/* Los errores de Supabase llegan en inglés; se traducen para que el
+   cliente entienda qué hacer. */
+function authErrMsg(e){
+  const m = (e && e.message) || '';
+  const t = m.toLowerCase();
+  if(t.includes('already registered') || t.includes('already been registered')) return 'That email already has an account. Log in.';
+  if(t.includes('invalid login credentials')) return 'Wrong email or password.';
+  if(t.includes('email not confirmed')) return 'You still need to confirm your email. Check your inbox and open the link we sent.';
+  if(t.includes('password should be at least') || t.includes('at least 6')) return 'Your password must be at least 6 characters.';
+  if(t.includes('unable to validate email') || t.includes('invalid email')) return 'That email doesn’t look right. Check it.';
+  if(t.includes('rate limit') || t.includes('too many')) return 'Too many attempts. Wait a minute and try again.';
+  return m || 'Something went wrong. Try again.';
+}
+
+/* Banderitas + lada (lista y regla en /telefono.js). México por defecto. */
+document.getElementById('authTelPais').innerHTML = DattipTel.options('US');
+document.getElementById('authTelPais').addEventListener('change', e => { document.getElementById('authTel').placeholder = DattipTel.placeholder(e.target.value); });
+
+function renderAuthMode(){
+  const signup = authMode==='signup';
+  if(signup){
+    authTitle.textContent='Create your account';
+    authSubmit.textContent='Sign up';
+    authToggle.textContent='Already have an account? Log in';
+  } else {
+    authTitle.textContent='Log in';
+    authSubmit.textContent='Log in';
+    authToggle.textContent='No account? Sign up';
+  }
+  /* "¿Olvidaste tu contraseña?" SOLO al iniciar sesión. */
+  const fw = document.getElementById('forgotWrap');
+  if(fw) fw.style.display = signup ? 'none' : 'block';
+  /* El teléfono SOLO al crear cuenta. */
+  document.getElementById('authTelLab').style.display = signup ? 'block' : 'none';
+  document.getElementById('authTelRow').style.display = signup ? 'flex' : 'none';
+  authPass.setAttribute('autocomplete', signup ? 'new-password' : 'current-password');
+}
+authToggle.addEventListener('click', () => { authMode = authMode==='signup'?'login':'signup'; renderAuthMode(); authMsg.className='redeem-msg'; authMsg.textContent=''; });
+
+document.getElementById('forgotLink').addEventListener('click', async (e) => {
+  e.preventDefault();
+  if(!sb && !initSupabase()) return;
+  const email = authEmail.value.trim();
+  if(!email){ authMsg.className='redeem-msg bad'; authMsg.textContent='Enter your email first.'; return; }
+  const { error } = await sb.auth.resetPasswordForEmail(email, { redirectTo: location.origin + '/reset.html' });
+  if(error){ authMsg.className='redeem-msg bad'; authMsg.textContent=error.message; return; }
+  authMsg.className='redeem-msg ok'; authMsg.textContent='We sent you an email to reset your password.';
+});
+
+authSubmit.addEventListener('click', async () => {
+  if(!sb && !initSupabase()){ authMsg.className='redeem-msg bad'; authMsg.textContent='One moment, still loading. Try again.'; return; }
+  const email=authEmail.value.trim(), pass=authPass.value;
+  if(!email || !pass){ authMsg.className='redeem-msg bad'; authMsg.textContent='Enter your email and password.'; return; }
+  authSubmit.disabled=true; authSubmit.textContent='One moment…';
+  try{
+    if(authMode==='signup'){
+      if(pass.length < 6) throw new Error('Your password must be at least 6 characters.');
+      const pais = document.getElementById('authTelPais').value;
+      const telefono = DattipTel.norm(pais, document.getElementById('authTel').value);
+      if(!telefono) throw new Error(DattipTel.mensaje(pais));
+      const {data,error}=await sb.auth.signUp({email,password:pass,options:{data:{telefono}}});
+      if(error) throw error;
+      /* Correo ya registrado: Supabase no devuelve error (para no
+         filtrar qué correos existen) pero manda identities vacío. */
+      if(data && data.user && Array.isArray(data.user.identities) && data.user.identities.length===0){
+        authMode='login'; renderAuthMode();
+        throw new Error('That email already has an account. Enter your password to log in.');
+      }
+      if(!(data && data.session)){
+        const {error:e2}=await sb.auth.signInWithPassword({email,password:pass});
+        if(e2) throw e2;
+      }
+      closeAuth();
+    } else {
+      const {error}=await sb.auth.signInWithPassword({email,password:pass});
+      if(error) throw error;
+      closeAuth();
+    }
+  }catch(e){
+    authMsg.className='redeem-msg bad';
+    authMsg.textContent = authErrMsg(e);
+  }
+  authSubmit.disabled=false; renderAuthMode();
+});
+
+let _session = null;
+function refreshUI(){
+  authBtn.textContent = _session && _session.user ? 'Log out' : 'Log in';
+  atajosDeCliente();
+}
+
+/* ---- Atajos para clientes con modelo (8-sep-2026) ----
+   Solo para quien tiene sesión Y acceso vigente a un modelo: los
+   botones que llevan a los planes de ese modelo lo mandan directo a su
+   modelo. Sin sesión, o sin ese modelo, todo sigue igual. Lo decide
+   /api/my-access, nunca el navegador. */
+const MODEL_PAGE = { mlb: '/mlb.html', mx: '/mx.html', nfl: '/en/nfl.html', nba: '/en/nba.html', epl: '/europa.html?liga=epl', laliga: '/europa.html?liga=laliga', bundesliga: '/europa.html?liga=bundesliga', ucl: '/europa.html?liga=ucl', nhl: '/nhl.html', seriea: '/europa.html?liga=seriea', ligue1: '/europa.html?liga=ligue1', uel: '/europa.html?liga=uel', uecl: '/europa.html?liga=uecl', mls: '/europa.html?liga=mls' };
+const MODEL_NAME = { mlb: 'MLB', mx: 'Liga MX', nfl: 'NFL', nba: 'NBA', epl: 'Premier', laliga: 'LaLiga', bundesliga: 'Bundesliga', ucl: 'Champions', nhl: 'NHL', seriea: 'Serie A', ligue1: 'Ligue 1', uel: 'Europa League', uecl: 'Conference', mls: 'MLS' };
+let _acceso = null, _accesoDe = null;
+async function atajosDeCliente(){
+  const links = [...document.querySelectorAll('a[href^="/en/producto.html?m="], a[data-plans-href]')];
+  const uid = _session && _session.user ? _session.user.id : null;
+  if(!uid){
+    links.forEach(a => { if(a.dataset.plansHref){ a.href = a.dataset.plansHref; if(a.dataset.plansText) a.textContent = a.dataset.plansText; delete a.dataset.plansHref; delete a.dataset.plansText; } });
+    _acceso = null; _accesoDe = null;
+    return;
+  }
+  if(_accesoDe !== uid){
+    try{
+      const r = await fetch('/api/my-access?lang=en', { headers: { Authorization: 'Bearer ' + _session.access_token } });
+      if(r.ok){ _acceso = await r.json(); _accesoDe = uid; }
+    }catch(e){}
+  }
+  if(!_acceso) return;
+  links.forEach(a => {
+    const href = a.dataset.plansHref || a.getAttribute('href');
+    const m = /[?&]m=([a-z]+)/.exec(href);
+    if(!m || !MODEL_PAGE[m[1]]) return;
+    a.dataset.plansHref = href;
+    if(!a.dataset.plansText) a.dataset.plansText = a.textContent;
+    if(_acceso[m[1]]){
+      a.href = MODEL_PAGE[m[1]];
+    } else {
+      a.href = href; a.textContent = a.dataset.plansText;
+    }
+  });
+}
+/* Al cambiar de pestaña, el botón único cambia de liga y hay que volver
+   a decidir si ese cliente ya la tiene. */
+window.recalculaAtajos = () => { if(_session) atajosDeCliente(); };
+
+function startAuth(){
+  if(!sb && !initSupabase()){ setTimeout(startAuth, 150); return; }
+  sb.auth.onAuthStateChange((_event, session) => { _session = session; refreshUI(); });
+}
+startAuth();
+
+authBtn.addEventListener('click', async () => {
+  if(_session){ if(sb) await sb.auth.signOut(); } else { openAuth('login'); }
+});
+
+window.addEventListener('pageshow', (e) => { if(e.persisted) window.location.reload(); });
+</script>
+<!-- aviso de lanzamiento NBA (27-oct-2026): a todos, 3 veces por cuenta (o por navegador sin sesión); quitar cuando ya no haga falta -->
+<script src="/en/nba-aviso.js" defer></script>
+<script src="/en/telefono-aviso.js" defer></script>
+<script src="/lang.js" defer></script>
+<script src="/huella.js" defer></script>
+</body>
+</html>

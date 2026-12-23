@@ -25,7 +25,7 @@ function bearer(req) {
      ucl_* -> europa.html?liga=ucl
      todo_*  -> mis-modelos.html (seis modelos: que elija)
      Mundial -> mis-modelos.html */
-function destForPlan(planId) {
+function destForPlanEs(planId) {
   const p = String(planId || '');
   if (p.startsWith('mlb_') || p === 'circulo_fundador') return 'mlb.html';
   if (p.startsWith('nfl_')) return 'nfl.html';
@@ -38,6 +38,11 @@ function destForPlan(planId) {
   if (p.startsWith('nhl_')) return 'nhl.html';
   if (p.startsWith('europa_')) return 'europa.html';
   return 'mis-modelos.html';
+}
+/* Sitio en inglés (?lang=en): las páginas que ya existen en /en/ regresan ahí. */
+function destForPlan(planId, en) {
+  const d = destForPlanEs(planId);
+  return en && /^(nfl|nba|mis-modelos)\.html/.test(d) ? 'en/' + d : d;
 }
 const sep = dest => (dest.includes('?') ? '&' : '?');
 
@@ -56,6 +61,7 @@ function siteUrl(req) {
 }
 
 module.exports = async function handler(req, res) {
+  const EN = require('../lib/en').wrap(req, res); // sitio en inglés: ?lang=en traduce la respuesta
   if (req.method !== 'POST') {
     res.setHeader('Allow', 'POST');
     return res.status(405).json({ error: 'Método no permitido.' });
@@ -181,7 +187,7 @@ module.exports = async function handler(req, res) {
     /* Misma ruta de regreso que el pago único (destForPlan). Antes el
        mensual de MLB caía en mx.html salvo el fundador; ahora cada
        producto vuelve a su modelo, Europa incluida. */
-    const subDest = destForPlan(planId);
+    const subDest = destForPlan(planId, EN);
     /* Oferta de regreso (lib/retencion): quien canceló o se le venció su
        mensualidad vuelve con el PRIMER cobro al 50% y luego su precio de
        antes. MP no tiene "primer cobro distinto": el preapproval nace al
@@ -239,7 +245,7 @@ module.exports = async function handler(req, res) {
   // Al volver del pago, cada producto regresa a SU modelo (ver
   // destForPlan arriba). `dest` puede traer query propio (Europa), por
   // eso los parámetros de pago se pegan con sep(dest).
-  const dest = destForPlan(plan.id);
+  const dest = destForPlan(plan.id, EN);
   const q = sep(dest);
   const preference = {
     items: [{
@@ -258,7 +264,7 @@ module.exports = async function handler(req, res) {
       // reportar la compra (public/meta-purchase.js).
       success: `${base}/${dest}${q}pago=ok&plan=${plan.id}&val=${finalPrice}`,
       pending: `${base}/${dest}${q}pago=pendiente`,
-      failure: `${base}/checkout.html?plan=${plan.id}&pago=error`,
+      failure: `${base}${EN ? '/en' : ''}/checkout.html?plan=${plan.id}&pago=error`,
     },
     // auto_return solo funciona con URLs HTTPS públicas (no localhost)
     ...(base.startsWith('https://') ? { auto_return: 'approved' } : {}),

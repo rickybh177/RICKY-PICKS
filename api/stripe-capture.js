@@ -8,6 +8,7 @@ const { FULL_PASS_PLANS, isSubscription } = require('../lib/plans');
 const stripe = Stripe(process.env.STRIPE_SECRET_KEY);
 
 module.exports = async function handler(req, res) {
+  require('../lib/en').wrap(req, res); // sitio en inglés: ?lang=en traduce la respuesta
   res.setHeader('Content-Type', 'application/json');
   if (req.method !== 'GET') return res.status(405).json({ error: 'Método no permitido.' });
 

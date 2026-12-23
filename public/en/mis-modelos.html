@@ -1,0 +1,795 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Meta Pixel Code -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '1031713479672830');
+fbq('track', 'PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none"
+src="https://www.facebook.com/tr?id=1031713479672830&ev=PageView&noscript=1"
+/></noscript>
+<!-- End Meta Pixel Code -->
+<script src="/meta-purchase.js"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="canonical" href="https://dattip.com/en/mis-modelos.html">
+<meta name="robots" content="noindex, nofollow">
+<meta property="og:site_name" content="Dattip">
+<meta property="og:title" content="My models — Dattip">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://dattip.com/en/mis-modelos.html">
+<meta property="og:image" content="https://dattip.com/og-dattip.png">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://dattip.com/og-dattip.png">
+<title>My models — Dattip</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+  :root {
+    --bg: #ffffff;
+    --soft: #f5f7fa;
+    --soft-2: #eef2f7;
+    --ink: #16181d;
+    --muted: #6e7787;
+    --line: #e7ebf1;
+    --blue: #2f7bff;
+    --blue-deep: #1d4ed8;
+    --blue-tint: #eaf2ff;
+    --win: #16a34a;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { background: var(--bg); color: var(--ink); font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Text', 'Inter', 'Segoe UI', Roboto, sans-serif; line-height: 1.5; -webkit-font-smoothing: antialiased; min-height: 100vh; font-size: 17px; }
+
+  /* NAV */
+  nav { position: sticky; top: 0; z-index: 50; background: rgba(255,255,255,0.78); backdrop-filter: blur(18px) saturate(1.6); -webkit-backdrop-filter: blur(18px) saturate(1.6); border-bottom: 1px solid var(--line); }
+  nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 56px; }
+  .wrap { max-width: 1020px; margin: 0 auto; padding: 0 20px; }
+  .logo { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); font-weight: 700; font-size: 1.02rem; letter-spacing: -0.02em; }
+  .logo img { width: 32px; height: 32px; border-radius: 50%; display: block; }
+  .logo span { color: var(--blue); }
+  .nav-right { display: flex; align-items: center; gap: 10px; }
+  .nav-btn { font-size: 0.85rem; font-weight: 600; color: var(--muted); background: var(--soft); border: none; padding: 8px 16px; border-radius: 980px; cursor: pointer; transition: background .15s, color .15s; }
+  .nav-btn:hover { background: var(--soft-2); color: var(--ink); }
+
+  /* PAGE STATES */
+  .page-state { display: none; padding: 80px 24px; text-align: center; }
+  .page-state.active { display: block; }
+  .state-icon { font-size: 3rem; margin-bottom: 20px; }
+  .state-title { font-weight: 800; font-size: 1.6rem; letter-spacing: -0.025em; margin-bottom: 12px; }
+  .state-body { color: var(--muted); max-width: 40ch; margin: 0 auto 28px; font-size: 1rem; line-height: 1.55; }
+  .btn-cta { font-weight: 700; font-size: 0.95rem; padding: 14px 28px; border-radius: 980px; border: none; cursor: pointer; text-decoration: none; display: inline-block; background: var(--blue); color: #fff; box-shadow: 0 10px 26px -12px rgba(47,123,255,0.7); transition: transform .15s ease, background .15s ease; }
+  .btn-cta:hover { transform: translateY(-1px); background: var(--blue-deep); }
+  .spinner { width: 22px; height: 22px; border: 2px solid var(--line); border-top-color: var(--blue); border-radius: 50%; animation: spin .8s linear infinite; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  /* HERO */
+  .page-hero { padding: 56px 0 8px; }
+  .eyebrow { font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.16em; color: var(--blue); margin-bottom: 12px; }
+  h1 { font-weight: 800; font-size: clamp(1.9rem, 5vw, 2.6rem); letter-spacing: -0.035em; line-height: 1.05; }
+  .lede { color: var(--muted); margin-top: 12px; max-width: 54ch; }
+
+  /* TARJETAS DE MODELO (ocho: MLB, Liga MX, NFL, NBA, Premier, LaLiga, Bundesliga y Champions → 2 columnas) */
+  .models { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 16px; margin: 32px 0 40px; }
+  .model-card { border: 1px solid var(--line); border-radius: 18px; padding: 26px; display: flex; flex-direction: column; background: #fff; transition: box-shadow .18s ease, transform .18s ease, border-color .18s ease; }
+  .model-card[hidden] { display: none; }
+  .model-card:hover { transform: translateY(-2px); box-shadow: 0 18px 46px -26px rgba(22,24,29,0.4); border-color: #d5deea; }
+  .mc-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
+  .mc-ico { font-size: 1.9rem; line-height: 1; }
+  .mc-chip { font-size: 0.66rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; padding: 5px 12px; border-radius: 980px; background: var(--soft); color: var(--muted); white-space: nowrap; }
+  .mc-chip.on { background: rgba(22,163,74,0.1); color: var(--win); }
+  /* Suscripción que se acabó: ni verde (no está activa) ni gris
+     (no es "nunca compró"). Ámbar = se te terminó, vuelve. */
+  .mc-chip.fin { background: rgba(217,138,10,0.12); color: #a56a06; }
+  .fin-aviso[hidden] { display: none; }   /* sin esto el display:flex le ganaba a hidden y quedaba una franja vacía */
+  .fin-aviso { display: flex; align-items: flex-start; gap: 12px; margin: 0 0 26px;
+    background: rgba(217,138,10,0.08); border: 1px solid rgba(217,138,10,0.3);
+    border-radius: 14px; padding: 15px 17px; }
+  .fin-aviso .fa-ico { flex: none; width: 26px; height: 26px; border-radius: 50%;
+    background: #d98a0a; color: #fff; display: flex; align-items: center; justify-content: center;
+    font-size: 0.9rem; font-weight: 700; }
+  .fin-aviso b { display: block; font-size: 0.95rem; color: var(--ink); }
+  .fin-aviso span { display: block; font-size: 0.87rem; color: var(--muted); margin-top: 3px; line-height: 1.5; }
+  .fin-aviso a { color: var(--blue); font-weight: 600; text-decoration: none; }
+  .fin-aviso a:hover { text-decoration: underline; }
+  .model-card h2 { font-size: 1.22rem; font-weight: 750; letter-spacing: -0.02em; }
+  .model-card p { color: var(--muted); font-size: 0.92rem; margin-top: 8px; flex: 1; }
+  .mc-cta { margin-top: 20px; text-decoration: none; text-align: center; font-weight: 700; font-size: 0.92rem; padding: 13px 20px; border-radius: 12px; background: var(--blue); color: #fff; transition: background .15s ease; }
+  .mc-cta:hover { background: var(--blue-deep); }
+  .mc-cta.ghost { background: var(--soft); color: var(--ink); }
+  .mc-cta.ghost:hover { background: var(--soft-2); }
+  /* chips por liga (sin uso desde el 8-sep-2026: cada liga tiene su tarjeta) */
+  .mc-ligas { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; }
+  .mc-liga { font-size: 0.68rem; font-weight: 700; letter-spacing: 0.02em; padding: 5px 10px; border-radius: 980px; background: var(--soft); color: var(--muted); white-space: nowrap; }
+  .mc-liga.on { background: rgba(22,163,74,0.1); color: var(--win); }
+
+  /* NOTA DE CIERRE DEL MUNDIAL */
+  /* GESTIÓN DE SUSCRIPCIÓN */
+  .sub-box { border: 1px solid var(--line); background: var(--soft); border-radius: 14px; padding: 20px 22px; margin-bottom: 56px; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+  .sub-box .sb-txt { font-size: 0.88rem; color: var(--muted); max-width: 52ch; }
+  .sub-box .sb-txt strong { color: var(--ink); font-weight: 650; }
+  .sub-box .sb-acts { display: flex; gap: 10px; flex-wrap: wrap; }
+  .sub-box button { font: inherit; font-size: 0.85rem; font-weight: 600; padding: 10px 18px; border-radius: 980px; cursor: pointer; border: 1px solid var(--line); background: #fff; color: var(--ink); transition: border-color .15s, color .15s; }
+  .sub-box button:hover { border-color: #c9d3e2; }
+  .sub-box button.danger { color: #b42323; border-color: rgba(220,38,38,0.35); }
+  .sub-box button.danger:hover { border-color: #dc2626; background: rgba(220,38,38,0.04); }
+  .sub-box button:disabled { opacity: 0.6; cursor: default; }
+  .sub-msg { display: none; margin: -40px 0 56px; padding: 14px 18px; border-radius: 12px; font-size: 0.88rem; line-height: 1.55; }
+  .sub-msg.ok { display: block; background: rgba(22,163,74,0.08); color: var(--win); }
+  .sub-msg.bad { display: block; background: rgba(220,38,38,0.06); color: #b42323; }
+  /* confirmación inline (dos pasos: nada de cancelar con un solo clic) */
+  /* Oferta de retención (50% en el siguiente cobro): va ARRIBA de la
+     confirmación, en verde — es la salida buena, no la de peligro. */
+  .ret-oferta { border: 1px solid rgba(22,163,74,0.35); background: rgba(22,163,74,0.06); border-radius: 12px;
+    padding: 14px 16px; margin-bottom: 14px; font-size: 0.88rem; color: var(--ink); line-height: 1.55; }
+  .ret-oferta b { display: block; font-size: 0.95rem; margin-bottom: 2px; }
+  .ret-oferta button, .ret-oferta a.btn { margin-top: 10px; font: inherit; font-size: 0.85rem; font-weight: 650; padding: 10px 18px;
+    border-radius: 980px; border: 0; background: var(--win); color: #fff; cursor: pointer; text-decoration: none; display: inline-block; }
+  .ret-oferta button:disabled { opacity: 0.6; cursor: default; }
+  .sub-confirm { display: none; border: 1px solid rgba(220,38,38,0.3); background: rgba(220,38,38,0.04); border-radius: 14px; padding: 18px 20px; margin: -40px 0 56px; }
+  .sub-confirm.open { display: block; }
+  .sub-confirm p { font-size: 0.88rem; color: var(--ink); margin-bottom: 14px; }
+  .sub-confirm .row { display: flex; gap: 10px; flex-wrap: wrap; }
+  .sub-confirm button { font: inherit; font-size: 0.85rem; font-weight: 600; padding: 10px 18px; border-radius: 980px; cursor: pointer; border: none; }
+  .sub-confirm .yes { background: #dc2626; color: #fff; }
+  .sub-confirm .no { background: #fff; color: var(--ink); border: 1px solid var(--line); }
+
+  @media (max-width: 700px) {
+    .models { grid-template-columns: 1fr; }
+    .page-hero { padding: 36px 0 4px; }
+  }
+  /* Logotipo partido: DAT en tinta, TIP en azul. La marca se escribe
+     así en todo el sitio — si cambia el color, cambia aquí y en ningún
+     otro lado. */
+  .logo .tip { color: var(--blue); }
+</style>
+<link rel="icon" type="image/png" href="/img/favicon.png">
+<link rel="apple-touch-icon" href="/img/icono-180.png">
+<link rel="stylesheet" href="/marca.css">
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a href="/en/" class="logo">
+      <i class="dt-mark"><i class="dt-dot"></i></i>
+      <span class="brand-word">DAT<i class="dt-dot"></i><span class="tip">TIP</span></span>
+    </a>
+    <div class="nav-right">
+      <a class="nav-btn" style="text-decoration:none" data-lang="es" href="/mis-modelos.html" aria-label="Ver en español">ES</a>
+      <button class="nav-btn" id="signOutBtn">Log out</button>
+    </div>
+  </div>
+</nav>
+
+<!-- ESTADO: cargando -->
+<div class="page-state active" id="stateLoading">
+  <div class="state-icon">⏳</div>
+  <div class="state-title">Loading…</div>
+</div>
+
+<!-- ESTADO: no hay sesión -->
+<div class="page-state" id="stateNoAuth">
+  <div class="state-icon">🔒</div>
+  <div class="state-title">Log in to see your models</div>
+  <div class="state-body">Log in to get your picks. No account yet? You can sign up right there.</div>
+  <a href="/en/checkout.html?entrar=1&next=%2Fen%2Fmis-modelos.html" class="btn-cta">Log in</a>
+  <div style="margin-top:14px"><a href="/en/producto.html" style="font-size:0.9rem;color:var(--muted)">or see the models and plans →</a></div>
+</div>
+
+<!-- CONTENIDO PRINCIPAL -->
+<div id="mainContent" style="display:none">
+  <div class="wrap">
+    <div class="page-hero">
+      <div class="eyebrow">My models</div>
+      <h1>My models</h1>
+      <p class="lede">These are the live models. Open any one to see today's picks.</p>
+    </div>
+
+    <!-- Aviso de suscripción terminada (lo llena el JS con my-access) -->
+    <div class="fin-aviso" id="finAviso" hidden></div>
+
+    <div class="models">
+      <!-- MLB fuera de temporada (2-nov-2026): escondida hasta marzo -->
+      <div class="model-card" hidden>
+        <div class="mc-top">
+          <span class="mc-ico">⚾</span>
+          <span class="mc-chip" id="chipMlb">No access</span>
+        </div>
+        <h2>MLB Model</h2>
+        <p>Every game simulated 10,000 times, at-bat by at-bat. PICK / MAYBE / SKIP calls every day.</p>
+        <a class="mc-cta" id="ctaMlb" href="/mlb.html">Open model →</a>
+      </div>
+
+      <div class="model-card">
+        <div class="mc-top">
+          <span class="mc-ico">⚽</span>
+          <span class="mc-chip" id="chipMx">No access</span>
+        </div>
+        <h2>Liga MX Model</h2>
+        <p>Works out the exact probability of every possible score and adjusts for the stadium's real altitude. Apertura 2026.</p>
+        <a class="mc-cta" id="ctaMx" href="/mx.html">Open model →</a>
+      </div>
+
+      <div class="model-card">
+        <div class="mc-top">
+          <span class="mc-ico">🏈</span>
+          <span class="mc-chip" id="chipNfl">No access</span>
+        </div>
+        <h2>NFL Model</h2>
+        <p>Every week simulated 10,000 times: spread, total, moneyline and QB props, against the real market odds. 2026-27 season.</p>
+        <a class="mc-cta" id="ctaNfl" href="/en/nfl.html">Open model →</a>
+      </div>
+
+      <!-- NBA: abierta al público el 27-oct-2026 (nació en beta privada el 26). -->
+      <div class="model-card" id="cardNba">
+        <div class="mc-top">
+          <span class="mc-ico">🏀</span>
+          <span class="mc-chip" id="chipNba">No access</span>
+        </div>
+        <h2>NBA Model</h2>
+        <p>Every game worked out possession by possession: moneyline, spread, total, 1st half and player props, with the day's injuries priced in. 2026-27 season.</p>
+        <a class="mc-cta" id="ctaNba" href="/en/nba.html">Open model →</a>
+      </div>
+
+      <!-- Ligas europeas: cuatro modelos, cuatro tarjetas (cada liga
+           tiene su propio acceso: epl / laliga / bundesliga / ucl). -->
+      <div class="model-card">
+        <div class="mc-top">
+          <span class="mc-ico">🏴󠁧󠁢󠁥󠁮󠁧󠁿</span>
+          <span class="mc-chip" id="chipEpl">No access</span>
+        </div>
+        <h2>Premier League Model</h2>
+        <p>All 38 Premier League matchdays, every match worked out score by score, with a clear verdict against the real odds. 2026-27 season.</p>
+        <a class="mc-cta" id="ctaEpl" href="/europa.html?liga=epl">Open model →</a>
+      </div>
+      <div class="model-card">
+        <div class="mc-top">
+          <span class="mc-ico">🇪🇸</span>
+          <span class="mc-chip" id="chipLaliga">No access</span>
+        </div>
+        <h2>LaLiga Model</h2>
+        <p>All 38 LaLiga matchdays, every match worked out score by score, with a clear verdict against the real odds. 2026-27 season.</p>
+        <a class="mc-cta" id="ctaLaliga" href="/europa.html?liga=laliga">Open model →</a>
+      </div>
+      <div class="model-card">
+        <div class="mc-top">
+          <span class="mc-ico">🇩🇪</span>
+          <span class="mc-chip" id="chipBundesliga">No access</span>
+        </div>
+        <h2>Bundesliga Model</h2>
+        <p>All 34 Bundesliga matchdays, every match worked out score by score, with a clear verdict against the real odds. 2026-27 season.</p>
+        <a class="mc-cta" id="ctaBundesliga" href="/europa.html?liga=bundesliga">Open model →</a>
+      </div>
+      <div class="model-card">
+        <div class="mc-top">
+          <span class="mc-ico">🏆</span>
+          <span class="mc-chip" id="chipUcl">No access</span>
+        </div>
+        <h2>Champions League Model</h2>
+        <p>From the league phase to the final: every match worked out score by score, with all 36 clubs rated on the same scale and a clear verdict against the real odds. 2026-27 season.</p>
+        <a class="mc-cta" id="ctaUcl" href="/europa.html?liga=ucl">Open model →</a>
+      </div>
+      <!-- 11-nov-2026: seis modelos más -->
+      <div class="model-card" id="cardSeriea">
+        <div class="mc-top">
+          <span class="mc-ico">🇮🇹</span>
+          <span class="mc-chip" id="chipSeriea">No access</span>
+        </div>
+        <h2>Serie A Model</h2>
+        <p>All 38 Serie A matchdays, every match worked out score by score, with a clear verdict against the real odds. 2026-27 season.</p>
+        <a class="mc-cta" id="ctaSeriea" href="/europa.html?liga=seriea">Open model →</a>
+      </div>
+      <div class="model-card" id="cardLigue1">
+        <div class="mc-top">
+          <span class="mc-ico">🇫🇷</span>
+          <span class="mc-chip" id="chipLigue1">No access</span>
+        </div>
+        <h2>Ligue 1 Model</h2>
+        <p>All 34 Ligue 1 matchdays, every match worked out score by score, with a clear verdict against the real odds. 2026-27 season.</p>
+        <a class="mc-cta" id="ctaLigue1" href="/europa.html?liga=ligue1">Open model →</a>
+      </div>
+      <div class="model-card" id="cardUel">
+        <div class="mc-top">
+          <span class="mc-ico">🏆</span>
+          <span class="mc-chip" id="chipUel">No access</span>
+        </div>
+        <h2>Europa League Model</h2>
+        <p>From the league phase to the final: all 36 clubs rated on the same scale, every match worked out score by score. 2026-27 season.</p>
+        <a class="mc-cta" id="ctaUel" href="/europa.html?liga=uel">Open model →</a>
+      </div>
+      <div class="model-card" id="cardUecl">
+        <div class="mc-top">
+          <span class="mc-ico">🏆</span>
+          <span class="mc-chip" id="chipUecl">No access</span>
+        </div>
+        <h2>Conference League Model</h2>
+        <p>From the league phase to the final: all 36 clubs rated on the same scale, every match worked out score by score. 2026-27 season.</p>
+        <a class="mc-cta" id="ctaUecl" href="/europa.html?liga=uecl">Open model →</a>
+      </div>
+      <div class="model-card" id="cardMls">
+        <div class="mc-top">
+          <span class="mc-ico">🇺🇸</span>
+          <span class="mc-chip" id="chipMls">No access</span>
+        </div>
+        <h2>MLS Model</h2>
+        <p>MLS regular season and playoffs, every match worked out score by score, with a clear verdict against the real odds.</p>
+        <a class="mc-cta" id="ctaMls" href="/europa.html?liga=mls">Open model →</a>
+      </div>
+      <div class="model-card" id="cardNhl">
+        <div class="mc-top">
+          <span class="mc-ico">🏒</span>
+          <span class="mc-chip" id="chipNhl">No access</span>
+        </div>
+        <h2>NHL Model</h2>
+        <p>Every NHL game: moneyline, puck line and total, with a clear verdict against the real odds. 2026-27 season.</p>
+        <a class="mc-cta" id="ctaNhl" href="/nhl.html">Open model →</a>
+      </div>
+    </div>
+
+    <!-- Plan "Tres modelos a elegir": qué eligió y su cambio del mes -->
+    <div class="sub-box" id="tresBox" style="display:none">
+      <div class="sb-txt" id="tresTxt"></div>
+      <div class="sb-acts" id="tresActs"></div>
+    </div>
+    <!-- De tres a cinco (20-nov-2026): conserva sus tres y agrega dos -->
+    <div class="sub-box" id="cincoBox" style="display:none">
+      <div class="sb-txt" id="cincoTxt"></div>
+      <div class="sb-acts" id="cincoActs"></div>
+    </div>
+
+    <div class="sub-box">
+      <div class="sb-txt" id="subTxt"><strong>Your subscription.</strong> Update your payment method, check your charges or cancel anytime — no calls, no emails.</div>
+      <div class="sb-acts" id="subActs">
+        <button id="manageBtn">Manage billing</button>
+        <button id="cancelBtn" class="danger">Cancel subscription</button>
+      </div>
+    </div>
+    <div class="sub-confirm" id="subConfirm">
+      <div class="ret-oferta" id="retOferta" hidden></div>
+      <p><strong>Sure you want to cancel?</strong> You won't be charged again, and you keep your access through the end of the period you already paid for.</p>
+      <div class="row">
+        <button class="yes" id="confirmCancel">Yes, cancel my subscription</button>
+        <button class="no" id="keepSub">Keep my plan</button>
+      </div>
+    </div>
+    <div class="sub-msg" id="subMsg"></div>
+  </div>
+</div>
+
+<script>
+const SUPABASE_URL = 'https://juzfncioexyerhwweaui.supabase.co';
+const SUPABASE_KEY = 'sb_publishable_9l3PIKomRJ5nQF3nXPXkgQ_0Osam0vj';
+
+let sb = null;
+function initSb(){
+  if(sb) return true;
+  if(window.supabase && window.supabase.createClient){
+    try{ sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY); return true; }catch(e){ return false; }
+  }
+  return false;
+}
+
+function showState(id){
+  document.querySelectorAll('.page-state').forEach(s => s.classList.remove('active'));
+  document.getElementById('mainContent').style.display = 'none';
+  const el = document.getElementById(id);
+  if(el) el.classList.add('active');
+}
+function showMain(){
+  document.querySelectorAll('.page-state').forEach(s => s.classList.remove('active'));
+  document.getElementById('mainContent').style.display = 'block';
+}
+
+const NOMBRE_MODELO = { mlb: 'MLB', mx: 'Liga MX', nfl: 'NFL',
+  epl: 'Premier League', laliga: 'LaLiga', bundesliga: 'Bundesliga', ucl: 'Champions League', nba: 'NBA', seriea: 'Serie A', ligue1: 'Ligue 1', uel: 'Europa League', uecl: 'Conference League', mls: 'MLS', nhl: 'NHL' };
+
+/* Fecha legible, o null si el dato no es de fiar. Blindaje: la vigencia
+   se calcula como updated_at + días, así que una fila sin updated_at
+   daba "30 de enero de 1970" — antes que enseñar un absurdo, no se
+   enseña fecha. */
+function fechaLegible(ms){
+  if(!isFinite(ms)) return null;
+  const d = new Date(ms);
+  if(d.getFullYear() < 2020 || d.getFullYear() > 2100) return null;
+  return d.toLocaleDateString('en-US',
+    { day: 'numeric', month: 'long', year: 'numeric' });
+}
+
+/* ---- El aviso, escrito según EL PLAN que tenía cada quien ----
+   No es lo mismo una mensualidad que un pase de temporada de pago
+   único o un código de cortesía: a los dos últimos decirles "tu
+   suscripción" es falso, nunca tuvieron una. */
+/* Los precios se publican en pesos (17-sep-2026): es lo que se cobra
+   por default en las dos pasarelas. El dólar es una opción que se
+   elige en el checkout. */
+/* Sitio en inglés: los dólares se muestran con centavos solo si no son
+   cero; lo que el servidor manda en pesos se etiqueta MXN, nunca se
+   hace pasar por dólares. */
+const usd = n => '$' + Number(n).toFixed(2).replace(/\.00$/, '');
+const money = n => usd(n) + ' USD';
+
+function listaModelos(prods){
+  const n = (prods || []).map(p => NOMBRE_MODELO[p]).filter(Boolean);
+  if(n.length >= 7) return 'all models';
+  if(n.length > 3) return n.length + ' models';
+  if(n.length === 1) return n[0];
+  return n.slice(0, -1).join(', ') + ' and ' + n[n.length - 1];
+}
+
+/* Cómo se llama lo que tenía, en sus palabras. Se devuelve también el
+   GÉNERO: "tu suscripción" pide "reactívaLA" y "tu pase" pide
+   "reactívaLO". */
+function queTenia(g){
+  const cuantos = (g.products || []).length;
+  const modelos = listaModelos(g.products);
+  if(g.tipo === 'codigo')    return { txt: 'Your comp access to ' + modelos, fem: false };
+  if(g.tipo === 'prueba')    return { txt: 'Your trial week of ' + modelos, fem: true };
+  if(g.tipo === 'temporada') return { txt: 'Your season pass for ' + modelos, fem: false };
+  if(cuantos >= 7)  return { txt: 'Your subscription to all models', fem: true };
+  if(cuantos === 1) return { txt: 'Your subscription to ' + modelos, fem: true };
+  return { txt: 'Your ' + cuantos + '-model subscription (' + modelos + ')', fem: true };
+}
+
+/* La invitación a volver, con SU precio: si trae precio de fundador se
+   le dice, porque es la razón más fuerte para regresar. */
+function comoVolver(g, fem){
+  /* g.precio viene en PESOS (api/my-access). En inglés solo se enseña una
+     cifra si el servidor manda la de dólares (g.precio_usd); si no, se
+     invita a volver sin cifra — nunca pesos con cara de dólares. */
+  if(g.precio == null) return ' You can come back anytime — <a href="' + g.reactivar + '">see plans</a>.';
+  if(g.precio_usd == null){
+    if(g.es_fundador) return ' <b>Your founder price still stands.</b> <a href="' + g.reactivar + '">Reactivate →</a>';
+    return ' You can come back anytime. <a href="' + g.reactivar + '">' + (g.tipo === 'mensual' ? 'Reactivate' : 'Come back') + ' →</a>';
+  }
+  const precio = money(g.precio_usd);
+  const sufijo = g.tipo === 'mensual' ? ' a month' : '';
+  if(g.es_fundador){
+    return ' <b>Your founder price of ' + precio + sufijo + ' still stands.</b>' +
+      ' <a href="' + g.reactivar + '">Reactivate →</a>';
+  }
+  return ' Reactivate it for ' + precio + sufijo + '.' +
+    ' <a href="' + g.reactivar + '">' + (g.tipo === 'mensual' ? 'Reactivate' : 'Come back') + ' →</a>';
+}
+
+function pintaFinAviso(acc){
+  const box = document.getElementById('finAviso');
+  if(!box) return;
+  const grupos = ((acc && acc.expirados_plan) || []).filter(g => (g.products || []).some(p => NOMBRE_MODELO[p]));
+  if(!grupos.length){ box.hidden = true; return; }
+
+  let cuerpo;
+  if(grupos.length === 1){
+    /* Caso normal: un solo plan → mensaje hecho a su medida. */
+    const g = grupos[0];
+    const fecha = fechaLegible(Date.parse(g.expired_at));
+    const q = queTenia(g);
+    cuerpo = q.txt + (fecha ? ' ended on ' + fecha : ' has ended') + '.' + comoVolver(g, q.fem);
+  } else {
+    /* Tenía varias cosas distintas: no se inventa un plan, se resume y
+       cada tarjeta de abajo dice cuál. */
+    const total = new Set(grupos.flatMap(g => g.products).filter(p => NOMBRE_MODELO[p])).size;
+    cuerpo = 'Your access to ' + (total === 1 ? '1 model' : total + ' models') + ' has ended. ' +
+      'You can reactivate any of them from its card below — or ' +
+      '<a href="/en/producto.html">see all plans</a>.';
+  }
+
+  const TITULO = { mensual: 'Your subscription ended', temporada: 'Your season pass ended',
+    prueba: 'Your trial week ended', codigo: 'Your access ended' };
+  const titulo = grupos.length === 1 ? (TITULO[grupos[0].tipo] || 'Your access ended')
+    : 'Your access ended';
+
+  /* Si le toca volver con descuento (y no canceló: a ese se le ofrece en la
+     caja de su suscripción), la oferta va aquí mismo. */
+  const oferta = acc && acc.regreso && !acc.cancelada ? ofertaRegresoHTML(acc.regreso, 'We miss you.') : '';
+  box.innerHTML = '<span class="fa-ico">!</span><span>' +
+    '<b>' + titulo + '</b><span>' + cuerpo + '</span>' + oferta + '</span>';
+  box.hidden = false;
+}
+
+/* Marca una tarjeta según el acceso. Tres estados, no dos: activo,
+   TERMINADO (ya fue cliente y se le acabó) y sin acceso. */
+function paint(has, chipId, ctaId, plansHref, vencido){
+  const chip = document.getElementById(chipId);
+  const cta  = document.getElementById(ctaId);
+  chip.classList.remove('fin');
+  if(has){
+    chip.textContent = 'Active';
+    chip.classList.add('on');
+  } else if(vencido){
+    chip.textContent = 'Ended';
+    chip.classList.remove('on');
+    chip.classList.add('fin');
+    cta.textContent = 'Reactivate →';
+    cta.classList.remove('ghost');
+    cta.href = plansHref;
+  } else {
+    chip.textContent = 'No access';
+    chip.classList.remove('on');
+    /* Sin plan igual puede entrar: cada modelo muestra su pick gratis
+       y su propio candado. Pero el botón lleva primero a los planes. */
+    cta.textContent = 'See plans →';
+    cta.classList.add('ghost');
+    cta.href = plansHref;
+  }
+}
+
+async function boot(){
+  if(!initSb()){
+    setTimeout(boot, 150);
+    return;
+  }
+  const { data: { session } } = await sb.auth.getSession();
+  if(!session){ showState('stateNoAuth'); return; }
+  showState('stateLoading');
+
+  /* El acceso se pinta con /api/my-access; si falla, igual mostramos
+     las tarjetas (cada modelo valida por su cuenta). */
+  let acc = null;
+  try{
+    const res = await fetch('/api/my-access?lang=en', {
+      headers: { Authorization: 'Bearer ' + session.access_token },
+    });
+    if(res.ok) acc = await res.json();
+  }catch(e){}
+
+  if(acc){
+    const fin = acc.expirados || {};
+    paint(!!acc.mlb, 'chipMlb', 'ctaMlb', '/en/producto.html?m=mlb', fin.mlb);
+    paint(!!acc.mx,  'chipMx',  'ctaMx',  '/en/producto.html?m=mx', fin.mx);
+    paint(!!acc.nfl, 'chipNfl', 'ctaNfl', '/en/producto.html?m=nfl', fin.nfl);
+    /* Ligas europeas: cada modelo pinta su tarjeta con su producto. */
+    paint(!!acc.epl, 'chipEpl', 'ctaEpl', '/en/producto.html?m=epl', fin.epl);
+    paint(!!acc.laliga, 'chipLaliga', 'ctaLaliga', '/en/producto.html?m=laliga', fin.laliga);
+    paint(!!acc.bundesliga, 'chipBundesliga', 'ctaBundesliga', '/en/producto.html?m=bundesliga', fin.bundesliga);
+    paint(!!acc.ucl, 'chipUcl', 'ctaUcl', '/en/producto.html?m=ucl', fin.ucl);
+    paint(!!acc.nba, 'chipNba', 'ctaNba', '/en/producto.html?m=nba', fin.nba);
+    ['seriea', 'ligue1', 'uel', 'uecl', 'mls', 'nhl'].forEach(function (p) {
+      var cap = p.charAt(0).toUpperCase() + p.slice(1);
+      paint(!!acc[p], 'chip' + cap, 'cta' + cap, '/en/producto.html?m=' + p, fin[p]);
+    });
+    window.__acc = acc; // para la oferta de regreso del plan de tres
+    pintaTres(acc.tres);
+    pintaFinAviso(acc);
+    pintaCancelada(acc.cancelada, acc.regreso);
+  }
+  showMain();
+}
+
+/* ---- Plan "Tres modelos a elegir": un cambio por periodo de cobro ----
+   El servidor (api/swap-model.js) decide todo; aquí solo se ofrece
+   quitar uno de los tres y meter otro. */
+const NOMBRE = { mlb:'MLB', mx:'Liga MX', nfl:'NFL', epl:'Premier League', laliga:'LaLiga', bundesliga:'Bundesliga', ucl:'Champions League', nba:'NBA', seriea:'Serie A', ligue1:'Ligue 1', uel:'Europa League', uecl:'Conference League', mls:'MLS', nhl:'NHL' };
+const TODOS = ['mx','nfl','epl','laliga','bundesliga','ucl','nba','nhl','seriea','ligue1','uel','uecl','mls'];   // sin MLB: fuera de temporada
+const fechaMX = iso => { try { return new Date(iso).toLocaleDateString('en-US', { day:'numeric', month:'long' }); } catch(e){ return ''; } };
+const selModelo = (id, opts) => '<select id="' + id + '" style="font:inherit;font-size:0.85rem;padding:9px 12px;border-radius:10px;border:1px solid var(--line);background:#fff;color:var(--ink)">' +
+  opts.map(p => '<option value="' + p + '">' + NOMBRE[p] + '</option>').join('') + '</select>';
+function pintaTres(tres){
+  const box = document.getElementById('tresBox');
+  if(!tres || !Array.isArray(tres.products) || !tres.products.length){ box.style.display = 'none'; return; }
+  const txt = document.getElementById('tresTxt');
+  const acts = document.getElementById('tresActs');
+  const lista = tres.products.map(p => NOMBRE[p] || p).join(', ');
+  const cuantos = tres.choose === 5 ? 'five' : 'three';
+  if(tres.sube_a_cinco) pintaCinco(tres);
+  const sel = (id, opts) => '<select id="' + id + '" style="font:inherit;font-size:0.85rem;padding:9px 12px;border-radius:10px;border:1px solid var(--line);background:#fff;color:var(--ink)">' +
+    opts.map(p => '<option value="' + p + '">' + NOMBRE[p] + '</option>').join('') + '</select>';
+  if(tres.swap_available){
+    txt.innerHTML = '<strong>Your ' + cuantos + '-model plan:</strong> ' + lista + '. This month you can swap one of them for another; your price stays the same.';
+    acts.innerHTML = sel('swapDrop', tres.products) + '<span style="align-self:center;color:var(--muted)">→</span>' +
+      sel('swapAdd', TODOS.filter(p => !tres.products.includes(p))) +
+      '<button id="swapBtn">Swap</button>';
+    document.getElementById('swapBtn').addEventListener('click', async () => {
+      const btn = document.getElementById('swapBtn');
+      const drop = document.getElementById('swapDrop').value, add = document.getElementById('swapAdd').value;
+      if(!confirm('Swap ' + NOMBRE[drop] + ' for ' + NOMBRE[add] + '? You only get one swap per month.')) return;
+      const h = await authHeaders();
+      if(!h){ showState('stateNoAuth'); return; }
+      btn.disabled = true; btn.textContent = 'Swapping…';
+      try{
+        const r = await fetch('/api/swap-model?lang=en', { method: 'POST', headers: { 'Content-Type': 'application/json', ...h }, body: JSON.stringify({ drop, add }) });
+        const out = await r.json();
+        if(!r.ok){ alert(out.error || 'We couldn\'t make the swap.'); btn.disabled = false; btn.textContent = 'Swap'; return; }
+        location.reload();
+      }catch(e){ alert('We couldn\'t make the swap. Try again.'); btn.disabled = false; btn.textContent = 'Swap'; }
+    });
+  } else {
+    txt.innerHTML = '<strong>Your ' + cuantos + '-model plan:</strong> ' + lista + '. You already used your swap for this period; the next one opens when you renew' + (tres.renews_at ? ' on ' + fechaMX(tres.renews_at) : '') + '.';
+    acts.innerHTML = '';
+  }
+  box.style.display = 'flex';
+}
+
+/* ---- De tres a cinco: el servidor (api/upgrade-cinco) cobra en Stripe
+   la diferencia prorrateada y da los dos modelos desde hoy; si paga con
+   Mercado Pago, lo manda al checkout del de cinco. */
+async function pintaCinco(tres){
+  const box = document.getElementById('cincoBox');
+  const txt = document.getElementById('cincoTxt');
+  const acts = document.getElementById('cincoActs');
+  /* los que ya ve por otro lado (un pase de temporada) no se ofrecen: no tiene caso pagarlos dos veces */
+  const libres = TODOS.filter(p => !tres.products.includes(p) && !(window.__acc && window.__acc[p]));
+  if(libres.length < 2) return;
+  let precio = '$' + Number(tres.sube_a_cinco.precio).toLocaleString('en-US') + ' MXN';
+  try{
+    const h = await authHeaders();
+    const r = await fetch('/api/upgrade-cinco?lang=en', { method: 'POST', headers: { 'Content-Type': 'application/json', ...h }, body: JSON.stringify({ accion: 'ver' }) });
+    const v = await r.json();
+    if(!r.ok) return;                                   // sin suscripción viva de tres: no se ofrece
+    if(v.via === 'stripe' && v.moneda === 'USD') precio = usd(v.nuevo) + ' USD';
+    if(v.via === 'mp'){
+      txt.innerHTML = '<strong>Want five models?</strong> Keep your three and add two for ' + precio + ' a month. Your three-model plan cancels itself once you pay.';
+      acts.innerHTML = '<button id="cincoBtn">Upgrade to five</button>';
+      document.getElementById('cincoBtn').addEventListener('click', () => { location.href = v.checkout; });
+      box.style.display = 'flex';
+      return;
+    }
+  }catch(e){ return; }
+  txt.innerHTML = '<strong>Want five models?</strong> Keep your three and add two. You move to ' + precio + ' a month; today you only pay the difference for the days left in your month.';
+  acts.innerHTML = selModelo('cincoA', libres) + selModelo('cincoB', libres.slice(1).concat(libres[0])) + '<button id="cincoBtn">Upgrade to five</button>';
+  document.getElementById('cincoBtn').addEventListener('click', async () => {
+    const btn = document.getElementById('cincoBtn');
+    const a = document.getElementById('cincoA').value, b = document.getElementById('cincoB').value;
+    if(a === b){ alert('Pick two different models.'); return; }
+    if(!confirm('Add ' + NOMBRE[a] + ' and ' + NOMBRE[b] + '? Your plan moves to ' + precio + ' a month, and today you pay the difference for the days left.')) return;
+    const h = await authHeaders();
+    if(!h){ showState('stateNoAuth'); return; }
+    btn.disabled = true; btn.textContent = 'Upgrading…';
+    try{
+      const r = await fetch('/api/upgrade-cinco?lang=en', { method: 'POST', headers: { 'Content-Type': 'application/json', ...h }, body: JSON.stringify({ accion: 'subir', add: [a, b] }) });
+      const out = await r.json();
+      if(!r.ok){ alert(out.error || 'We couldn\'t upgrade your plan.'); btn.disabled = false; btn.textContent = 'Upgrade to five'; return; }
+      if(out.checkout){ location.href = out.checkout; return; }
+      alert(out.message || 'Done: you now have five models.');
+      location.reload();
+    }catch(e){ alert('We couldn\'t upgrade your plan. Try again.'); btn.disabled = false; btn.textContent = 'Upgrade to five'; }
+  });
+  box.style.display = 'flex';
+}
+
+/* ---- suscripción ya cancelada (17-oct-2026) ----
+   Si canceló —él con el botón o el dueño desde el panel— la caja lo
+   dice con su fecha y deja de ofrecer "Cancelar": volver a apretarlo
+   solo le contestaba "no encontramos una suscripción", que asusta. */
+function pintaCancelada(c, regreso){
+  if(!c) return;
+  const fecha = c.hasta ? fechaMX(c.hasta) : '';
+  document.getElementById('subTxt').innerHTML = '<strong>You canceled your subscription.</strong> You won\'t be charged again.' +
+    (fecha ? ' You have access to your models through <strong>' + fecha + '</strong>.' : ' You keep your access through the end of the period you already paid for.') +
+    ofertaRegresoHTML(regreso, 'Changed your mind?');
+  document.getElementById('subActs').style.display = 'none';
+  document.getElementById('subConfirm').classList.remove('open');
+}
+/* La oferta de regreso (lib/retencion): su plan de antes, primer mes al
+   30% de descuento y luego el precio de lista. El checkout la vuelve a validar. */
+function ofertaRegresoHTML(o, gancho){
+  if(!o) return '';
+  const url = '/en/checkout.html?plan=' + encodeURIComponent(o.plan) + '&regreso=1' +
+    ((o.plan === 'tres_mensual' || o.plan === 'cinco_mensual') && window.__acc && window.__acc.tres && window.__acc.tres.products ? '&modelos=' + window.__acc.tres.products.join(',') : '');
+  const pct = o.pct || 30;
+  /* El sitio en inglés cobra en dólares: si el servidor manda la oferta
+     en USD (o.usd) se enseña esa; si no, la de pesos con su etiqueta MXN. */
+  const of = o.usd ? { precio: o.usd.precio, precioOferta: o.usd.precioOferta, moneda: 'USD' } : o;
+  return '<div class="ret-oferta" style="margin-top:12px"><b>' + gancho + ' Come back with ' + pct + '% off your first month.</b>' +
+    precioTxt(of.precioOferta, of.moneda) + ' the first month instead of ' + precioTxt(of.precio, of.moneda) + ', then your regular price.' +
+    '<br><a class="btn" href="' + url + '">Reactivate with ' + pct + '% off</a></div>';
+}
+
+/* ---- gestión de suscripción ----
+   "Administrar pagos" abre el Customer Portal de Stripe (actualizar
+   tarjeta, ver cobros); si el cliente pagó por Mercado Pago no hay
+   portal y lo mandamos directo a la confirmación de cancelación.
+   "Cancelar" pega a /api/cancel-subscription, que cancela TODOS los
+   planes recurrentes del usuario en ambas pasarelas. */
+async function authHeaders(){
+  try{
+    const { data } = await sb.auth.getSession();
+    const t = data && data.session && data.session.access_token;
+    return t ? { Authorization: 'Bearer ' + t } : null;
+  }catch(e){ return null; }
+}
+document.getElementById('manageBtn').addEventListener('click', async () => {
+  const h = await authHeaders();
+  if(!h){ showState('stateNoAuth'); return; }
+  const btn = document.getElementById('manageBtn');
+  btn.disabled = true; btn.textContent = 'Opening…';
+  try{
+    const res = await fetch('/api/billing-portal?lang=en', { method: 'POST', headers: h });
+    const out = await res.json();
+    if(out.url){ window.location.href = out.url; return; }
+  }catch(e){}
+  btn.disabled = false; btn.textContent = 'Manage billing';
+  document.getElementById('subConfirm').classList.add('open');
+});
+document.getElementById('cancelBtn').addEventListener('click', async () => {
+  const h = await authHeaders();
+  if(!h){ showState('stateNoAuth'); return; }
+  /* Antes de dejarlo ir: si le toca, su siguiente mes al 50%
+     (api/retencion). Si la consulta falla, se cancela igual: nunca se
+     le pone una traba a quien quiere irse. */
+  const caja = document.getElementById('retOferta');
+  caja.hidden = true;
+  try{
+    const r = await fetch('/api/retencion?lang=en', { method: 'POST', headers: { ...h, 'Content-Type': 'application/json' }, body: JSON.stringify({ accion: 'ver' }) });
+    const d = r.ok ? await r.json() : null;
+    const o = d && d.oferta;
+    if(o){
+      caja.innerHTML = '<b>Before you go: your next month at half price.</b>' +
+        'We charge you ' + precioTxt(o.precioOferta, o.moneda) + ' instead of ' + precioTxt(o.precio, o.moneda) +
+        ', then it goes back to your regular price. You keep all your models.' +
+        '<br><button type="button" id="retQuedarme">Stay with 50% off</button>';
+      caja.hidden = false;
+      document.getElementById('retQuedarme').addEventListener('click', quedarme);
+    }
+  }catch(e){}
+  document.getElementById('confirmCancel').textContent = caja.hidden ? 'Yes, cancel my subscription' : 'No thanks — cancel';
+  document.getElementById('subConfirm').classList.add('open');
+  document.getElementById('subConfirm').scrollIntoView({ block: 'center', behavior: 'smooth' });
+});
+const precioTxt = (n, m) => m === 'USD' ? usd(n) + ' USD' : '$' + Number(n).toLocaleString('en-US') + ' MXN';
+async function quedarme(){
+  const btn = document.getElementById('retQuedarme');
+  const msg = document.getElementById('subMsg');
+  btn.disabled = true; btn.textContent = 'Applying…';
+  try{
+    const r = await fetch('/api/retencion?lang=en', { method: 'POST', headers: { ...(await authHeaders()), 'Content-Type': 'application/json' }, body: JSON.stringify({ accion: 'quedarme' }) });
+    const d = await r.json();
+    if(!r.ok || !d.ok) throw new Error(d.error || 'error');
+    msg.textContent = d.message; msg.className = 'sub-msg ok';
+    document.getElementById('subConfirm').classList.remove('open');
+  }catch(e){
+    btn.disabled = false; btn.textContent = 'Stay with 50% off';
+    msg.textContent = 'We couldn\'t apply the discount. Try again.'; msg.className = 'sub-msg bad';
+  }
+}
+document.getElementById('keepSub').addEventListener('click', () => {
+  document.getElementById('subConfirm').classList.remove('open');
+});
+document.getElementById('confirmCancel').addEventListener('click', async () => {
+  const btn = document.getElementById('confirmCancel');
+  const msg = document.getElementById('subMsg');
+  btn.disabled = true; btn.textContent = 'Canceling…';
+  msg.className = 'sub-msg';
+  try{
+    const res = await fetch('/api/cancel-subscription?lang=en', { method: 'POST', headers: await authHeaders() });
+    const out = await res.json();
+    if(!res.ok) throw new Error(out.error || 'error');
+    msg.textContent = out.message || 'Done.';
+    msg.className = 'sub-msg ' + (out.ok ? 'ok' : 'bad');
+    document.getElementById('subConfirm').classList.remove('open');
+    if(out.ok) pintaCancelada({ hasta: out.hasta || null });
+  }catch(e){
+    msg.textContent = 'We couldn\'t process the cancellation. Try again or message us and we\'ll sort it out.';
+    msg.className = 'sub-msg bad';
+  }
+  btn.disabled = false; btn.textContent = 'Yes, cancel my subscription';
+});
+
+document.getElementById('signOutBtn').addEventListener('click', async () => {
+  if(sb) await sb.auth.signOut();
+  window.location.href = '/en/';
+});
+
+window.addEventListener('pageshow', (e) => { if(e.persisted) boot(); });
+boot();
+</script>
+<!-- aviso de lanzamiento NBA (27-oct-2026): a todos, 3 veces por cuenta (o por navegador sin sesión); quitar cuando ya no haga falta -->
+<script src="/en/nba-aviso.js" defer></script>
+<script src="/en/telefono.js"></script>
+<script src="/en/telefono-aviso.js" defer></script>
+<script src="/huella.js" defer></script>
+<script src="/lang.js" defer></script>
+</body>
+</html>

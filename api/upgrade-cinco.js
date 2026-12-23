@@ -36,6 +36,7 @@ function bearer(req) {
 }
 
 module.exports = async function handler(req, res) {
+  require('../lib/en').wrap(req, res); // sitio en inglés: ?lang=en traduce la respuesta
   res.setHeader('Content-Type', 'application/json');
   res.setHeader('Cache-Control', 'no-store');
   if (req.method !== 'POST') {
@@ -71,7 +72,7 @@ module.exports = async function handler(req, res) {
     const stripeSub = deTres.find(s => s.via === 'stripe' && (s.status === 'active' || s.status === 'trialing'));
     if (!stripeSub) {
       if (deTres.some(s => s.via === 'mp')) {
-        return res.status(200).json({ ok: true, via: 'mp', checkout: `/checkout.html?plan=${A}&modelos=${tres.join(',')}` });
+        return res.status(200).json({ ok: true, via: 'mp', checkout: `${require('../lib/en').prefijo(req)}/checkout.html?plan=${A}&modelos=${tres.join(',')}` });
       }
       return res.status(400).json({ error: 'No encontramos una suscripción de tres modelos activa. Si la cancelaste, puedes contratar el de cinco desde los planes.' });
     }

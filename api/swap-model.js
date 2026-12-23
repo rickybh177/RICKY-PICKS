@@ -31,6 +31,7 @@ function bearer(req) {
 }
 
 module.exports = async function handler(req, res) {
+  require('../lib/en').wrap(req, res); // sitio en inglés: ?lang=en traduce la respuesta
   res.setHeader('Content-Type', 'application/json');
   if (req.method !== 'POST') {
     res.setHeader('Allow', 'POST');

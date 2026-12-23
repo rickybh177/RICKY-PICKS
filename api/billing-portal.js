@@ -37,6 +37,7 @@ function siteUrl(req) {
 }
 
 module.exports = async function handler(req, res) {
+  require('../lib/en').wrap(req, res); // sitio en inglés: ?lang=en traduce la respuesta
   res.setHeader('Content-Type', 'application/json');
   if (req.method !== 'POST') {
     res.setHeader('Allow', 'POST');
@@ -61,7 +62,8 @@ module.exports = async function handler(req, res) {
 
     const portal = await stripe.billingPortal.sessions.create({
       customer: customerId,
-      return_url: `${siteUrl(req)}/mlb.html`,
+      /* sitio en inglés: de regreso a su cuenta en /en/ (mlb.html no existe en inglés) */
+      return_url: require('../lib/en').esIngles(req) ? `${siteUrl(req)}/en/mis-modelos.html` : `${siteUrl(req)}/mlb.html`,
     });
     return res.status(200).json({ url: portal.url });
   } catch (e) {

@@ -31,6 +31,7 @@ function principal(vivas) {
 }
 
 module.exports = async function handler(req, res) {
+  require('../lib/en').wrap(req, res); // sitio en inglés: ?lang=en traduce la respuesta
   res.setHeader('Content-Type', 'application/json');
   res.setHeader('Cache-Control', 'no-store');
   if (req.method !== 'POST') {

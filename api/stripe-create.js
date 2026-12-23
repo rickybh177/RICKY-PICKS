@@ -83,6 +83,7 @@ function siteUrl(req) {
 }
 
 module.exports = async function handler(req, res) {
+  require('../lib/en').wrap(req, res); // sitio en inglés: ?lang=en traduce la respuesta
   res.setHeader('Content-Type', 'application/json');
   if (req.method !== 'POST') return res.status(405).json({ error: 'Método no permitido.' });
 
@@ -188,7 +189,8 @@ module.exports = async function handler(req, res) {
     /* metadata que leen stripe-capture (alta) y stripe-webhook
        (renovaciones): user_id, plan y, en "a elegir", los modelos. */
     const META = models ? { user_id: user.id, plan, models: models.join(',') } : { user_id: user.id, plan };
-    const SITE_URL = siteUrl(req);
+    /* Quien compra desde /en/ regresa a /en/checkout.html. */
+    const SITE_URL = siteUrl(req) + require('../lib/en').prefijo(req);
 
     /* ---- Mensuales (MLB, Liga MX, Combo): SUSCRIPCIÓN real ----
        El acceso inicial se otorga en stripe-capture al volver del

@@ -113,7 +113,8 @@ const server = http.createServer(async (nodeReq, nodeRes) => {
   }
 
   /* Archivos estáticos desde public/ */
-  let filePath = pathname === '/' ? '/index.html' : pathname;
+  /* una carpeta (/ o /en/) sirve su index.html, como en Vercel */
+  let filePath = pathname.endsWith('/') ? pathname + 'index.html' : pathname;
   /* Si no tiene extensión, intenta .html (para rutas amigables) */
   if (!path.extname(filePath)) filePath += '.html';
   const fullPath = path.join(PUBLIC_DIR, filePath);

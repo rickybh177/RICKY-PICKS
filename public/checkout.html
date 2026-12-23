@@ -1244,6 +1244,20 @@ const authMsg      = document.getElementById('authMsg');
 const payMsg       = document.getElementById('payMsg');
 
 function showMsg(el, type, text){ el.className = 'msg ' + type; el.textContent = text; }
+/* Los errores de Supabase llegan en inglés y crudos. Esta función solo
+   vivía en index.html: aquí faltaba, y con una contraseña mala el catch
+   tronaba, no salía ningún mensaje y el botón se quedaba trabado. */
+function authErrMsg(e){
+  const m = (e && e.message) || '';
+  const t = m.toLowerCase();
+  if(t.includes('already registered') || t.includes('already been registered')) return 'Ese correo ya tiene cuenta. Inicia sesión.';
+  if(t.includes('invalid login credentials')) return 'Correo o contraseña incorrectos.';
+  if(t.includes('email not confirmed')) return 'Falta confirmar tu correo. Revisa tu bandeja y abre el enlace que te mandamos.';
+  if(t.includes('password should be at least') || t.includes('at least 6')) return 'Tu contraseña debe tener al menos 6 caracteres.';
+  if(t.includes('unable to validate email') || t.includes('invalid email')) return 'Ese correo no parece válido. Revísalo.';
+  if(t.includes('rate limit') || t.includes('too many')) return 'Demasiados intentos seguidos. Espera un minuto y vuelve a intentar.';
+  return m || 'No se pudo completar. Intenta de nuevo.';
+}
 function clearMsg(el){ el.className = 'msg'; el.textContent = ''; }
 
 function setAuthMode(mode){

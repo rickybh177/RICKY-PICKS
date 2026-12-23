@@ -1,0 +1,1756 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Meta Pixel Code -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '1031713479672830');
+fbq('track', 'PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none"
+src="https://www.facebook.com/tr?id=1031713479672830&ev=PageView&noscript=1"
+/></noscript>
+<!-- End Meta Pixel Code -->
+<meta charset="UTF-8">
+<script src="/en/telefono.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="canonical" href="https://dattip.com/en/checkout.html">
+<meta name="robots" content="noindex, nofollow">
+<meta property="og:site_name" content="Dattip">
+<meta property="og:title" content="Complete your purchase — Dattip">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://dattip.com/en/checkout.html">
+<meta property="og:image" content="https://dattip.com/og-dattip.png">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://dattip.com/og-dattip.png">
+<title>Complete your purchase — Dattip</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+  :root {
+    --bg: #ffffff;
+    --soft: #f5f7fa;
+    --soft-2: #eef2f7;
+    --ink: #16181d;
+    --muted: #6e7787;
+    --line: #e7ebf1;
+    --blue: #2f7bff;
+    --blue-deep: #1d4ed8;
+    --win: #16a34a;
+    --loss: #dc2626;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { background: var(--bg); color: var(--ink); font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Text', 'Inter', 'Segoe UI', Roboto, sans-serif; line-height: 1.5; -webkit-font-smoothing: antialiased; min-height: 100vh; font-size: 17px; }
+
+  /* NAV */
+  nav { position: sticky; top: 0; z-index: 50; background: rgba(255,255,255,0.78); backdrop-filter: blur(18px) saturate(1.6); -webkit-backdrop-filter: blur(18px) saturate(1.6); border-bottom: 1px solid var(--line); }
+  nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 56px; }
+  .wrap { max-width: 1020px; margin: 0 auto; padding: 0 20px; }
+  .logo { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); font-weight: 700; font-size: 1.02rem; letter-spacing: -0.02em; }
+  .logo img { width: 32px; height: 32px; border-radius: 50%; display: block; }
+  .logo span { color: var(--blue); }
+  .back-link { font-size: 0.86rem; font-weight: 500; color: var(--muted); text-decoration: none; display: flex; align-items: center; gap: 6px; transition: color .15s; }
+  .back-link:hover { color: var(--ink); }
+
+  /* MAIN LAYOUT */
+  .checkout-main { padding: 44px 20px 80px; }
+  .checkout-grid { max-width: 900px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items: start; }
+
+  /* PLAN SUMMARY */
+  .plan-card { background: linear-gradient(160deg, var(--blue) 0%, var(--blue-deep) 100%); color: #fff; border-radius: 26px; padding: 34px; box-shadow: 0 24px 70px -28px rgba(29,78,216,0.4); }
+  /* selector del plan "tres modelos a elegir" */
+  #chooser { margin-top: 22px; padding-top: 18px; border-top: 1px solid rgba(255,255,255,0.22); }
+  #chooser .ch-lbl { font-family: 'JetBrains Mono', monospace; font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.1em; opacity: 0.85; margin-bottom: 10px; }
+  #chooser .ch-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  #chooser .ch { font: inherit; font-size: 0.84rem; font-weight: 600; padding: 8px 13px; border-radius: 980px; border: 1.5px solid rgba(255,255,255,0.45); background: rgba(255,255,255,0.08); color: #fff; cursor: pointer; transition: background .15s, border-color .15s; }
+  #chooser .ch:hover { background: rgba(255,255,255,0.18); }
+  #chooser .ch.on { background: #fff; color: var(--blue-deep); border-color: #fff; }
+  /* re-oferta de la temporada completa en el paso de pago del mensual */
+  #seasonUpsell { position: relative; margin: 0 0 18px; padding: 16px 18px; border-radius: 16px; border: 1.5px solid var(--blue);
+    background: linear-gradient(160deg, rgba(47,123,255,0.10), rgba(47,123,255,0.02)); animation: su-pop .45s cubic-bezier(.2,.9,.3,1.3); }
+  #seasonUpsell .su-eyebrow { font-family: 'JetBrains Mono', monospace; font-size: 0.6rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--blue-deep); display: flex; align-items: center; gap: 6px; }
+  #seasonUpsell .su-eyebrow i { width: 7px; height: 7px; border-radius: 50%; background: var(--blue); animation: su-blink 1.4s infinite; }
+  #seasonUpsell .su-row { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-top: 6px; }
+  #seasonUpsell .su-name { font-weight: 700; font-family: 'Space Grotesk', sans-serif; font-size: 1.02rem; }
+  #seasonUpsell .su-price { font-family: 'JetBrains Mono', monospace; font-weight: 700; font-size: 1.15rem; white-space: nowrap; }
+  #seasonUpsell .su-price s { color: var(--muted); font-weight: 500; font-size: 0.8rem; margin-right: 6px; }
+  #seasonUpsell .su-txt { font-size: 0.86rem; color: var(--muted); margin-top: 6px; line-height: 1.45; }
+  #seasonUpsell .su-acts { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin-top: 12px; }
+  #seasonUpsell .su-go { font: inherit; font-weight: 700; font-size: 0.9rem; padding: 11px 18px; border-radius: 980px; border: none; background: var(--blue-deep); color: #fff; cursor: pointer; }
+  #seasonUpsell .su-no { font: inherit; font-size: 0.82rem; color: var(--muted); background: none; border: none; cursor: pointer; text-decoration: underline; }
+  @keyframes su-pop { 0% { transform: scale(.97); opacity: .3; } 60% { transform: scale(1.01); } 100% { transform: none; opacity: 1; } }
+  @keyframes su-blink { 0%, 100% { opacity: 1; } 50% { opacity: .25; } }
+  .plan-eyebrow { font-size: 0.7rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: rgba(255,255,255,0.75); margin-bottom: 14px; }
+  .plan-name { font-weight: 800; font-size: 1.6rem; letter-spacing: -0.025em; line-height: 1.1; margin-bottom: 6px; }
+  .plan-price { font-weight: 800; font-size: 2.5rem; letter-spacing: -0.03em; margin: 16px 0 4px; font-feature-settings: "tnum" 1; }
+  .plan-price .cur { font-size: 1rem; font-weight: 600; color: rgba(255,255,255,0.75); margin-left: 5px; }
+  .plan-period { font-size: 0.84rem; color: rgba(255,255,255,0.8); margin-bottom: 24px; }
+  .plan-features { list-style: none; }
+  .plan-features li { font-size: 0.88rem; color: rgba(255,255,255,0.92); padding: 9px 0 9px 24px; position: relative; border-bottom: 1px solid rgba(255,255,255,0.18); }
+  .plan-features li:last-child { border-bottom: none; }
+  .plan-features li::before { content: '✓'; position: absolute; left: 0; color: #fff; font-weight: 700; }
+  .trust-note { margin-top: 22px; padding: 14px 16px; background: rgba(255,255,255,0.14); border-radius: 14px; font-size: 0.78rem; color: rgba(255,255,255,0.85); line-height: 1.5; }
+  .trust-note strong { color: #fff; }
+
+  /* AUTH / PAYMENT CARD */
+  .auth-card { background: #fff; border-radius: 26px; padding: 34px; box-shadow: 0 10px 40px -18px rgba(22,24,29,0.18); border: 1px solid var(--line); }
+  .auth-card h2 { font-weight: 800; font-size: 1.35rem; letter-spacing: -0.025em; margin-bottom: 6px; }
+  .auth-card .sub { color: var(--muted); font-size: 0.88rem; margin-bottom: 22px; }
+  .form-group { margin-bottom: 16px; }
+  .form-label { display: block; font-size: 0.64rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted); margin-bottom: 6px; }
+  .form-input { width: 100%; background: var(--soft); border: 1.5px solid var(--line); color: var(--ink); font: inherit; font-size: 0.95rem; padding: 13px 15px; border-radius: 14px; outline: none; transition: border-color .15s; }
+  .form-input:focus { border-color: var(--blue); background: #fff; }
+  .btn-pay { width: 100%; font-weight: 700; font-size: 1rem; padding: 15px 20px; border-radius: 980px; border: none; cursor: pointer; background: var(--blue); color: #fff; box-shadow: 0 10px 26px -12px rgba(47,123,255,0.7); transition: transform .15s ease, background .15s ease; display: flex; align-items: center; justify-content: center; gap: 10px; margin-bottom: 10px; }
+  .btn-pay:hover:not(:disabled) { transform: translateY(-1px); }
+  .btn-pay:disabled { opacity: 0.65; cursor: default; transform: none; }
+  .auth-divider { text-align: center; font-size: 0.82rem; color: var(--muted); margin: 16px 0; position: relative; }
+  .auth-divider::before, .auth-divider::after { content: ''; position: absolute; top: 50%; width: 40%; height: 1px; background: var(--line); }
+  .auth-divider::before { left: 0; }
+  .auth-divider::after { right: 0; }
+  .auth-toggle { text-align: center; margin-top: 14px; font-size: 0.85rem; font-weight: 500; color: var(--blue); cursor: pointer; }
+  .auth-toggle:hover { text-decoration: underline; }
+  .msg { margin-top: 14px; padding: 13px 15px; border-radius: 14px; font-size: 0.88rem; line-height: 1.5; display: none; }
+  .msg.ok { display: block; background: rgba(22,163,74,0.08); color: var(--win); }
+  .msg.bad { display: block; background: rgba(220,38,38,0.06); color: var(--loss); }
+  .msg.info { display: block; background: rgba(47,123,255,0.08); color: var(--blue-deep); }
+
+  /* USER INFO */
+  .user-bar { display: flex; align-items: center; justify-content: space-between; background: var(--soft); border-radius: 14px; padding: 12px 16px; margin-bottom: 20px; }
+  .user-bar .email { font-size: 0.88rem; color: var(--ink); font-weight: 500; }
+  .user-bar .switch { font-size: 0.82rem; font-weight: 500; color: var(--blue); cursor: pointer; }
+  .user-bar .switch:hover { text-decoration: underline; }
+
+  /* ERROR BANNER */
+  .error-banner { background: rgba(220,38,38,0.06); color: var(--loss); border-radius: 14px; padding: 14px 18px; font-size: 0.9rem; margin-bottom: 24px; display: none; }
+  .error-banner.show { display: block; }
+
+  .spinner-inline { width: 18px; height: 18px; border: 2px solid rgba(255,255,255,0.4); border-top-color: #fff; border-radius: 50%; animation: spin .7s linear infinite; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  @media (max-width: 680px) {
+    body { font-size: 16px; }
+    .checkout-grid { grid-template-columns: 1fr; }
+    .plan-card { order: 2; }
+    .auth-card { order: 1; }
+    .checkout-main { padding: 24px 16px 60px; }
+    .plan-card, .auth-card { padding: 26px 22px; border-radius: 22px; }
+  }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+  :focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; border-radius: 6px; }
+  /* Logotipo partido: DAT en tinta, TIP en azul. La marca se escribe
+     así en todo el sitio — si cambia el color, cambia aquí y en ningún
+     otro lado. */
+  .logo .tip { color: var(--blue); }
+</style>
+<link rel="icon" type="image/png" href="/img/favicon.png">
+<link rel="apple-touch-icon" href="/img/icono-180.png">
+<link rel="stylesheet" href="/marca.css">
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a href="/en/" class="logo">
+      <i class="dt-mark"><i class="dt-dot"></i></i>
+      <span class="brand-word">DAT<i class="dt-dot"></i><span class="tip">TIP</span></span>
+    </a>
+    <span style="display:flex;align-items:center;gap:16px">
+      <a href="/en/" class="back-link">← Back to home</a>
+      <a data-lang="es" href="/checkout.html" class="back-link" aria-label="Ver en español">ES</a>
+    </span>
+  </div>
+</nav>
+
+<main class="checkout-main">
+  <div id="errorBanner" class="error-banner wrap" style="max-width:900px"><!-- filled by JS --></div>
+  <div class="checkout-grid">
+
+    <!-- PLAN SUMMARY -->
+    <div class="plan-card" id="planCard">
+      <div class="plan-eyebrow">Your selection</div>
+      <div class="plan-name" id="planName">Loading…</div>
+      <div class="plan-price" id="planPrice"><span class="cur">USD</span></div>
+      <div class="plan-period" id="planPeriod"></div>
+      <ul class="plan-features" id="planFeatures"></ul>
+      <div class="trust-note"><strong>Secure payment.</strong> Processed by Stripe. Your card details never touch our servers.</div>
+    </div>
+
+    <!-- AUTH + PAYMENT -->
+    <div class="auth-card">
+      <!-- Paso 1: autenticación (se oculta cuando hay sesión) -->
+      <div id="authStep">
+        <h2 id="stepTitle">Log in</h2>
+        <p class="sub">Your purchase is tied to your account, so you can get in from any device.</p>
+        <div id="userBar" class="user-bar" style="display:none">
+          <span class="email" id="userEmail"></span>
+          <span class="switch" id="switchUser">Switch account</span>
+        </div>
+        <div id="authForm">
+          <div class="form-group">
+            <label class="form-label" for="email">Email</label>
+            <input class="form-input" type="email" id="email" placeholder="you@email.com" autocomplete="email">
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="pass">Password</label>
+            <input class="form-input" type="password" id="pass" placeholder="••••••••" autocomplete="current-password">
+          </div>
+          <!-- Teléfono: obligatorio al crear cuenta (pedido del dueño,
+               28-oct-2026); se guarda en los metadatos del usuario. -->
+          <div class="form-group" id="telGroup" style="display:none">
+            <label class="form-label" for="tel">Phone</label>
+            <div style="display:flex;gap:8px">
+              <select class="form-input" id="telPais" aria-label="Country" style="width:auto;flex:none;padding-right:8px"></select>
+              <input class="form-input" type="tel" id="tel" placeholder="10 digits" autocomplete="tel" inputmode="tel" style="flex:1;min-width:0">
+            </div>
+          </div>
+          <button class="btn-pay" id="authSubmit" style="background:var(--ink)">
+            <span id="authBtnText">Log in</span>
+          </button>
+          <div class="auth-toggle" id="authToggle">No account? Sign up</div>
+          <div class="msg" id="authMsg"></div>
+          <!-- Salida sin registro: el pick gratis no necesita cuenta.
+               Solo comprar la necesita. -->
+          <div id="guestOut" style="margin-top:18px;padding-top:16px;border-top:1px solid var(--line);text-align:center">
+            <div style="font-size:0.82rem;color:var(--muted);margin-bottom:10px">Just want the free pick?</div>
+            <a id="guestOutLink" href="/mlb.html" style="display:inline-block;text-decoration:none;font-weight:600;font-size:0.9rem;color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:11px 20px">Continue as guest →</a>
+            <div style="font-size:0.74rem;color:var(--muted);margin-top:8px">No account needed for the daily free pick.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Paso 2: pago (aparece cuando hay sesión y no hay entitlement) -->
+      <div id="payStep" style="display:none">
+        <h2>Confirm purchase</h2>
+        <p class="sub">Logged in as <strong id="payEmail"></strong></p>
+        <div style="margin:24px 0 20px;padding:18px;background:var(--paper);border-radius:12px;border:1px solid var(--line)">
+          <div style="font-family:'JetBrains Mono',monospace;font-size:0.7rem;text-transform:uppercase;letter-spacing:0.1em;color:var(--muted);margin-bottom:8px">Summary</div>
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <span id="summaryName" style="font-weight:600;font-family:'Space Grotesk',sans-serif"></span>
+            <span id="summaryPrice" style="font-family:'JetBrains Mono',monospace;font-weight:700;font-size:1.1rem"></span>
+          </div>
+        </div>
+        <!-- Re-oferta de la temporada completa cuando se va a pagar un mensual de un modelo (la llena JS) -->
+        <div id="seasonUpsell" style="display:none"></div>
+        <button style="display:none" id="payBtn"><span id="payBtnText"></span></button>
+        <button class="btn-pay" id="stripeBtn">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><rect width="24" height="24" rx="4" fill="#635BFF"/><path d="M11.5 9.5c0-.8.7-1.1 1.8-1.1 1.6 0 3.7.5 5.2 1.4V6.2C17 5.4 15.3 5 13.3 5 9.9 5 7.6 6.7 7.6 9.7c0 4.6 6.3 3.9 6.3 5.9 0 .9-.8 1.2-2 1.2-1.7 0-3.9-.7-5.6-1.7v3.7c1.9.8 3.8 1.2 5.6 1.2 3.5 0 5.9-1.7 5.9-4.8-.1-5-6.3-4.1-6.3-5.7z" fill="#fff"/></svg>
+          <span id="stripeBtnText">Pay with card</span>
+        </button>
+        <button class="btn-pay" id="mpBtn" style="background:#009EE3;color:#fff">
+          <svg width="20" height="20" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="24" cy="24" r="24" fill="#009EE3"/><path d="M10 24c0-7.732 6.268-14 14-14s14 6.268 14 14-6.268 14-14 14S10 31.732 10 24z" fill="#fff"/><path d="M24 16c-4.418 0-8 3.582-8 8s3.582 8 8 8 8-3.582 8-8-3.582-8-8-8z" fill="#009EE3"/></svg>
+          <span id="mpBtnText">Pay with Mercado Pago</span>
+        </button>
+        <div class="msg" id="payMsg"></div>
+
+        <!-- Código de acceso -->
+        <div style="margin-top:20px;border-top:1px solid var(--line);padding-top:18px">
+          <div style="font-family:'JetBrains Mono',monospace;font-size:0.68rem;text-transform:uppercase;letter-spacing:0.1em;color:var(--muted);margin-bottom:8px">Have an access code?</div>
+          <div style="display:flex;gap:8px">
+            <input id="codeInput" type="text" placeholder="E.g. TEST100" style="flex:1;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--paper);color:var(--ink);font-family:'JetBrains Mono',monospace;font-size:0.85rem;outline:none;text-transform:uppercase">
+            <button id="redeemBtn" style="padding:10px 18px;border:none;border-radius:8px;background:#1a1a2e;color:#ffffff;font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:0.85rem;cursor:pointer;white-space:nowrap">Apply</button>
+          </div>
+          <div class="msg" id="redeemMsg" style="margin-top:8px"></div>
+        </div>
+
+        <div style="margin-top:14px;font-size:0.8rem;color:var(--muted);text-align:center">Not you? <span class="auth-toggle" id="signOutLink" style="display:inline">Switch account</span></div>
+      </div>
+
+      <!-- Ya tiene acceso -->
+      <div id="entitledStep" style="display:none">
+        <h2>You already have access</h2>
+        <p class="sub">Your account already has this plan active. Head to your models to see the picks.</p>
+        <a href="/en/mis-modelos.html" class="btn-pay" id="entitledGo" style="margin-top:20px;text-decoration:none">Go to My models →</a>
+      </div>
+    </div>
+  </div>
+</main>
+
+<script>
+const SUPABASE_URL = 'https://juzfncioexyerhwweaui.supabase.co';
+const SUPABASE_KEY = 'sb_publishable_9l3PIKomRJ5nQF3nXPXkgQ_0Osam0vj';
+const ADMIN_EMAILS = ['rickybh17@gmail.com'];
+
+const PLANS = {
+  mexico: {
+    name: '🇲🇽 Mexico match',
+    price: '$10.99',
+    currency: 'USD',
+    period: 'Full breakdown of the Mexico match today',
+    features: [
+      '🇲🇽 Mexico vs 🏴󠁧󠁢󠁥󠁮󠁧󠁿 England',
+      'The full tool with your own odds',
+      'Probabilities, xG, corners, cards and shots',
+      'Real-time value (edge) detection',
+      'Instant access with your account',
+    ],
+  },
+  torneo: {
+    name: 'World Cup final matches',
+    price: '$16.99',
+    currency: 'USD',
+    period: 'The last 2 matches of the 2026 World Cup',
+    features: [
+      '🇫🇷 France vs 🏴󠁧󠁢󠁥󠁮󠁧󠁿 England · third place · Sat 18',
+      '🇦🇷 Argentina vs 🇪🇸 Spain · the final · Sun 19',
+      'Every market, no limits',
+      'The full tool with your own odds',
+      'Real-time value (edge) detection',
+    ],
+  },
+  final: {
+    name: 'The World Cup final — Argentina vs Spain',
+    price: '$5.99',
+    currency: 'USD',
+    period: 'The final · Sunday 19',
+    features: [
+      '🇦🇷 Argentina vs 🇪🇸 Spain · the final',
+      'Every market in the model for the final',
+      'Probabilities and value detection with your own odds',
+      'Instant access with your account',
+    ],
+  },
+  mlb_semana: {
+    name: 'MLB Model — Trial week',
+    price: '$199',
+    currency: 'MXN',
+    period: '7 days of full access',
+    features: [
+      'Every game, every day, for 7 days',
+      'PICK / MAYBE / SKIP picks + model breakdown',
+      'Founder access: you get in at the launch price',
+    ],
+  },
+  mlb_fundador: {
+    name: 'MLB Model — Founder Monthly',
+    price: '$399',
+    currency: 'MXN',
+    period: 'Monthly subscription · $399 MXN every month, price locked in',
+    features: [
+      'Every MLB game, every day',
+      'Founder price: yours as long as you stay active (going up to $499 MXN)',
+      'PICK / MAYBE / SKIP picks + a model breakdown for every game',
+      'Renews automatically each month · cancel anytime',
+    ],
+  },
+  mlb_temporada: {
+    name: 'MLB Model — 2026 Season',
+    price: '$49.99',
+    currency: 'USD',
+    period: 'One-time payment · full season + playoffs + World Series',
+    features: [
+      'Full access through the last out of the World Series',
+      'Every pick and breakdown, no limits',
+      'One payment: no renewals, no monthly charges',
+      'Postseason and World Series included, without paying another month',
+    ],
+  },
+  mx_fundador: {
+    name: 'Liga MX Model — Founder Monthly',
+    price: '$399',
+    currency: 'MXN',
+    period: 'Monthly subscription · founder price locked in',
+    features: [
+      'Every Liga MX matchday, every week',
+      '1X2, double chance, goals, both teams to score and more',
+      'Founder price: yours as long as you stay active (going up to $499 MXN)',
+      'Renews automatically each month · cancel anytime',
+    ],
+  },
+  combo_fundador: {
+    name: 'MLB + Liga MX Combo (legacy)',
+    price: '$499',
+    currency: 'MXN',
+    period: 'This plan is no longer sold — check out the Total Combo',
+    features: [
+      'Full MLB Model + full Liga MX Model',
+      'If you already have it, your price stays the same',
+    ],
+  },
+  combo_total: {
+    name: 'Total Combo — MLB + Liga MX + NFL (monthly, legacy)',
+    price: '$799',
+    currency: 'MXN',
+    period: 'This plan is no longer sold — check out the one-time-payment Total Combo',
+    features: [
+      'All three full models',
+      'If you already have it, your price stays the same',
+    ],
+  },
+  combo_2026: {
+    name: 'Total Combo — MLB + Liga MX + NFL',
+    price: '$64.99',
+    currency: 'USD',
+    period: 'One-time payment · all three full seasons',
+    features: [
+      'Full MLB, Liga MX and NFL, through the end of each season',
+      'Separately: $149.97 — you save $84.98',
+      'One payment. No subscription, no renewals',
+    ],
+  },
+  mx_semana: {
+    name: 'Liga MX Model — Trial week',
+    price: '$249',
+    currency: 'MXN',
+    period: '7 days of full access',
+    features: [
+      'The full matchday: every game and market',
+      'PICK / MAYBE / SKIP verdicts with real odds',
+      'One-time payment, no subscription',
+    ],
+  },
+  mx_apertura: {
+    name: 'Liga MX Model — Full Apertura 2026',
+    price: '$49.99',
+    currency: 'USD',
+    period: 'All 17 matchdays + the Liguilla playoffs · one-time payment',
+    features: [
+      'The whole tournament, through the Liguilla final',
+      'Every game, market and breakdown',
+      'One payment: no renewals, no monthly charges',
+      'Month to month it would run $79.96 — you save $29.97',
+    ],
+  },
+  nfl_semana: {
+    name: 'NFL Model — Trial week',
+    price: '$249',
+    currency: 'MXN',
+    period: '7 days · one week of games, to try the model',
+    features: [
+      'All 16 games of the week, not just the featured one',
+      'Spread, total and moneyline with the real market odds',
+      'QB props and a model breakdown for every game',
+    ],
+  },
+  nfl_fundador: {
+    name: 'NFL Model — Founder Monthly',
+    price: '$599',
+    currency: 'MXN',
+    period: 'The full 26-27 season, month to month',
+    features: [
+      'Every week of the regular season',
+      'All 16 games: spread, total, moneyline and QB props',
+      'Bonus for joining now: the full preseason, free',
+      'Founder price: yours as long as you stay active (going up to $799 MXN)',
+      'Renews automatically each month · cancel anytime',
+    ],
+  },
+  nfl_temporada: {
+    name: 'NFL Model — Full 26-27 season',
+    price: '$49.99',
+    currency: 'USD',
+    period: 'Week 1 through the Super Bowl · one-time payment',
+    features: [
+      'Full regular season + playoffs + Super Bowl',
+      'Bonus for joining now: the full preseason, free',
+      'One payment: no renewals, no monthly charges',
+      'Month to month it would run $119.94 — you save $69.95',
+    ],
+  },
+
+  /* ---- Pricing por suscripción (28-ago-2026) ---- */
+  mlb_mensual: {
+    name: 'MLB Model — Monthly subscription',
+    price: '$19.99',
+    currency: 'USD',
+    period: 'Monthly subscription · cancel anytime',
+    features: [
+      'Every MLB game, every day',
+      'PICK / MAYBE / SKIP picks + a model breakdown for every game',
+      'Renews automatically each month · cancel anytime',
+    ],
+  },
+  mx_mensual: {
+    name: 'Liga MX Model — Monthly subscription',
+    price: '$19.99',
+    currency: 'USD',
+    period: 'Monthly subscription · cancel anytime',
+    features: [
+      'Every Liga MX matchday, every week',
+      '1X2, double chance, goals, both teams to score and more',
+      'Renews automatically each month · cancel anytime',
+    ],
+  },
+  nfl_mensual: {
+    name: 'NFL Model — Monthly subscription',
+    price: '$19.99',
+    currency: 'USD',
+    period: 'Monthly subscription · cancel anytime',
+    features: [
+      'All 16 games every week: spread, total, moneyline and QB props',
+      'Bonus for joining now: the full preseason, free',
+      'Renews automatically each month · cancel anytime',
+    ],
+  },
+  combo_mensual: {
+    name: 'All 3 models — Monthly subscription',
+    price: '$549',
+    currency: 'MXN',
+    period: 'Monthly subscription · MLB + Liga MX + NFL',
+    features: [
+      'All three full models: works out to $183 MXN per model',
+      'Baseball every day, Liga MX and NFL every week',
+      'Renews automatically each month · cancel anytime',
+    ],
+  },
+
+  /* ---- Fútbol europeo, un modelo por liga (precios PROVISIONALES: espejo de lib/plans.js;
+     el cobro real siempre sale del servidor). Mientras lleven
+     `upcoming` allá, el servidor rechaza la compra con "todavía no
+     está a la venta" y aquí solo se ve la ficha. ---- */
+  epl_mensual: {
+    name: 'Premier League Model — Monthly subscription',
+    price: '$19.99',
+    currency: 'USD',
+    period: 'Monthly subscription · cancel anytime',
+    features: [
+      'All 38 Premier League matchdays: every game, every market',
+      '1X2, double chance, goals, both teams to score, corners and more',
+      'PICK / MAYBE / SKIP verdict against the real odds',
+      'Renews automatically each month · cancel anytime',
+    ],
+  },
+  laliga_mensual: {
+    name: 'LaLiga Model — Monthly subscription',
+    price: '$19.99',
+    currency: 'USD',
+    period: 'Monthly subscription · cancel anytime',
+    features: [
+      'All 38 LaLiga matchdays: every game, every market',
+      '1X2, double chance, goals, both teams to score, corners and more',
+      'PICK / MAYBE / SKIP verdict against the real odds',
+      'Renews automatically each month · cancel anytime',
+    ],
+  },
+  bundesliga_mensual: {
+    name: 'Bundesliga Model — Monthly subscription',
+    price: '$19.99',
+    currency: 'USD',
+    period: 'Monthly subscription · cancel anytime',
+    features: [
+      'All 34 Bundesliga matchdays: every game, every market',
+      '1X2, double chance, goals, both teams to score, corners and more',
+      'PICK / MAYBE / SKIP verdict against the real odds',
+      'Renews automatically each month · cancel anytime',
+    ],
+  },
+  ucl_mensual: {
+    name: 'Champions League Model — Monthly subscription',
+    price: '$19.99',
+    currency: 'USD',
+    period: 'Monthly subscription · cancel anytime',
+    features: [
+      'Every Champions League game, matchday by matchday, every market',
+      '1X2, double chance, goals, both teams to score, corners and more',
+      'PICK / MAYBE / SKIP verdict against the real odds',
+      'Renews automatically each month · cancel anytime',
+    ],
+  },
+  nba_mensual: {
+    name: 'NBA Model — Monthly subscription',
+    price: '$19.99',
+    currency: 'USD',
+    period: 'Monthly subscription · cancel anytime',
+    features: [
+      'Every game, every night: moneyline, spread, total, 1st half and player props',
+      'The day’s injuries factored in, with a verdict against the real odds',
+      'Renews automatically each month · cancel anytime',
+    ],
+  },
+  nba_temporada: {
+    name: 'NBA Model — Full 2026-27 season',
+    price: '$49.99',
+    currency: 'USD',
+    period: 'One-time payment · through the Finals',
+    features: [
+      'Full NBA coverage through the end of the 2026-27 season, playoffs included',
+      'Every game, market, prop and breakdown, no limits',
+      'One payment: no renewals, no monthly charges',
+      'Month to month it would run $159.92 — you save $109.93',
+    ],
+  },
+  /* 11-nov-2026: Serie A, Ligue 1, Europa League, Conference League, MLS y NHL */
+  seriea_mensual: {
+    name: 'Serie A Model — Monthly subscription',
+    price: '$19.99',
+    currency: 'USD',
+    period: 'Monthly subscription · cancel anytime',
+    features: [
+      'All 38 Serie A matchdays: every game, every market',
+      '1X2, double chance, goals, both teams to score, corners and more',
+      'PICK / MAYBE / SKIP verdict against the real odds',
+      'Renews automatically each month · cancel anytime',
+    ],
+  },
+  seriea_temporada: {
+    name: 'Serie A Model — Full 2026-27 season',
+    price: '$49.99',
+    currency: 'USD',
+    period: 'One-time payment · August through the final matchday',
+    features: [
+      'Full Serie A coverage through the end of the 2026-27 season',
+      'Every game, market and breakdown, no limits',
+      'One payment: no renewals, no monthly charges',
+      'Month to month it would run $179.91 — you save $129.92',
+    ],
+  },
+  ligue1_mensual: {
+    name: 'Ligue 1 Model — Monthly subscription',
+    price: '$19.99',
+    currency: 'USD',
+    period: 'Monthly subscription · cancel anytime',
+    features: [
+      'All 34 Ligue 1 matchdays: every game, every market',
+      '1X2, double chance, goals, both teams to score, corners and more',
+      'PICK / MAYBE / SKIP verdict against the real odds',
+      'Renews automatically each month · cancel anytime',
+    ],
+  },
+  ligue1_temporada: {
+    name: 'Ligue 1 Model — Full 2026-27 season',
+    price: '$49.99',
+    currency: 'USD',
+    period: 'One-time payment · August through the final matchday',
+    features: [
+      'Full Ligue 1 coverage through the end of the 2026-27 season',
+      'Every game, market and breakdown, no limits',
+      'One payment: no renewals, no monthly charges',
+      'Month to month it would run $179.91 — you save $129.92',
+    ],
+  },
+  uel_mensual: {
+    name: 'Europa League Model — Monthly subscription',
+    price: '$19.99',
+    currency: 'USD',
+    period: 'Monthly subscription · cancel anytime',
+    features: [
+      'Every Europa League game, from the league phase to the final',
+      '1X2, double chance, goals, both teams to score, corners and more',
+      'PICK / MAYBE / SKIP verdict against the real odds',
+      'Renews automatically each month · cancel anytime',
+    ],
+  },
+  uel_temporada: {
+    name: 'Europa League Model — Full 2026-27 season',
+    price: '$49.99',
+    currency: 'USD',
+    period: 'One-time payment · through the final',
+    features: [
+      'Full Europa League coverage through the 2026-27 final',
+      'Every game, market and breakdown, no limits',
+      'One payment: no renewals, no monthly charges',
+      'Month to month it would run $179.91 — you save $129.92',
+    ],
+  },
+  uecl_mensual: {
+    name: 'Conference League Model — Monthly subscription',
+    price: '$19.99',
+    currency: 'USD',
+    period: 'Monthly subscription · cancel anytime',
+    features: [
+      'Every Conference League game, from the league phase to the final',
+      '1X2, double chance, goals, both teams to score, corners and more',
+      'PICK / MAYBE / SKIP verdict against the real odds',
+      'Renews automatically each month · cancel anytime',
+    ],
+  },
+  uecl_temporada: {
+    name: 'Conference League Model — Full 2026-27 season',
+    price: '$49.99',
+    currency: 'USD',
+    period: 'One-time payment · through the final',
+    features: [
+      'Full Conference League coverage through the 2026-27 final',
+      'Every game, market and breakdown, no limits',
+      'One payment: no renewals, no monthly charges',
+      'Month to month it would run $179.91 — you save $129.92',
+    ],
+  },
+  mls_mensual: {
+    name: 'MLS Model — Monthly subscription',
+    price: '$19.99',
+    currency: 'USD',
+    period: 'Monthly subscription · cancel anytime',
+    features: [
+      'MLS regular season and playoffs: every game, every market',
+      '1X2, double chance, goals, both teams to score, corners and more',
+      'PICK / MAYBE / SKIP verdict against the real odds',
+      'Renews automatically each month · cancel anytime',
+    ],
+  },
+  nhl_mensual: {
+    name: 'NHL Model — Monthly subscription',
+    price: '$19.99',
+    currency: 'USD',
+    period: 'Monthly subscription · cancel anytime',
+    features: [
+      'Every game, every night: moneyline, puck line, total and 60-minute result',
+      'Goalie absences and rest factored in, with a verdict against the real odds',
+      'Renews automatically each month · cancel anytime',
+    ],
+  },
+  nhl_temporada: {
+    name: 'NHL Model — Full 2026-27 season',
+    price: '$49.99',
+    currency: 'USD',
+    period: 'One-time payment · through the Stanley Cup Final',
+    features: [
+      'Full NHL coverage through the end of the 2026-27 season, playoffs included',
+      'Every game, market and breakdown, no limits',
+      'One payment: no renewals, no monthly charges',
+      'Month to month it would run $159.92 — you save $109.93',
+    ],
+  },
+  tres_mensual: {
+    name: 'Pick three models — Monthly subscription',
+    price: '$34.99',
+    currency: 'USD',
+    period: 'Monthly subscription · you pick 3 of the 14 models',
+    choose: 3,
+    features: [
+      'The three models you pick, in full: every game and every market',
+      'Works out to $11.66 per model (separately it would be $59.97)',
+      'Swap one of your three models each month from My models',
+      'Renews automatically each month · cancel anytime',
+    ],
+  },
+  cinco_mensual: {
+    name: 'Pick five models — Monthly subscription',
+    price: '$39.99',
+    currency: 'USD',
+    period: 'Monthly subscription · you pick 5 of the 14 models',
+    choose: 5,
+    features: [
+      'The five models you pick, in full: every game and every market',
+      'Works out to $8 per model (separately it would be $99.95)',
+      'Swap one of your five models each month from My models',
+      'Renews automatically each month · cancel anytime',
+    ],
+  },
+  todo_mensual: {
+    name: 'All models — Monthly subscription',
+    price: '$49.99',
+    currency: 'USD',
+    period: 'Monthly subscription · all 14 models',
+    features: [
+      'NFL, NBA, NHL, Liga MX, MLS, the top five European leagues and the three European cups: works out to $3.57 per model',
+      'Separately it would be $279.86 a month',
+      'Soccer every weekend and midweek, NFL every week, NBA and NHL every night',
+      'Renews automatically each month · cancel anytime',
+    ],
+  },
+  epl_temporada: {
+    name: 'Premier League Model — Full 2026-27 season',
+    price: '$49.99',
+    currency: 'USD',
+    period: 'One-time payment · August through the final matchday',
+    features: [
+      'Full Premier League coverage through the end of the 2026-27 season',
+      'Every game, market and breakdown, no limits',
+      'One payment: no renewals, no monthly charges',
+      'Month to month it would run $179.91 — you save $129.92',
+    ],
+  },
+  laliga_temporada: {
+    name: 'LaLiga Model — Full 2026-27 season',
+    price: '$49.99',
+    currency: 'USD',
+    period: 'One-time payment · August through the final matchday',
+    features: [
+      'Full LaLiga coverage through the end of the 2026-27 season',
+      'Every game, market and breakdown, no limits',
+      'One payment: no renewals, no monthly charges',
+      'Month to month it would run $179.91 — you save $129.92',
+    ],
+  },
+  bundesliga_temporada: {
+    name: 'Bundesliga Model — Full 2026-27 season',
+    price: '$49.99',
+    currency: 'USD',
+    period: 'One-time payment · August through the final matchday',
+    features: [
+      'Full Bundesliga coverage through the end of the 2026-27 season',
+      'Every game, market and breakdown, no limits',
+      'One payment: no renewals, no monthly charges',
+      'Month to month it would run $179.91 — you save $129.92',
+    ],
+  },
+  ucl_temporada: {
+    name: 'Champions League Model — Full 2026-27 season',
+    price: '$49.99',
+    currency: 'USD',
+    period: 'One-time payment · August through the final matchday',
+    features: [
+      'Full Champions League coverage through the end of the 2026-27 season',
+      'Every game, market and breakdown, no limits',
+      'One payment: no renewals, no monthly charges',
+      'Month to month it would run $179.91 — you save $129.92',
+    ],
+  },
+  /* Pase de las 4 ligas europeas: fuera del catálogo público, solo se
+     compra con código (DAYOG lo deja en $2,399). El precio de aquí es
+     la lista —la suma de las cuatro sueltas— y el código lo tacha. */
+  europa_temporada: {
+    name: 'The 4 European leagues — Full 2026-27 season',
+    price: '$199.99',
+    currency: 'USD',
+    period: 'One-time payment · all four leagues through the end of 2026-27',
+    features: [
+      'Premier League, LaLiga, Bundesliga and Champions League, in full',
+      'Through the final matchday and the Champions League final',
+      'Every game, market and breakdown, no limits',
+      'One payment: no renewals, no monthly charges',
+      'Four full seasons at $49.99 each, in one pass',
+    ],
+  },
+};
+
+/* leer plan de la URL */
+const params = new URLSearchParams(window.location.search);
+const planId = params.get('plan');
+const payoErr = params.get('pago');
+
+/* ---- modo "entrar" (?entrar=1&next=/ruta) ----
+   La misma página sirve para iniciar sesión sin comprar nada: los
+   botones "Entrar" de producto.html y "Iniciar sesión" de Mis modelos
+   llegan aquí. Con sesión, regresa a `next` (solo rutas del sitio). */
+const ENTRAR = params.get('entrar') === '1';
+const NEXT = (() => { const n = params.get('next') || ''; return /^\/[a-z0-9\-._~!$&'()*+,;=:@%\/?]*$/i.test(n) && !n.startsWith('//') ? n : '/en/mis-modelos.html'; })();
+
+/* ---- plan "a elegir" (tres_mensual): los modelos escogidos ----
+   Vienen en ?modelos=a,b,c desde producto.html y se pueden ajustar
+   aquí mismo (chips en la tarjeta). El servidor exige exactamente 3
+   válidos; aquí solo se refleja. */
+/* MLB fuera de temporada (2-nov-2026): no se puede elegir en el plan de tres hasta marzo */
+const ALL_MODELS = ['mx','nfl','epl','laliga','bundesliga','ucl','nba','seriea','ligue1','uel','uecl','mls','nhl'];
+const MODEL_NAME = { mlb:'MLB', mx:'Liga MX', nfl:'NFL', epl:'Premier League', laliga:'LaLiga', bundesliga:'Bundesliga', ucl:'Champions League', nba:'NBA', seriea:'Serie A', ligue1:'Ligue 1', uel:'Europa League', uecl:'Conference League', mls:'MLS', nhl:'NHL' };
+const MODEL_ICO = { mlb:'⚾', mx:'⚽', nfl:'🏈', epl:'🏴󠁧󠁢󠁥󠁮󠁧󠁿', laliga:'🇪🇸', bundesliga:'🇩🇪', ucl:'🏆', nba:'🏀', seriea:'🇮🇹', ligue1:'🇫🇷', uel:'🏆', uecl:'🏆', mls:'🇺🇸', nhl:'🏒' };
+const CHOOSE_N = (PLANS[planId] && PLANS[planId].choose) || 0;
+let chosen = ALL_MODELS.filter(m => String(params.get('modelos') || '').split(',').includes(m));
+if(!CHOOSE_N) chosen = [];
+const needsChoice = () => CHOOSE_N && chosen.length !== CHOOSE_N;
+
+// a qué modelo pertenece un plan:
+// mlb_ -> /mlb.html · nfl_ -> /nfl.html · mx_ y combo_ -> /mx.html
+// epl_/laliga_/bundesliga_/ucl_ -> /europa.html?liga=<liga>
+// todo_ (todos los modelos) y Mundial -> /mis-modelos.html
+// OJO: la URL de Europa ya trae "?" — para pegarle ?pago=… usa conQuery.
+const modelUrl = p => {
+  p = p || '';
+  if(p.startsWith('mlb_') || p === 'circulo_fundador') return '/mlb.html';
+  if(p.startsWith('nfl_')) return '/en/nfl.html';
+  if(p.startsWith('mx_') || p.startsWith('combo_')) return '/mx.html';
+  if(p.startsWith('epl_')) return '/europa.html?liga=epl';
+  if(p.startsWith('laliga_')) return '/europa.html?liga=laliga';
+  if(p.startsWith('bundesliga_')) return '/europa.html?liga=bundesliga';
+  if(p.startsWith('ucl_')) return '/europa.html?liga=ucl';
+  for(const l of ['seriea','ligue1','uel','uecl','mls']) if(p.startsWith(l + '_')) return '/europa.html?liga=' + l;
+  if(p.startsWith('nhl_')) return '/nhl.html';
+  if(p.startsWith('nba_')) return '/en/nba.html';
+  if(p.startsWith('europa_')) return '/europa.html';
+  return '/en/mis-modelos.html';
+};
+/* Pega parámetros a una URL que puede o no traer query ya. */
+const conQuery = (url, q) => url + (url.includes('?') ? '&' : '?') + q;
+
+/* "Continuar como invitado": manda al modelo del plan que estaba
+   viendo, donde el pick gratis se ve sin cuenta. */
+(function(){
+  const link = document.getElementById('guestOutLink');
+  if(!link) return;
+  link.href = ENTRAR ? NEXT : modelUrl(planId);
+})();
+
+/* el botón de "Ya tienes acceso" lleva al modelo del plan que se ve */
+(function(){
+  const go = document.getElementById('entitledGo');
+  if(!go || !planId) return;
+  if(planId.startsWith('mlb_')){
+    go.href = '/mlb.html';
+    go.textContent = 'Go to the MLB Model →';
+  } else if(planId.startsWith('mx_')){
+    go.href = '/mx.html';
+    go.textContent = 'Go to the Liga MX Model →';
+  } else if(planId.startsWith('combo_')){
+    go.href = '/mx.html';
+    go.textContent = 'Go to your models →';
+  } else if(planId.startsWith('epl_')){
+    go.href = '/europa.html?liga=epl';
+    go.textContent = 'Go to the Premier League Model →';
+  } else if(planId.startsWith('laliga_')){
+    go.href = '/europa.html?liga=laliga';
+    go.textContent = 'Go to the LaLiga Model →';
+  } else if(planId.startsWith('bundesliga_')){
+    go.href = '/europa.html?liga=bundesliga';
+    go.textContent = 'Go to the Bundesliga Model →';
+  } else if(planId.startsWith('ucl_')){
+    go.href = '/europa.html?liga=ucl';
+    go.textContent = 'Go to the Champions League Model →';
+  } else if(['seriea','ligue1','uel','uecl','mls','nhl'].some(l => planId.startsWith(l + '_'))){
+    const m = planId.split('_')[0];
+    go.href = modelUrl(planId);
+    go.textContent = 'Go to the ' + MODEL_NAME[m] + ' Model →';
+  } else if(planId.startsWith('todo_') || planId.startsWith('tres_')){
+    go.href = '/en/mis-modelos.html';
+    go.textContent = 'Go to My models →';
+  }
+})();
+
+const plan = PLANS[planId];
+
+/* Catálogo vigente (sin retirados ni "próximamente"). Un plan que
+   sigue en PLANS pero ya no en el catálogo solo se puede comprar como
+   oferta prometida (upgrade $199 de un mensual fundador a su
+   temporada, combo_2026 con descuento); a cualquier otro se le dice
+   aquí que ya no se vende, en vez de descubrirlo al pagar. */
+/* MONEDA (17-sep-2026): el sitio cobra en PESOS por defecto — con
+   dólares, a la mayoría de los clientes mexicanos su banco rechazaba el
+   cargo o les sumaba comisión por compra internacional. El dólar queda
+   como OPCIÓN, y solo con tarjeta: Mercado Pago México no procesa
+   dólares y cobra los pesos elija lo que elija el cliente.
+
+   Los importes SIEMPRE salen del catálogo (/api/plans-public →
+   lib/plans.js); la tabla PLANS de arriba solo pone nombres y bullets.
+   El servidor vuelve a decidir el cobro con la misma moneda que se le
+   manda, así que lo que se pinta aquí es lo que se cobra. */
+/* /en/: el sitio en inglés cobra en DÓLARES por defecto; ?moneda=MXN
+   (o el selector) sigue dejando pagar en pesos. */
+const MONEDA_DEF = 'USD';
+let MONEDA = (params.get('moneda') || '').trim().toUpperCase() === 'MXN' ? 'MXN' : MONEDA_DEF;
+const money = (n, m) => (m || MONEDA) === 'USD'
+  ? '$' + Number(n).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })
+  : '$' + Number(n).toLocaleString('en-US');
+const conMoneda = (n, m) => money(n, m) + ' ' + (m || MONEDA);
+
+let catalogo = null;
+let precios = null;   // TODOS los planes con precio, retirados incluidos
+const catalogoListo = fetch('/api/plans-public?lang=en', { cache: 'no-store' })
+  .then(r => r.ok ? r.json() : null).then(d => {
+    catalogo = (d && d.plans) || null;
+    precios = (d && d.precios) || null;
+    pintaPrecios();
+  }).catch(() => {});
+
+/* Lo que vale este plan en una moneda, o null si no se puede pagar
+   así. El catálogo trae los planes a la venta; `precios` trae TODOS
+   (incluidos los retirados que solo se abren con código). */
+function listaDe(m){
+  const c = catalogo && catalogo[planId];
+  const pr = precios && precios[planId];
+  if(m === 'USD') return c ? c.price_usd : (pr ? pr.usd : null);
+  return c ? c.price : (pr ? pr.mxn : null);
+}
+
+/* Meta Pixel — InitiateCheckout: alguien llegó a pagar un plan.
+   No cuenta el modo "entrar", el regreso de Stripe (session_id) ni
+   el de un pago fallido; una recarga en la misma sesión tampoco. */
+catalogoListo.then(() => {
+  if(typeof fbq !== 'function' || ENTRAR || !PLANS[planId]) return;
+  if(params.get('session_id') || payoErr) return;
+  const mark = 'fbq_ic:' + planId;
+  try {
+    if(sessionStorage.getItem(mark)) return;
+    sessionStorage.setItem(mark, '1');
+  } catch(e) {}
+  const val = Number(listaDe(MONEDA));
+  fbq('track', 'InitiateCheckout', Object.assign({
+    content_ids: [planId],
+    content_type: 'product',
+    num_items: 1,
+  }, val > 0 ? { value: val, currency: MONEDA } : {}));
+});
+
+/* Precio especial de ESTE cliente, en las dos monedas: { price, usd,
+   nota } — lo pone el bloque de my-access. */
+let _oferta = null;
+/* Código aplicado: { code, price, price_usd, pct } — del servidor. */
+let _descuento = null;
+
+/* ÚNICO lugar donde se pintan los precios de la página: el grande de la
+   tarjeta azul, el del resumen de "Confirmar compra" y la nota de las
+   pasarelas. Antes cada caso (lista, código, fundador, upgrade) pintaba
+   por su cuenta y cambiar de moneda los habría dejado desfasados. */
+function pintaPrecios(){
+  /* Con la oferta de regreso se tacha SU precio de siempre (lo que va a
+     pagar después), no el de lista: tachar $899 a quien pagaba $699
+     sería prometerle un ahorro que no es. */
+  const listaOferta = _oferta && (MONEDA === 'USD' ? _oferta.listaUsd : _oferta.lista);
+  const lista = listaOferta != null ? listaOferta : listaDe(MONEDA);
+  if(lista == null) return;
+  let paga = lista, nota = null;
+  if(_descuento){
+    const fijo = MONEDA === 'USD' ? _descuento.price_usd : _descuento.price;
+    paga = fijo != null ? fijo
+      : _descuento.pct != null ? Math.round(lista * (1 - _descuento.pct / 100) * 100) / 100
+      : lista;
+    nota = 'Special price with your code ' + _descuento.code;
+  } else if(_oferta){
+    const esp = MONEDA === 'USD' ? _oferta.usd : _oferta.price;
+    if(esp != null){ paga = esp; nota = _oferta.nota; }
+  }
+  const tachado = paga < lista
+    ? '<span style="text-decoration:line-through;opacity:0.55;font-size:1.3rem">' + money(lista) + '</span> ' : '';
+  const grande = document.getElementById('planPrice');
+  if(grande) grande.innerHTML = tachado + money(paga) + ' <span class="cur">' + MONEDA + '</span>';
+  const resumen = document.getElementById('summaryPrice');
+  if(resumen) resumen.innerHTML = paga < lista
+    ? '<span style="text-decoration:line-through;color:var(--muted);font-size:0.85rem">' + money(lista) +
+      '</span> <span style="color:#16a34a">' + conMoneda(paga) + '</span>'
+    : conMoneda(paga);
+  const periodo = document.getElementById('planPeriod');
+  if(periodo && nota) periodo.textContent = nota;
+  pintaMoneda();
+  pintaMp();
+  /* El "✓ Código aplicado: pagas X" también cambia de moneda: si se
+     quedara con el número viejo diría un precio que ya no es el que se
+     va a cobrar. */
+  const msg = document.getElementById('redeemMsg');
+  if(msg && _descuento && msg.classList.contains('ok')){
+    msg.textContent = '✓ Code ' + _descuento.code + ' applied: you pay ' + conMoneda(paga) + '.';
+  }
+  return paga;
+}
+
+/* Selector de moneda. Solo aparece si el plan tiene precio en dólares;
+   el peso siempre está y es el que viene marcado. */
+/* 28-oct-2026: quien paga desde México NO ve el botón de dólares (3
+   cobros se rechazaron por cargar dólares a tarjeta mexicana). Se decide
+   por la zona horaria del navegador; fuera de México el selector sale
+   como siempre, y en México queda una liga discreta para quien de verdad
+   paga con tarjeta extranjera. ?moneda=USD en la URL sigue funcionando. */
+const TZ_MX = /^America\/(Mexico_City|Cancun|Merida|Monterrey|Matamoros|Chihuahua|Ciudad_Juarez|Ojinaga|Hermosillo|Mazatlan|Bahia_Banderas|Tijuana)$/;
+let _usdVisible = false;
+function enMexico(){ try{ return TZ_MX.test(Intl.DateTimeFormat().resolvedOptions().timeZone || ''); }catch(e){ return true; } }
+function pintaMoneda(){
+  const btn = document.getElementById('stripeBtn');
+  if(!btn || listaDe('USD') == null) return;
+  if(MONEDA !== 'USD' && !_usdVisible && enMexico()){
+    let link = document.getElementById('curLink');
+    if(!link){
+      link = document.createElement('div');
+      link.id = 'curLink';
+      link.style.cssText = 'margin:10px 0 8px;font-size:0.76rem;color:var(--muted)';
+      link.innerHTML = 'Paying in pesos (MXN). <a href="#" id="curLinkA" style="color:inherit">Paying with a card from outside Mexico?</a>';
+      btn.insertAdjacentElement('beforebegin', link);
+      link.querySelector('#curLinkA').addEventListener('click', e => { e.preventDefault(); _usdVisible = true; link.remove(); pintaMoneda(); });
+    }
+    return;
+  }
+  const old = document.getElementById('curLink'); if(old) old.remove();
+  let box = document.getElementById('curPick');
+  if(!box){
+    box = document.createElement('div');
+    box.id = 'curPick';
+    box.style.cssText = 'display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:14px 0 10px;font-size:0.8rem;color:var(--muted)';
+    btn.insertAdjacentElement('beforebegin', box);
+  }
+  const pill = m => '<button type="button" data-m="' + m + '" style="border:1px solid ' +
+    (MONEDA === m ? 'var(--ink);background:var(--ink);color:#fff' : 'var(--line);background:transparent;color:var(--ink)') +
+    ';border-radius:999px;padding:5px 13px;font-family:inherit;font-weight:600;font-size:0.78rem;cursor:pointer">' +
+    m + '</button>';
+  box.innerHTML = '<span>Pay in</span>' + pill('MXN') + pill('USD') +
+    (MONEDA === 'USD'
+      ? '<span style="flex-basis:100%;font-size:0.74rem;line-height:1.4">Your bank may charge a foreign transaction fee.</span>'
+      : '');
+  box.querySelectorAll('button').forEach(b => b.addEventListener('click', () => {
+    MONEDA = b.dataset.m === 'USD' ? 'USD' : 'MXN';
+    const u = new URL(location.href);
+    if(MONEDA === MONEDA_DEF) u.searchParams.delete('moneda'); else u.searchParams.set('moneda', MONEDA);
+    history.replaceState(null, '', u);
+    pintaPrecios();
+    pintaReoferta();
+  }));
+}
+
+/* Nota bajo el botón de Mercado Pago. Solo hace falta cuando el cliente
+   eligió dólares: MP va a cobrarle pesos de todos modos, y enterarse en
+   la pasarela sería la peor forma de saberlo. */
+function pintaMp(){
+  const btn = document.getElementById('mpBtn');
+  if(!btn) return;
+  let el = document.getElementById('mpNote');
+  /* Sitio en inglés: en dólares Mercado Pago no se ofrece (solo procesa
+     pesos). Vuelve a salir si el cliente cambia a pesos. */
+  btn.style.display = MONEDA === 'USD' ? 'none' : '';
+  if(MONEDA === 'USD'){ if(el) el.remove(); return; }
+  const mxn = MONEDA === 'USD' ? (_descuento ? _descuento.price : _oferta ? _oferta.price : listaDe('MXN')) : null;
+  if(mxn == null){ if(el) el.remove(); return; }
+  if(!el){
+    el = document.createElement('div');
+    el.id = 'mpNote';
+    el.style.cssText = 'margin-top:8px;font-size:0.78rem;color:var(--muted);text-align:center;line-height:1.45';
+    btn.insertAdjacentElement('afterend', el);
+  }
+  el.textContent = 'Mercado Pago charges in pesos: ' + money(mxn, 'MXN') + ' MXN.';
+}
+
+let _activeDiscount = null; // { code, pct, plan }
+
+/* Guarda el código aplicado y repinta. El importe SIEMPRE lo manda el
+   servidor (data.price / data.price_usd); el porcentaje es el respaldo
+   de los códigos viejos. Devuelve lo que pagará en la moneda activa. */
+function pintaDescuento(data, code){
+  _descuento = { code, pct: data.pct, plan: data.plan, price: data.price, price_usd: data.price_usd };
+  _activeDiscount = { code, pct: data.pct, plan: data.plan };
+  return pintaPrecios();
+}
+
+/* CÓDIGO EN EL ENLACE (?codigo=DAYOG): para los tratos uno a uno se le
+   manda al cliente UN link que ya trae el código, sin que tenga que
+   escribir nada. Es además la única forma de comprar un pase que está
+   fuera del catálogo público: la pantalla de "ya no está a la venta"
+   corre antes que el recuadro del código, así que sin esto el cliente
+   nunca llegaría a poder aplicarlo. */
+/* ?regreso=1: viene de la oferta "vuelve con tu primer mes con descuento"
+   (lib/retencion). El servidor la vuelve a validar al cobrar. */
+const REGRESO = params.get('regreso') === '1';
+const codigoUrl = (params.get('codigo') || params.get('code') || '').trim().toUpperCase();
+const codigoListo = !codigoUrl || !planId ? Promise.resolve(false) : fetch('/api/redeem?lang=en', {
+  method: 'POST', headers: { 'Content-Type': 'application/json' },
+  body: JSON.stringify({ code: codigoUrl }),
+}).then(r => r.ok ? r.json() : null).then(d => {
+  if(!d || d.type !== 'discount' || d.plan !== planId) return false;
+  const monto = pintaDescuento(d, codigoUrl);
+  const msg = document.getElementById('redeemMsg');
+  if(msg && monto != null){
+    msg.textContent = `✓ Code ${codigoUrl} applied: you pay ${conMoneda(monto)}.`;
+    msg.className = 'msg ok';
+  }
+  const btn = document.getElementById('redeemBtn');
+  if(btn){ btn.textContent = 'Applied'; btn.disabled = true; }
+  const input = document.getElementById('codeInput');
+  if(input){ input.value = codigoUrl; input.readOnly = true; }
+  return true;
+}).catch(() => false);
+
+/* mostrar error de pago si vino rebotado */
+if(payoErr === 'error'){
+  const b = document.getElementById('errorBanner');
+  b.textContent = 'There was a problem processing your payment. Please try again.';
+  b.classList.add('show');
+}
+
+/* modo entrar: tarjeta de bienvenida en lugar del plan */
+if(ENTRAR){
+  document.getElementById('planCard').innerHTML = '<div class="plan-eyebrow">Your account</div>' +
+    '<h1 style="font-size:1.6rem;line-height:1.15;margin-top:6px">Log in to see your models</h1>' +
+    '<p style="margin-top:12px;opacity:0.85;font-size:0.95rem;line-height:1.5">Your picks, your plans and your subscription live in your account. Don’t have one yet? Sign up in a minute — each model’s free pick doesn’t need one.</p>';
+  document.title = 'Dattip — Log in';
+}
+/* plan inválido */
+if(!plan && !ENTRAR){
+  document.getElementById('planCard').innerHTML = '<div style="padding:20px;color:#fff">That plan is no longer available. <a href="/en/producto.html" style="color:#fff;text-decoration:underline;font-weight:600">See current plans</a></div>';
+}
+
+/* llenar resumen del plan */
+if(plan){
+  document.getElementById('planName').textContent = plan.name;
+  document.getElementById('planPrice').innerHTML = `${plan.price} <span class="cur">${plan.currency}</span>`;
+  document.getElementById('planPeriod').textContent = plan.period;
+  document.getElementById('planFeatures').innerHTML = plan.features.map(f => `<li>${f}</li>`).join('');
+  document.getElementById('summaryName').textContent = plan.name;
+  document.getElementById('summaryPrice').textContent = `${plan.price} ${plan.currency}`;
+  document.title = `Dattip — ${plan.name}`;
+}
+
+/* Re-oferta al pagar un mensual de UN modelo: su temporada completa de
+   pago único (precio y ancla del catálogo público, nunca a mano). Si
+   el cliente la ignoró en producto.html, aquí se le vuelve a ofrecer;
+   el botón cambia el checkout a la temporada. */
+const SEASON_OF = { mlb: 'mlb_temporada', mx: 'mx_apertura', nfl: 'nfl_temporada', epl: 'epl_temporada', laliga: 'laliga_temporada', bundesliga: 'bundesliga_temporada', ucl: 'ucl_temporada', seriea: 'seriea_temporada', ligue1: 'ligue1_temporada', uel: 'uel_temporada', uecl: 'uecl_temporada', nhl: 'nhl_temporada' };
+let reofertaCerrada = false;
+function pintaReoferta(){
+  const box = document.getElementById('seasonUpsell');
+  if(!box) return;
+  const m = /^([a-z]+)_mensual$/.exec(planId || '');
+  const tem = m && SEASON_OF[m[1]] && catalogo && catalogo[SEASON_OF[m[1]]];
+  if(!tem || reofertaCerrada){ box.style.display = 'none'; return; }
+  /* En la moneda que el cliente esté viendo: el catálogo trae el peso
+     en `price` y el dólar en `price_usd`. Si la temporada no tuviera
+     precio en dólares se queda con el peso (y money lo etiqueta). */
+  const enUsd = MONEDA === 'USD' && tem.price_usd != null;
+  const M = enUsd ? 'USD' : 'MXN';
+  const px = enUsd ? tem.price_usd : tem.price;
+  const ancla = enUsd ? tem.anchor_usd : tem.anchor;
+  const ahorro = ancla ? ancla - px : 0;
+  box.innerHTML = '<div class="su-eyebrow"><i></i>Before you pay · one-time payment</div>' +
+    '<div class="su-row"><span class="su-name">Want the full ' + MODEL_NAME[m[1]] + ' season instead?</span>' +
+    '<span class="su-price">' + (ancla ? '<s>' + money(ancla, M) + '</s>' : '') + money(px, M) + '</span></div>' +
+    '<div class="su-txt">One payment, through the end of the season, no renewals or monthly charges.' + (ahorro > 0 ? ' Month to month it would run ' + money(ancla, M) + ': you save ' + money(ahorro, M) + '.' : '') + '</div>' +
+    '<div class="su-acts"><button type="button" class="su-go" id="suGo">Switch to the full season →</button>' +
+    '<button type="button" class="su-no" id="suNo">No, keep the monthly at ' + (listaDe(MONEDA) != null ? money(listaDe(MONEDA)) : PLANS[planId] ? PLANS[planId].price : '$19.99') + '</button></div>';
+  box.style.display = 'block';
+  document.getElementById('suGo').addEventListener('click', () => {
+    location.href = '/en/checkout.html?plan=' + encodeURIComponent(tem.id) + (MONEDA === 'MXN' ? '&moneda=MXN' : '');
+  });
+  document.getElementById('suNo').addEventListener('click', () => { reofertaCerrada = true; box.style.display = 'none'; });
+}
+
+/* Selector de modelos para el plan "a elegir": 7 chips, exactamente 3
+   encendidos. Cambiarlos actualiza la URL (para que un refresh o el
+   regreso del pago conserven la elección) y el candado de "ya lo tienes". */
+function pintaEleccion(){
+  if(!CHOOSE_N) return;
+  let box = document.getElementById('chooser');
+  if(!box){
+    box = document.createElement('div');
+    box.id = 'chooser';
+    document.getElementById('planFeatures').insertAdjacentElement('afterend', box);
+  }
+  const faltan = CHOOSE_N - chosen.length;
+  box.innerHTML = '<div class="ch-lbl">Your ' + CHOOSE_N + ' models' +
+      (faltan > 0 ? ' · pick ' + faltan + ' more' : faltan < 0 ? ' · remove ' + (-faltan) : ' ✓') + '</div>' +
+    '<div class="ch-chips">' + ALL_MODELS.map(m =>
+      '<button type="button" class="ch' + (chosen.includes(m) ? ' on' : '') + '" data-m="' + m + '" aria-pressed="' + chosen.includes(m) + '">' +
+        MODEL_ICO[m] + ' ' + MODEL_NAME[m] + '</button>').join('') + '</div>';
+  box.querySelectorAll('.ch').forEach(b => b.addEventListener('click', () => {
+    const m = b.dataset.m;
+    if(chosen.includes(m)) chosen = chosen.filter(x => x !== m);
+    else if(chosen.length >= CHOOSE_N) return;
+    else chosen = ALL_MODELS.filter(x => chosen.includes(x) || x === m);
+    const u = new URL(location.href);
+    u.searchParams.set('modelos', chosen.join(','));
+    history.replaceState(null, '', u);
+    pintaEleccion();
+    if(_currentSession) renderSession(_currentSession);
+  }));
+  const lista = chosen.map(m => MODEL_NAME[m]).join(', ');
+  document.getElementById('summaryName').textContent = plan.name + (lista ? ' (' + lista + ')' : '');
+  ['stripeBtn','mpBtn','payBtn'].forEach(id => { const b = document.getElementById(id); if(b) b.disabled = !!needsChoice(); });
+}
+pintaEleccion();
+
+/* supabase */
+let sb = null;
+function initSb(){
+  if(sb) return true;
+  if(window.supabase && window.supabase.createClient){
+    try{ sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY); return true; }catch(e){ return false; }
+  }
+  return false;
+}
+initSb();
+
+let authMode = 'login'; // por defecto INICIAR SESIÓN; quien no tenga cuenta cambia a "Crea una" (decisión del dueño 8-sep-2026)
+let _currentSession = null;
+
+const authStep     = document.getElementById('authStep');
+const payStep      = document.getElementById('payStep');
+const entitledStep = document.getElementById('entitledStep');
+const authForm     = document.getElementById('authForm');
+const userBar      = document.getElementById('userBar');
+const authMsg      = document.getElementById('authMsg');
+const payMsg       = document.getElementById('payMsg');
+
+function showMsg(el, type, text){ el.className = 'msg ' + type; el.textContent = text; }
+/* Los errores de Supabase llegan en inglés y crudos. Esta función solo
+   vivía en index.html: aquí faltaba, y con una contraseña mala el catch
+   tronaba, no salía ningún mensaje y el botón se quedaba trabado. */
+function authErrMsg(e){
+  const m = (e && e.message) || '';
+  const t = m.toLowerCase();
+  if(t.includes('already registered') || t.includes('already been registered')) return 'That email already has an account. Log in.';
+  if(t.includes('invalid login credentials')) return 'Wrong email or password.';
+  if(t.includes('email not confirmed')) return 'You still need to confirm your email. Check your inbox and open the link we sent.';
+  if(t.includes('password should be at least') || t.includes('at least 6')) return 'Your password must be at least 6 characters.';
+  if(t.includes('unable to validate email') || t.includes('invalid email')) return 'That email doesn’t look right. Check it.';
+  if(t.includes('rate limit') || t.includes('too many')) return 'Too many attempts. Wait a minute and try again.';
+  return m || 'Something went wrong. Try again.';
+}
+function clearMsg(el){ el.className = 'msg'; el.textContent = ''; }
+
+function setAuthMode(mode){
+  authMode = mode;
+  const isSignup = mode === 'signup';
+  document.getElementById('stepTitle').textContent = isSignup ? 'Create your account' : 'Log in';
+  document.getElementById('authBtnText').textContent = isSignup ? 'Sign up' : 'Log in';
+  document.getElementById('authToggle').textContent = isSignup ? 'Already have an account? Log in' : 'No account? Sign up';
+  document.getElementById('telGroup').style.display = isSignup ? '' : 'none';
+  clearMsg(authMsg);
+}
+
+/* Banderitas + lada (lista y regla en /telefono.js). México por defecto. */
+document.getElementById('telPais').innerHTML = DattipTel.options('US');
+document.getElementById('telPais').addEventListener('change', e => { document.getElementById('tel').placeholder = DattipTel.placeholder(e.target.value); });
+
+document.getElementById('authToggle').addEventListener('click', () => { setAuthMode(authMode==='signup'?'login':'signup'); });
+
+document.getElementById('authSubmit').addEventListener('click', async () => {
+  if(!sb && !initSb()){ showMsg(authMsg,'bad','Still loading, try again in a moment.'); return; }
+  const email = document.getElementById('email').value.trim();
+  const pass  = document.getElementById('pass').value;
+  if(!email || !pass){ showMsg(authMsg,'bad','Enter your email and password.'); return; }
+  const btn = document.getElementById('authSubmit');
+  btn.disabled = true; document.getElementById('authBtnText').textContent = 'One moment…';
+  clearMsg(authMsg);
+  try{
+    if(authMode === 'signup'){
+      if(pass.length < 6) throw new Error('Your password must be at least 6 characters.');
+      const pais = document.getElementById('telPais').value;
+      const telefono = DattipTel.norm(pais, document.getElementById('tel').value);
+      if(!telefono) throw new Error(DattipTel.mensaje(pais));
+      const {data,error} = await sb.auth.signUp({email,password:pass,options:{data:{telefono}}});
+      if(error) throw error;
+      /* Correo ya registrado: Supabase no da error (no filtra qué
+         correos existen) pero manda identities vacío. */
+      if(data && data.user && Array.isArray(data.user.identities) && data.user.identities.length===0){
+        setAuthMode('login');
+        throw new Error('That email already has an account. Enter your password to log in.');
+      }
+      /* El alta normalmente ya deja sesión; si no, entramos con la
+         contraseña recién creada. Nunca pedimos un código. */
+      if(!(data && data.session)){
+        const {error:e2} = await sb.auth.signInWithPassword({email,password:pass});
+        if(e2) throw e2;
+      }
+    } else {
+      const {data,error} = await sb.auth.signInWithPassword({email,password:pass});
+      if(error) throw error;
+    }
+    /* onAuthStateChange actualiza _currentSession y llama renderSession */
+  }catch(e){
+    showMsg(authMsg,'bad', authErrMsg(e));
+    btn.disabled = false; document.getElementById('authBtnText').textContent = authMode==='signup'?'Sign up':'Log in';
+  }
+});
+
+document.getElementById('pass').addEventListener('keydown', e => { if(e.key==='Enter') document.getElementById('authSubmit').click(); });
+document.getElementById('tel').addEventListener('keydown', e => { if(e.key==='Enter') document.getElementById('authSubmit').click(); });
+
+/* Productos que cubre un plan: mlb_* -> mlb, mx_* -> mx, nfl_* -> nfl,
+   combo_* -> mlb+mx(+nfl), epl_/laliga_/bundesliga_ -> su liga,
+   ucl_ -> ucl, todo_* -> todos los modelos, resto -> mundial.
+   (Espejo de productsForPlan en lib/supabaseAdmin.js.) */
+const EURO = ['epl','laliga','bundesliga','ucl'];
+const NUEVOS = ['seriea','ligue1','mls','uel','uecl','nhl']; // 11-nov-2026
+function productsOf(p){
+  p = p || '';
+  if(p === 'circulo_fundador' || p === 'combo_total' || p === 'combo_2026' || p === 'combo_mensual') return ['mlb','mx','nfl'];
+  if(p.startsWith('combo_')) return ['mlb','mx'];
+  if(p.startsWith('mlb_')) return ['mlb'];
+  if(p.startsWith('mx_')) return ['mx'];
+  if(p.startsWith('nfl_')) return ['nfl'];
+  if(p.startsWith('epl_')) return ['epl'];
+  if(p.startsWith('laliga_')) return ['laliga'];
+  if(p.startsWith('bundesliga_')) return ['bundesliga'];
+  if(p.startsWith('ucl_')) return ['ucl'];
+  if(p.startsWith('nba_')) return ['nba'];
+  for(const m of NUEVOS) if(p.startsWith(m + '_')) return [m];
+  if(p.startsWith('todo_')) return ['mlb','mx','nfl'].concat(EURO, ['nba'], NUEVOS);
+  if(p.startsWith('tres_') || p.startsWith('cinco_')) return chosen.slice(); // "a elegir": lo que escogió
+  return ['mundial'];
+}
+/* Productos de UNA fila: su columna product (la única verdad para un
+   tres_mensual) y el plan como respaldo para filas viejas. */
+const rowProducts = r => (r && r.product ? [r.product] : productsOf(r && r.plan));
+
+/* TODAS las filas activas que se traslapan con el plan (no solo la
+   primera): la cobertura se evalúa producto por producto sobre esta
+   lista. Quien tiene mlb_temporada + epl_temporada y compra
+   todo_mensual tiene 4 filas que cuentan, no 1. */
+let _entRows = [];
+async function checkEntitlement(){
+  if(!sb) return null;
+  // Cada producto (mundial / mlb / mx / nfl / liga europea) vive en su
+  // propia fila. El producto se deriva del `plan` en JS. Buscamos
+  // cualquier fila cuyo producto se traslape con el del plan que se
+  // está comprando.
+  const want = productsOf(planId);
+  try{
+    const {data} = await sb.from('entitlements').select('plan,product,active,updated_at').eq('active',true);
+    const rows = (data||[]).filter(r => r.active && rowProducts(r).some(p => want.includes(p)));
+    _entRows = rows;
+    if(rows.length) {
+      const ent = rows[0];
+      // Plan individual expira al día siguiente — permitir re-compra
+      if(ent.plan === 'individual' && ent.updated_at) {
+        const purchasedDate = ent.updated_at.slice(0, 10);
+        const todayIso = new Date().toISOString().slice(0, 10);
+        if(purchasedDate !== todayIso) return null;
+      }
+      return ent;
+    }
+  }catch(e){}
+  return null;
+}
+
+async function renderSession(session){
+  /* modo entrar: con sesión no hay nada que comprar aquí → de regreso */
+  if(ENTRAR && session){ location.replace(NEXT); return; }
+  if(!session){
+    authStep.style.display='block'; payStep.style.display='none'; entitledStep.style.display='none';
+    userBar.style.display='none'; authForm.style.display='block';
+    return;
+  }
+  /* admin: acceso gratuito automático */
+  if(ADMIN_EMAILS.includes(session.user.email)){
+    authStep.style.display='none'; payStep.style.display='none'; entitledStep.style.display='block';
+    return;
+  }
+  const ent = await checkEntitlement();
+
+  /* Precios especiales de los pases completos (los cobra el servidor
+     en stripe-create / create-payment; aquí solo se reflejan):
+     - Mensualero: su pase a $199 y su mensualidad se cancela sola.
+     - Combo con un modelo completo pagado: $799. */
+  let acceso = null;
+  /* todo_mensual entra a la lista por el PRECIO DE FUNDADOR: sin
+     consultar my-access, un cliente antiguo vería los $899 de lista y
+     solo descubriría su precio en la pantalla de pago. */
+  if(['mlb_temporada','mx_apertura','nfl_temporada','combo_2026','todo_mensual','tres_mensual','cinco_mensual'].includes(planId)){
+    try{
+      const r = await fetch('/api/my-access?lang=en', { headers: { Authorization: 'Bearer ' + session.access_token } });
+      if(r.ok) acceso = await r.json();
+    }catch(e){}
+  }
+  const up = acceso && acceso.monthly_upgrade;
+  /* Oferta de regreso válida para ESTE plan. Quien canceló sigue con
+     acceso hasta fin de su periodo, así que sin esta excepción el
+     checkout le diría "ya tienes este plan" y no lo dejaría volver. */
+  const esRegreso = !!(REGRESO && acceso && acceso.regreso && acceso.regreso.plan === planId);
+  const esUpgradeMensual = !!(up && up.target === planId);
+
+  /* Plan retirado sin oferta prometida: no se vende. Un código válido
+     para ESTE plan también lo abre (así se venden los pases fuera del
+     catálogo, como europa_temporada con DAYOG); el servidor lo vuelve
+     a verificar al crear el cobro. */
+  await catalogoListo;
+  const conCodigo = await codigoListo;
+  const ofertaPrometida = esUpgradeMensual || conCodigo ||
+    (planId === 'combo_2026' && acceso && acceso.combo_2026_discount);
+  if(catalogo && plan && !catalogo[planId] && !ofertaPrometida && !(ent && ent.plan === planId)){
+    authStep.style.display='none'; payStep.style.display='none'; entitledStep.style.display='none';
+    let box = document.getElementById('retiredStep');
+    if(!box){
+      box = document.createElement('div'); box.id = 'retiredStep';
+      entitledStep.insertAdjacentElement('afterend', box);
+    }
+    box.innerHTML = '<h2>This plan is no longer for sale</h2>' +
+      '<p class="sub">Everything is a subscription now: one model ($19.99), pick three ($34.99) or all of them ($49.99). Cancel anytime.</p>' +
+      '<a href="/en/producto.html?m=' + encodeURIComponent((productsOf(planId)[0] === 'mundial' ? 'mlb' : productsOf(planId)[0])) + '" class="btn-pay" style="margin-top:20px;text-decoration:none">See current plans →</a>';
+    box.style.display = 'block';
+    return;
+  }
+  const rs = document.getElementById('retiredStep'); if(rs) rs.style.display = 'none';
+
+  /* ¿Lo que ya tiene cubre (o supera) lo que intenta comprar?
+     El combo cubre todo lo de MLB y Liga MX; comprar el combo teniendo
+     solo una pata SÍ se permite (es el upgrade). El upgrade del
+     mensual al pase por $199 TAMBIÉN se permite siempre — antes el
+     mensual contaba como "ya tienes acceso" y bloqueaba la compra. */
+  /* Europa: solo la temporada completa y el permanente "cubren" una
+     liga — un mensual (de la liga, de Europa o de todo) nunca bloquea
+     comprar la temporada, que es el upgrade natural. Los permanentes
+     por código (mlb/mx/nfl/combo_permanente) también cubren su modelo. */
+  const TOP = { mundial: ['torneo'], mlb: ['mlb_temporada','mlb_fundador','combo_total','combo_2026','circulo_fundador','mlb_permanente','combo_permanente'], mx: ['mx_apertura','mx_fundador','combo_total','combo_2026','circulo_fundador','mx_permanente','combo_permanente'], nfl: ['nfl_temporada','nfl_fundador','combo_total','combo_2026','circulo_fundador','nfl_permanente'],
+    epl: ['epl_temporada','epl_permanente'], laliga: ['laliga_temporada','laliga_permanente'], bundesliga: ['bundesliga_temporada','bundesliga_permanente'], ucl: ['ucl_temporada','ucl_permanente'] };
+  for(const m of NUEVOS) TOP[m] = [m + '_temporada', m + '_permanente'];
+  /* Combos y Círculo siempre se pueden comprar teniendo una pata: es el upgrade. */
+  const buyingCombo = (planId||'').startsWith('combo_') || planId === 'circulo_fundador';
+  /* Cobertura producto por producto sobre TODAS las filas activas (no
+     solo la primera): quien tiene mlb_temporada + mx_apertura +
+     nfl_temporada ya tiene todo lo del combo mensual aunque sean tres
+     filas. Cubierto en TODO = ya tiene acceso; cubierto en PARTE = la
+     compra sigue (le agrega lo demás) y el servidor conserva esos
+     pases tal cual — se le avisa abajo. */
+  const want = productsOf(planId);
+  const cubiertos = want.filter(p => _entRows.some(r => (TOP[p]||[]).includes(r.plan)));
+  const covered = ent && !buyingCombo && !esUpgradeMensual && cubiertos.length === want.length;
+  if(ent && !esUpgradeMensual && !esRegreso && (ent.plan === planId || covered)){
+    authStep.style.display='none'; payStep.style.display='none'; entitledStep.style.display='block';
+    return;
+  }
+  authStep.style.display='none'; payStep.style.display='block'; entitledStep.style.display='none';
+  document.getElementById('payEmail').textContent = session.user.email;
+  pintaReoferta();
+
+  if(cubiertos.length && cubiertos.length < want.length){
+    const NOMBRE = { mundial:'the World Cup', mlb:'MLB', mx:'Liga MX', nfl:'NFL', epl:'Premier League', laliga:'LaLiga', bundesliga:'Bundesliga', ucl:'Champions League', nba:'NBA', seriea:'Serie A', ligue1:'Ligue 1', uel:'Europa League', uecl:'Conference League', mls:'MLS', nhl:'NHL' };
+    const lista = arr => { const n = arr.map(p => NOMBRE[p] || p); return n.length > 1 ? n.slice(0,-1).join(', ') + ' and ' + n[n.length-1] : n[0]; };
+    const resto = want.filter(p => !cubiertos.includes(p));
+    showMsg(payMsg, 'info', `You already have ${lista(cubiertos)} on a full pass: it stays as is. This purchase adds ${lista(resto)}.`);
+  }
+
+  if(esRegreso){
+    const r = acceso.regreso;
+    _oferta = { price: r.precioOferta, usd: r.usd && r.usd.precioOferta,
+      lista: r.precio, listaUsd: r.usd && r.usd.precio,
+      nota: 'Welcome back: ' + (r.pct || 30) + '% off your first month, then the regular price' };
+    pintaPrecios();
+  } else if(acceso){
+    /* Precio especial de ESTE cliente, en las DOS monedas: se guarda en
+       _oferta y pinta pintaPrecios(), para que cambiar de moneda no
+       deje el número viejo en pantalla. Lo calcula el servidor
+       (lib/plans.js → precioDe); aquí solo se pinta. */
+    if(esUpgradeMensual){
+      _oferta = { price: up.price, usd: up.usd,
+        nota: 'Upgrade from your monthly plan — once you pay, your monthly cancels automatically' };
+      pintaPrecios();
+    } else if(planId === 'combo_2026' && acceso.combo_2026_discount){
+      _oferta = { price: acceso.combo_2026_price, usd: acceso.combo_2026_price_usd,
+        nota: 'Special price: you already have one of the models' };
+      pintaPrecios();
+    } else if(acceso.ofertas && acceso.ofertas[planId]){
+      /* Se dice POR QUÉ lo tiene —que es el punto de la oferta— y que
+         no lo pierde al renovar. */
+      const o = acceso.ofertas[planId];
+      const esFundador = o.motivo === 'fundador';
+      _oferta = { price: o.price, usd: o.usd,
+        nota: (esFundador ? 'Founder price for being an early customer'
+          : o.motivo === 'tres_modelos' ? 'Just ' + money(o.sube, 'MXN') + ' MXN more a month than you pay now'
+          : 'Special customer price') + ' · every month, as long as you don’t cancel' };
+      pintaPrecios();
+      const resumen = document.getElementById('summaryName');
+      if(resumen && !document.getElementById('founderTag')){
+        const TM = o.usd != null && o.lista_usd != null ? 'USD' : 'MXN';
+        const px = m => money(m === 'USD' ? o.usd : o.price, m) + ' ' + m;
+        const lista = m => money(m === 'USD' ? o.lista_usd : o.lista, m) + ' ' + m;
+        const tag = document.createElement('div');
+        tag.id = 'founderTag';
+        tag.style.cssText = 'margin-top:14px;padding:12px 14px;border-radius:10px;background:rgba(22,163,74,0.08);border:1px solid rgba(22,163,74,0.28);font-size:0.85rem;line-height:1.5;color:var(--ink)';
+        tag.innerHTML = esFundador
+          ? '<strong>★ Your founder price</strong><br>' +
+            'You were already a customer of ' + (o.count >= 2 ? 'several of our models' : 'one of our models') +
+            ', so you pay <strong>' + px(TM) + ' a month</strong> instead of ' + lista(TM) +
+            '. It’s yours as long as you don’t cancel.'
+          : o.motivo === 'tres_modelos'
+          ? '<strong>★ Your upgrade</strong><br>' +
+            'You already pay ' + money(o.price - o.sube, 'MXN') + ' MXN a month for 3 models. For <strong>' +
+            money(o.sube, 'MXN') + ' MXN more</strong> you get them all. Your current plan cancels automatically once you pay.'
+          : '<strong>★ Your customer price</strong><br>' +
+            'You already have a model with us, so you pay <strong>' + px(TM) +
+            ' a month</strong> instead of ' + lista(TM) + '. Your current monthly cancels automatically once you pay, and the price stays as long as you don’t cancel.';
+        const caja = resumen.closest('div[style*="background"]');
+        if(caja) caja.insertAdjacentElement('afterend', tag);
+      }
+    }
+  }
+
+  /* Rollover: lo pagado por la Semana (48 h) o el Pase legacy (24 h)
+     se refleja en el precio ANTES de pagar. El cobro real ya lo
+     descuenta el servidor (cupón de una vez, solo con tarjeta). */
+  const upgradeCredit = (target, e) => {
+    if(!e || !e.updated_at || (target !== 'mlb_fundador' && target !== 'combo_total')) return 0;
+    const age = Date.now() - Date.parse(e.updated_at);
+    if(e.plan === 'mlb_semana' && age <= 48*3600e3) return 149;
+    if(e.plan === 'mlb_pase'   && age <= 24*3600e3) return 99;
+    return 0;
+  };
+  const credit = upgradeCredit(planId, ent);
+  if(credit > 0){
+    const full = planId === 'combo_total' ? 799 : 399;
+    document.getElementById('summaryPrice').innerHTML =
+      `<span style="text-decoration:line-through;opacity:0.55;font-size:0.85rem">$${full}</span> $${full - credit} MXN`;
+    document.getElementById('summaryName').textContent =
+      plan.name + ` · 1st month with your $${credit} credit (card only)`;
+  }
+}
+
+document.getElementById('switchUser').addEventListener('click', async () => {
+  if(sb) await sb.auth.signOut();
+});
+document.getElementById('signOutLink').addEventListener('click', async () => {
+  if(sb) await sb.auth.signOut();
+});
+
+document.getElementById('redeemBtn').addEventListener('click', async () => {
+  const input = document.getElementById('codeInput');
+  const msg   = document.getElementById('redeemMsg');
+  const btn   = document.getElementById('redeemBtn');
+  const code  = input.value.trim().toUpperCase();
+  if (!code) { msg.textContent = 'Enter a code.'; msg.className = 'msg bad'; return; }
+  if (!_currentSession) { msg.textContent = 'Log in first.'; msg.className = 'msg bad'; return; }
+  btn.disabled = true; btn.textContent = 'Checking…';
+  try {
+    const res = await fetch('/api/redeem?lang=en', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + _currentSession.access_token },
+      body: JSON.stringify({ code })
+    });
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.error || 'Could not check the code.');
+
+    if (data.type === 'discount') {
+      if (data.plan !== planId) {
+        const target = PLANS[data.plan];
+        throw new Error('This code only works on the ' + (target ? target.name : data.plan) + ' plan.');
+      }
+      const discounted = pintaDescuento(data, code);
+      msg.textContent = data.pct != null
+        ? `✓ ${data.pct}% discount applied.`
+        : `✓ Code applied: you pay ${conMoneda(discounted)}.`;
+      msg.className = 'msg ok';
+      btn.textContent = 'Applied';
+    } else {
+      // Código de acceso gratis — redirigir al modelo que otorga el plan
+      msg.textContent = 'Code redeemed! Redirecting…';
+      msg.className = 'msg ok';
+      setTimeout(() => { window.location.href = conQuery(modelUrl(data.plan), 'pago=' + (data.plan || 'torneo')); }, 1200);
+    }
+  } catch(e) {
+    msg.textContent = e.message;
+    msg.className = 'msg bad';
+    btn.disabled = false; btn.textContent = 'Apply';
+  }
+});
+
+/* botón de pago */
+document.getElementById('payBtn').addEventListener('click', async () => {
+  if(!sb || !_currentSession) return;
+  if(needsChoice()){ showMsg(payMsg,'bad', 'Pick exactly ' + CHOOSE_N + ' models.'); return; }
+  const payBtn = document.getElementById('payBtn');
+  payBtn.disabled = true;
+  payBtn.innerHTML = `<span class="spinner-inline"></span> <span>Opening payment…</span>`;
+  clearMsg(payMsg);
+  try{
+    const tok = _currentSession.access_token;
+    const res = await fetch('/api/create-payment?lang=en', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + tok },
+      body: JSON.stringify({ plan: planId, models: CHOOSE_N ? chosen : undefined }),
+    });
+    const out = await res.json();
+    if(!res.ok || !out.checkout_url){
+      showMsg(payMsg,'bad', out.error || 'Could not open the payment. Please try again.');
+      payBtn.disabled=false;
+      payBtn.innerHTML=`<svg width="20" height="20" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg"><rect width="32" height="32" rx="8" fill="#009EE3"/><path d="M22.5 10H9.5C8.67 10 8 10.67 8 11.5v9c0 .83.67 1.5 1.5 1.5h13c.83 0 1.5-.67 1.5-1.5v-9c0-.83-.67-1.5-1.5-1.5z" fill="#fff"/><rect x="8" y="14" width="16" height="2.5" fill="#009EE3"/></svg><span>Pay with Mercado Pago</span>`;
+      return;
+    }
+    window.location.href = out.checkout_url;
+  }catch(e){
+    showMsg(payMsg,'bad','Network error. Please try again.');
+    payBtn.disabled=false;
+    payBtn.innerHTML=`<svg width="20" height="20" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg"><rect width="32" height="32" rx="8" fill="#009EE3"/><path d="M22.5 10H9.5C8.67 10 8 10.67 8 11.5v9c0 .83.67 1.5 1.5 1.5h13c.83 0 1.5-.67 1.5-1.5v-9c0-.83-.67-1.5-1.5-1.5z" fill="#fff"/><rect x="8" y="14" width="16" height="2.5" fill="#009EE3"/></svg><span>Pay with Mercado Pago</span>`;
+  }
+});
+
+document.getElementById('mpBtn').addEventListener('click', async () => {
+  if(needsChoice()){ showMsg(payMsg,'bad', 'Pick exactly ' + CHOOSE_N + ' models.'); return; }
+  const mpBtn = document.getElementById('mpBtn');
+  mpBtn.disabled = true;
+  mpBtn.innerHTML = `<span class="spinner-inline" style="border-color:rgba(255,255,255,0.4);border-top-color:#fff"></span> <span>Opening Mercado Pago…</span>`;
+  try {
+    const tok = _currentSession && _currentSession.access_token;
+    const res = await fetch('/api/create-payment?lang=en', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', ...(tok ? { Authorization: `Bearer ${tok}` } : {}) },
+      /* sin `moneda`: Mercado Pago México solo procesa pesos */
+      body: JSON.stringify({ plan: planId, regreso: REGRESO ? 1 : undefined, discount_code: _activeDiscount ? _activeDiscount.code : undefined, models: CHOOSE_N ? chosen : undefined }),
+    });
+    const data = await res.json();
+    if (!res.ok || !data.checkout_url) {
+      showMsg(payMsg, 'bad', data.error || 'Could not open Mercado Pago. Please try again.');
+      mpBtn.disabled = false;
+      mpBtn.innerHTML = `<svg width="20" height="20" viewBox="0 0 48 48" fill="none"><circle cx="24" cy="24" r="24" fill="#009EE3"/><path d="M10 24c0-7.732 6.268-14 14-14s14 6.268 14 14-6.268 14-14 14S10 31.732 10 24z" fill="#fff"/><path d="M24 16c-4.418 0-8 3.582-8 8s3.582 8 8 8 8-3.582 8-8-3.582-8-8-8z" fill="#009EE3"/></svg><span>Pay with Mercado Pago</span>`;
+      return;
+    }
+    window.location.href = data.checkout_url;
+  } catch(e) {
+    showMsg(payMsg, 'bad', 'Error: ' + (e && e.message ? e.message : String(e)));
+    mpBtn.disabled = false;
+    mpBtn.innerHTML = `<svg width="20" height="20" viewBox="0 0 48 48" fill="none"><circle cx="24" cy="24" r="24" fill="#009EE3"/><path d="M10 24c0-7.732 6.268-14 14-14s14 6.268 14 14-6.268 14-14 14S10 31.732 10 24z" fill="#fff"/><path d="M24 16c-4.418 0-8 3.582-8 8s3.582 8 8 8 8-3.582 8-8-3.582-8-8-8z" fill="#009EE3"/></svg><span>Pay with Mercado Pago</span>`;
+  }
+});
+
+document.getElementById('stripeBtn').addEventListener('click', async () => {
+  if(needsChoice()){ showMsg(payMsg,'bad', 'Pick exactly ' + CHOOSE_N + ' models.'); return; }
+  const stripeBtn = document.getElementById('stripeBtn');
+  stripeBtn.disabled = true;
+  stripeBtn.innerHTML = `<span class="spinner-inline"></span> <span>Opening payment…</span>`;
+  try {
+    const token = (await sb.auth.getSession()).data.session?.access_token;
+    const res = await fetch('/api/stripe-create?lang=en', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
+      body: JSON.stringify({ plan: planId, moneda: MONEDA, regreso: REGRESO ? 1 : undefined, discount_code: _activeDiscount ? _activeDiscount.code : undefined, models: CHOOSE_N ? chosen : undefined }),
+    });
+    const out = await res.json();
+    if (!res.ok || !out.url) {
+      showMsg(payMsg, 'bad', out.error || 'Could not open the payment. Please try again.');
+      stripeBtn.disabled = false;
+      stripeBtn.innerHTML = `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><rect width="24" height="24" rx="4" fill="#635BFF"/><path d="M11.5 9.5c0-.8.7-1.1 1.8-1.1 1.6 0 3.7.5 5.2 1.4V6.2C17 5.4 15.3 5 13.3 5 9.9 5 7.6 6.7 7.6 9.7c0 4.6 6.3 3.9 6.3 5.9 0 .9-.8 1.2-2 1.2-1.7 0-3.9-.7-5.6-1.7v3.7c1.9.8 3.8 1.2 5.6 1.2 3.5 0 5.9-1.7 5.9-4.8-.1-5-6.3-4.1-6.3-5.7z" fill="#fff"/></svg><span>Pay with card</span>`;
+      return;
+    }
+    window.location.href = out.url;
+  } catch(e) {
+    showMsg(payMsg, 'bad', 'Network error. Please try again.');
+    stripeBtn.disabled = false;
+    stripeBtn.innerHTML = `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><rect width="24" height="24" rx="4" fill="#635BFF"/><path d="M11.5 9.5c0-.8.7-1.1 1.8-1.1 1.6 0 3.7.5 5.2 1.4V6.2C17 5.4 15.3 5 13.3 5 9.9 5 7.6 6.7 7.6 9.7c0 4.6 6.3 3.9 6.3 5.9 0 .9-.8 1.2-2 1.2-1.7 0-3.9-.7-5.6-1.7v3.7c1.9.8 3.8 1.2 5.6 1.2 3.5 0 5.9-1.7 5.9-4.8-.1-5-6.3-4.1-6.3-5.7z" fill="#fff"/></svg><span>Pay with card</span>`;
+  }
+});
+
+/* Capturar pago Stripe al regresar del redirect */
+(async function checkStripeReturn() {
+  const params = new URLSearchParams(window.location.search);
+  const via = params.get('via');
+  const session_id = params.get('session_id');
+  if (via !== 'stripe' || !session_id) return;
+  const waitSession = () => new Promise(resolve => {
+    const iv = setInterval(() => { if (_currentSession) { clearInterval(iv); resolve(); } }, 100);
+    setTimeout(() => { clearInterval(iv); resolve(); }, 5000);
+  });
+  await waitSession();
+  if (!_currentSession) return;
+  /* El pago YA se hizo: si el capture falla (red, error interno),
+     reintentamos varias veces y avisamos al cliente en vez de dejarlo
+     en silencio — el webhook de Stripe termina otorgando el acceso
+     aunque este capture no lo logre. */
+  const banner = document.getElementById('errorBanner');
+  for (let intento = 1; intento <= 4; intento++) {
+    try {
+      const res = await fetch(`/api/stripe-capture?session_id=${session_id}&lang=en`, {
+        headers: { Authorization: `Bearer ${_currentSession.access_token}` },
+      });
+      const out = await res.json();
+      if (out.ok) {
+        // `val`/`cur` viajan para que el Pixel reporte el importe real
+        // cobrado; `tx` es el cobro (sin él, meta-purchase.js no cuenta).
+        const dest = conQuery(modelUrl(out.plan), 'pago=' + out.plan
+          + (out.value > 0 ? '&val=' + out.value : '')
+          + (out.currency === 'USD' ? '&cur=USD' : '')
+          + '&tx=' + encodeURIComponent(session_id));
+        history.replaceState(null, '', dest);
+        window.location.href = dest;
+        return;
+      }
+      if (res.status === 402) return; // pago no completado: no insistir
+    } catch (e) { console.error('stripe capture error', e); }
+    if (banner) {
+      banner.textContent = 'We got your payment — activating your access… (attempt ' + intento + ' of 4)';
+      banner.classList.add('show');
+    }
+    await new Promise(r => setTimeout(r, 2500));
+  }
+  if (banner) {
+    banner.textContent = 'We got your payment, but activation is taking a while. Your access will turn on by itself in a few minutes; if it doesn’t, message us and we’ll fix it right away.';
+    banner.classList.add('show');
+  }
+})();
+
+/* inicio — onAuthStateChange nos da la sesión directamente, sin llamar getSession() */
+function boot(){
+  if(!sb && !initSb()){ setTimeout(boot, 200); return; }
+  sb.auth.onAuthStateChange((_event, session) => {
+    _currentSession = session;
+    renderSession(session);
+  });
+}
+boot();
+
+window.addEventListener('pageshow', (e) => { if(e.persisted) window.location.reload(); });
+</script>
+<script src="/en/telefono-aviso.js" defer></script>
+<script src="/huella.js" defer></script>
+<script src="/lang.js" defer></script>
+</body>
+</html>

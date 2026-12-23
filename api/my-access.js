@@ -16,6 +16,7 @@ function bearer(req) {
 }
 
 module.exports = async function handler(req, res) {
+  require('../lib/en').wrap(req, res); // sitio en inglés: ?lang=en traduce la respuesta
   res.setHeader('Content-Type', 'application/json');
   if (req.method !== 'GET') {
     res.setHeader('Allow', 'GET');
@@ -120,8 +121,8 @@ module.exports = async function handler(req, res) {
            página del primer modelo que tenía. */
         const vendible = !!(def.price > 0 && !def.retired && !isUpcoming(g.plan));
         const reactivar = vendible
-          ? '/checkout.html?plan=' + encodeURIComponent(g.plan)
-          : '/producto.html?m=' + encodeURIComponent(g.products[0] || 'mlb');
+          ? require('../lib/en').prefijo(req) + '/checkout.html?plan=' + encodeURIComponent(g.plan)
+          : require('../lib/en').prefijo(req) + '/producto.html?m=' + encodeURIComponent(g.products[0] || 'mlb');
         return { ...g, tipo, precio, precio_lista: lista, es_fundador: precio != null && lista != null && precio < lista, reactivar };
       });
     })();

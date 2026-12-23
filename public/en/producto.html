@@ -1,0 +1,1427 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Meta Pixel Code -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '1031713479672830');
+fbq('track', 'PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none"
+src="https://www.facebook.com/tr?id=1031713479672830&ev=PageView&noscript=1"
+/></noscript>
+<!-- End Meta Pixel Code -->
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="canonical" href="https://dattip.com/en/producto.html">
+<link rel="alternate" hreflang="es" href="https://dattip.com/producto.html">
+<link rel="alternate" hreflang="en" href="https://dattip.com/en/producto.html">
+<link rel="alternate" hreflang="x-default" href="https://dattip.com/producto.html">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta property="og:site_name" content="Dattip">
+<meta property="og:title" content="Plans & pricing — Dattip">
+<meta property="og:description" content="Pick your plan: one model, three of your choice, or all of them. Get the model's picks, backed by a public record.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://dattip.com/en/producto.html">
+<meta property="og:image" content="https://dattip.com/og-dattip.png">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://dattip.com/og-dattip.png">
+<title>Plans & pricing — Dattip</title>
+<meta name="description" content="Pick your plan: one model, three of your choice, or all of them. Monthly, cancel anytime.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+  :root {
+    --g0: #ffffff; --g1: #f5f7fa; --g2: #eef2f7;
+    --line: #e7ebf1; --line-2: #d8dfe9;
+    --text: #14181e; --muted: #667084; --faint: #8a93a3;
+    --ink: #0b1e3f;
+    --blue: #2f7bff; --blue-deep: #1d4ed8; --blue-tint: rgba(47,123,255,0.08);
+    --bet: #16a34a; --bet-bg: rgba(22,163,74,0.1);
+    --maybe: #2f7bff; --maybe-bg: rgba(47,123,255,0.08);
+    --skip: #dc2626; --skip-bg: rgba(220,38,38,0.08);
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { background: var(--g0); color: var(--text);
+    font-family: 'Inter Tight', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    line-height: 1.55; -webkit-font-smoothing: antialiased; font-size: 16px; }
+  a { color: var(--blue); }
+  button { font: inherit; color: inherit; background: none; border: none; cursor: pointer; }
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 0 20px; }
+
+  /* ---- NAV ---- */
+  nav { position: sticky; top: 0; z-index: 40; background: rgba(255,255,255,0.86);
+    backdrop-filter: blur(16px) saturate(1.4); -webkit-backdrop-filter: blur(16px) saturate(1.4);
+    border-bottom: 1px solid var(--line); }
+  nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 58px; gap: 10px; }
+  .logo { display: flex; align-items: center; gap: 9px; text-decoration: none; font-weight: 700;
+    font-size: 0.95rem; letter-spacing: -0.01em; color: var(--text); white-space: nowrap; }
+  .logo .mark { width: 27px; height: 27px; border-radius: 8px; border: 1.5px solid var(--blue);
+    color: var(--blue); display: flex; align-items: center; justify-content: center;
+    font-family: 'JetBrains Mono', monospace; font-size: 0.56rem; font-weight: 700; }
+  .nav-actions { display: flex; align-items: center; gap: 8px; }
+  .nav-btn { font-size: 0.82rem; font-weight: 600; color: var(--text); border: 1px solid var(--line-2);
+    padding: 9px 15px; border-radius: 10px; white-space: nowrap; transition: border-color .15s; }
+  .nav-btn:hover { border-color: var(--blue); }
+
+  /* ---- SELECTOR DE MODELO ---- */
+  .model-toggle { display: inline-flex; background: var(--g2); border: 1px solid var(--line);
+    border-radius: 980px; padding: 4px; gap: 2px; margin-bottom: 26px; }
+  .model-toggle a, .model-toggle span { display: flex; align-items: center; justify-content: center; gap: 7px;
+    font-size: 0.86rem; font-weight: 600; color: var(--muted); padding: 9px 20px; border-radius: 980px;
+    text-decoration: none; transition: color .15s, background .15s; white-space: nowrap; }
+  .model-toggle a:hover { color: var(--text); }
+  .model-toggle .active { background: var(--g0); color: var(--blue-deep);
+    box-shadow: 0 2px 10px -4px rgba(20,24,30,0.18); }
+
+  /* ---- LAYOUT ---- */
+  main { padding: 30px 0 40px; }
+  /* Dos columnas con el encabezado de la oferta en su propia fila: así en
+     vertical se puede intercalar (título → pick → precios) sin duplicarlo. */
+  .cols { display: grid; grid-template-columns: 1fr 1fr;
+    grid-template-areas: "live head" "live buy";
+    column-gap: clamp(26px, 4vw, 60px); row-gap: 0; align-items: start; }
+  /* min-width:0 en los tres: sin eso un item de grid nunca baja del
+     ancho mínimo de su contenido, y la card del pick mantenía su ancho
+     de escritorio en el celular, sacando toda la página de cuadro. */
+  .live { grid-area: live; min-width: 0; }
+  .buy-head { grid-area: head; min-width: 0; }
+  .buy { grid-area: buy; min-width: 0; }
+
+  /* ---- IZQUIERDA: el pick gratis en vivo ---- */
+  .live-head { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }
+  .live-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--bet);
+    box-shadow: 0 0 8px var(--bet); animation: pulse 2s ease-in-out infinite; }
+  @keyframes pulse { 50% { opacity: 0.35; } }
+  .live-lbl { font-family: 'JetBrains Mono', monospace; font-size: 0.64rem; font-weight: 700;
+    letter-spacing: 0.18em; text-transform: uppercase; color: var(--bet); }
+  .live-sub { font-family: 'JetBrains Mono', monospace; font-size: 0.64rem; font-weight: 600;
+    letter-spacing: 0.06em; color: var(--faint); margin-left: auto; white-space: nowrap; }
+
+  .pk { background: #0e131c; border-radius: 18px; padding: 22px; color: #e9edf4;
+    box-shadow: 0 30px 70px -34px rgba(11,30,63,0.55); }
+  .pk-meta { font-family: 'JetBrains Mono', monospace; font-size: 0.62rem; font-weight: 600;
+    letter-spacing: 0.08em; text-transform: uppercase; color: #8b96a8; margin-bottom: 16px; }
+  .pk-team { display: grid; grid-template-columns: 38px 1fr auto; gap: 13px; align-items: center; padding: 9px 0; }
+  .pk-team img { width: 38px; height: 38px; object-fit: contain; }
+  .pk-team .tn { font-weight: 700; font-size: 1.05rem; letter-spacing: -0.015em; }
+  .pk-team .tn small { display: block; font-weight: 450; font-size: 0.74rem; color: #8b96a8; }
+  .pk-team .pr { font-family: 'JetBrains Mono', monospace; font-weight: 700; font-size: 1.2rem;
+    font-variant-numeric: tabular-nums; color: #8b96a8; }
+  .pk-team.fav .pr { color: #6ea2ff; }
+  .pk-bar { display: flex; height: 5px; border-radius: 4px; overflow: hidden; margin: 14px 0 16px; background: #1e2634; }
+  .pk-bar i { display: block; height: 100%; }
+  .pk-bar .a { background: #46536b; } .pk-bar .h { background: var(--blue); }
+  .pk-pick { display: flex; align-items: center; gap: 12px; background: rgba(22,163,74,0.1);
+    border: 1px solid rgba(22,163,74,0.32); border-radius: 12px; padding: 13px 15px; }
+  .pk-pick.is-maybe { background: rgba(47,123,255,0.1); border-color: rgba(47,123,255,0.34); }
+  .pk-pick.is-skip { background: rgba(242,105,92,0.1); border-color: rgba(242,105,92,0.3); }
+  .pk-chip { font-family: 'JetBrains Mono', monospace; font-size: 0.6rem; font-weight: 700;
+    letter-spacing: 0.12em; padding: 5px 10px; border-radius: 7px; background: var(--bet); color: #04220f; }
+  .pk-pick.is-maybe .pk-chip { background: var(--blue); color: #04122e; }
+  .pk-pick.is-skip .pk-chip { background: #f2695c; color: #2b0606; }
+  .pk-sel { font-weight: 700; font-size: 0.98rem; letter-spacing: -0.01em; }
+  .pk-odds { font-family: 'JetBrains Mono', monospace; font-size: 0.74rem; color: #8b96a8; margin-left: auto; white-space: nowrap; }
+  .pk-foot { display: flex; justify-content: space-between; gap: 10px; margin-top: 15px;
+    font-family: 'JetBrains Mono', monospace; font-size: 0.6rem; letter-spacing: 0.08em;
+    text-transform: uppercase; color: #5f6a7d; }
+  /* ---- CARRUSEL: el pick gratis completo, como se ve dentro del modelo ---- */
+  .deck { position: relative; min-width: 0; }
+  /* La altura la fija el JS a la diapositiva visible: sin eso el marco
+     se queda con la más alta (la del histograma) y deja un hueco. */
+  .viewport { overflow: hidden; min-width: 0; transition: height .3s ease; }
+  .slides { display: flex; align-items: flex-start; gap: 16px;
+    transition: transform .34s cubic-bezier(.22,.61,.36,1); will-change: transform; }
+  .slide { flex: 0 0 100%; min-width: 0; }
+  /* Las flechas nunca se montan sobre la tarjeta: en horizontal viven en
+     un carril propio a cada lado (por eso el padding de .live) y en
+     vertical bajan a la fila de los puntos, donde no tapan nada. */
+  .dots-row { display: flex; align-items: center; justify-content: center; gap: 16px; margin-top: 14px; }
+  .arrow { width: 34px; height: 34px; border-radius: 50%; background: var(--g0);
+    border: 1px solid var(--line-2); flex: none;
+    display: flex; align-items: center; justify-content: center; color: var(--ink);
+    transition: opacity .15s ease, background .15s ease, color .15s ease, border-color .15s ease; }
+  .arrow:hover { background: var(--blue); border-color: var(--blue); color: #fff; }
+  .arrow.off { opacity: 0.25; pointer-events: none; }
+  .arrow svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2.2;
+    stroke-linecap: round; stroke-linejoin: round; }
+  @media (min-width: 901px) {
+    .live { position: relative; padding: 0 42px; }
+    /* --flechaY lo mide el JS sobre la card ya pintada: cada modelo la
+       arma de alto distinto y una posición fija se desalinea. */
+    .arrow { position: absolute; top: var(--flechaY, 45%); transform: translateY(-50%); z-index: 5;
+      box-shadow: 0 12px 28px -10px rgba(11,30,63,0.35); }
+    .arrow.off { opacity: 0; }
+    .arrow.prev { left: 0; } .arrow.next { right: 0; }
+  }
+  .dots { display: flex; justify-content: center; gap: 7px; }
+  .dots button { width: 7px; height: 7px; border-radius: 50%; background: var(--line-2); transition: all .18s; }
+  .dots button.on { background: var(--blue); width: 20px; border-radius: 4px; }
+  .slide-lbl { font-family: 'JetBrains Mono', monospace; font-size: 0.58rem; font-weight: 700;
+    letter-spacing: 0.14em; text-transform: uppercase; color: var(--faint); margin-bottom: 10px; }
+
+  /* Mismos veredictos que la página del modelo. */
+  /* Props de jugador (3ª diapositiva de NFL) */
+  .props-load { font-family: 'JetBrains Mono', monospace; font-size: 0.68rem; color: var(--muted);
+    padding: 18px 2px; text-align: center; letter-spacing: 0.04em; }
+  .props-mas { font-family: 'JetBrains Mono', monospace; font-size: 0.6rem; color: var(--faint);
+    letter-spacing: 0.06em; text-transform: uppercase; text-align: center; margin-top: 10px; }
+  .vrow { display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    background: var(--g0); border: 1px solid var(--line); border-radius: 12px; padding: 12px 15px; margin-bottom: 8px; }
+  .vrow .vl { font-weight: 600; font-size: 0.92rem; letter-spacing: -0.01em; min-width: 0; }
+  .vrow .vl small { display: block; font-family: 'JetBrains Mono', monospace; font-size: 0.62rem;
+    font-weight: 500; color: var(--faint); margin-top: 2px; }
+  .vrow.skip .vl { color: var(--faint); font-weight: 500; }
+  .vchip { font-family: 'JetBrains Mono', monospace; font-size: 0.6rem; font-weight: 700;
+    letter-spacing: 0.1em; padding: 5px 11px; border-radius: 6px; white-space: nowrap; }
+  .vchip.bet { background: var(--bet-bg); color: var(--bet); border: 1px solid rgba(22,163,74,0.3); }
+  .vchip.maybe { background: var(--maybe-bg); color: var(--maybe); border: 1px solid rgba(47,123,255,0.3); }
+  .vchip.skip { background: var(--skip-bg); color: var(--skip); border: 1px solid rgba(220,38,38,0.25); }
+  .vchip.lectura { background: var(--g2); color: var(--muted); border: 1px solid var(--line); }
+
+  .det-rows { border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background: var(--g0); }
+  .det-row { display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    padding: 11px 15px; font-size: 0.82rem; border-bottom: 1px solid var(--line); }
+  .det-row:last-child { border-bottom: none; }
+  .det-row .dl { font-weight: 500; min-width: 0; }
+  .det-row .dv { font-family: 'JetBrains Mono', monospace; color: var(--muted); font-weight: 500;
+    white-space: nowrap; font-variant-numeric: tabular-nums; font-size: 0.74rem; }
+  .dist { margin-top: 14px; }
+  .dist-lbl { font-family: 'JetBrains Mono', monospace; font-size: 0.55rem; font-weight: 600;
+    letter-spacing: 0.1em; text-transform: uppercase; color: var(--faint); margin-bottom: 6px;
+    display: flex; justify-content: space-between; gap: 10px; }
+  .dist svg { width: 100%; height: 52px; display: block; }
+
+  .pk-skeleton { height: 300px; border-radius: 18px; background: linear-gradient(100deg, var(--g1) 30%, var(--g2) 50%, var(--g1) 70%);
+    background-size: 200% 100%; animation: shine 1.3s linear infinite; }
+  @keyframes shine { to { background-position: -200% 0; } }
+  .live-note { margin-top: 14px; font-size: 0.92rem; text-align: center; }
+  .live-note a { font-weight: 700; color: var(--blue); text-decoration: none; }
+  .live-note a:hover { text-decoration: underline; }
+
+  /* ---- DERECHA: la oferta ---- */
+  /* Título a la izquierda y la marca a la derecha, centrada con él. */
+  .buy-head { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+  .logo-head { font-size: 1.35rem; gap: 12px; flex: none; }
+  .logo-head .mark { width: 40px; height: 40px; border-radius: 11px; border-width: 2px; font-size: 0.8rem; }
+  .buy-head h1 { font-weight: 800; letter-spacing: -0.035em; line-height: 1.05;
+    font-size: clamp(1.8rem, 3vw, 2.6rem); color: var(--ink); text-transform: uppercase; }
+  .buy-head h1 em { font-style: normal; color: var(--blue); display: block; }
+  .buy-head .lede { color: #3d4759; font-size: 0.98rem; font-weight: 500; margin-top: 12px; max-width: 46ch; }
+
+  .opts { margin-top: 24px; }
+  .sep { display: flex; align-items: center; gap: 12px; margin: 12px 0;
+    font-family: 'JetBrains Mono', monospace; font-size: 0.6rem; font-weight: 700;
+    letter-spacing: 0.18em; color: var(--faint); }
+  .sep::before, .sep::after { content: ''; flex: 1; height: 1px; background: var(--line); }
+
+  /* Tarjeta de plan: solo la SELECCIONADA despliega sus bullets
+     (mismo patrón que la referencia de AG1). */
+  .opt { display: block; width: 100%; text-align: left; border: 1.5px solid var(--line-2);
+    border-radius: 16px; background: var(--g0); overflow: hidden; cursor: pointer;
+    transition: border-color .15s ease, box-shadow .15s ease; }
+  .opt:hover { border-color: rgba(47,123,255,0.5); }
+  .opt.on { border-color: var(--blue); box-shadow: 0 14px 34px -18px rgba(47,123,255,0.55); }
+  .opt-row { display: grid; grid-template-columns: 22px 1fr auto; gap: 13px; align-items: center; padding: 17px 18px; }
+  .radio { width: 20px; height: 20px; border-radius: 50%; border: 2px solid var(--line-2);
+    position: relative; transition: border-color .15s; }
+  .opt.on .radio { border-color: var(--blue); }
+  .opt.on .radio::after { content: ''; position: absolute; inset: 3px; border-radius: 50%; background: var(--blue); }
+  .opt-name { font-weight: 700; font-size: 1.02rem; letter-spacing: -0.015em; }
+  .opt-name small { display: block; font-weight: 450; font-size: 0.8rem; color: var(--muted); margin-top: 1px; }
+  .opt-price { text-align: right; font-weight: 800; font-size: 1.3rem; letter-spacing: -0.02em;
+    color: var(--ink); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .opt-price s { color: var(--faint); font-weight: 600; font-size: 0.82rem; margin-right: 7px; }
+  .opt-price small { display: block; font-weight: 500; font-size: 0.72rem; color: var(--muted);
+    letter-spacing: 0; margin-top: 1px; }
+  /* La alternativa en dólares: dato de apoyo, no el precio. Se parte en
+     varias líneas para no ensanchar la columna del precio y dejar sin
+     aire al nombre del plan. */
+  .opt-price small.mxn { font-size: 0.66rem; color: var(--faint); white-space: normal;
+    max-width: 150px; margin-left: auto; line-height: 1.25; }
+  .opt-body { display: none; padding: 0 18px 17px 53px; background: var(--g1); border-top: 1px solid var(--line); }
+  .opt.on .opt-body { display: block; }
+  .opt-body ul { list-style: none; padding-top: 14px; }
+  .opt-body li { position: relative; padding-left: 22px; font-size: 0.88rem; color: #3d4759;
+    font-weight: 450; margin-bottom: 7px; }
+  .opt-body li::before { content: '✓'; position: absolute; left: 0; color: var(--bet); font-weight: 700; }
+  /* "Un modelo" + su temporada de pago único como menú escondido a la
+     derecha: una pestaña angosta que se despliega, llamativa, cuando el
+     cliente elige el mensual (y se pliega al elegir tres/todos). */
+  .pair { display: grid; grid-template-columns: minmax(0, 1fr) 54px; gap: 10px; align-items: stretch;
+    transition: grid-template-columns .28s cubic-bezier(.2,.8,.2,1); }
+  /* plegada: la pestaña mide lo que mide la tarjeta (nunca la estira) */
+  .pair:not(.open) .side { position: relative; }
+  .pair:not(.open) .side-tab { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; }
+  /* con la temporada elegida, la tarjeta del mensual mantiene sus bullets para no quedar vacía */
+  .pair.sideon .opt .opt-body { display: block; }
+  .pair.open { grid-template-columns: minmax(0, 1fr) 236px; }
+  .side { position: relative; display: flex; align-items: center; justify-content: center; text-align: left;
+    border: 1.5px dashed rgba(47,123,255,0.65); border-radius: 16px; background: linear-gradient(180deg, rgba(47,123,255,0.12), rgba(47,123,255,0.04)); cursor: pointer;
+    padding: 0; overflow: hidden; min-height: 100%; transition: border-color .15s, background .15s, box-shadow .15s; }
+  /* plegada: que se note que hay algo escondido — latido suave + chevron que empuja */
+  .pair:not(.open) .side { animation: side-pulse 2.4s ease-in-out infinite; }
+  .pair:not(.open) .side:hover { background: rgba(47,123,255,0.16); animation: none; }
+  @keyframes side-pulse { 0%, 100% { box-shadow: 0 0 0 0 rgba(47,123,255,0); } 50% { box-shadow: 0 0 0 5px rgba(47,123,255,0.16); border-color: var(--blue); } }
+  .side-dot { position: absolute; top: 7px; right: 7px; width: 9px; height: 9px; border-radius: 50%; background: var(--bet); box-shadow: 0 0 0 2px #fff; }
+  .pair.open .side-dot { display: none; }
+  .side-tab { writing-mode: vertical-rl; transform: rotate(180deg); font-family: 'JetBrains Mono', monospace;
+    font-size: 0.6rem; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: var(--blue-deep); white-space: nowrap; }
+  .side-tab i { font-style: normal; }
+  .side-tab b { font-family: 'Inter', sans-serif; font-weight: 800; font-size: 0.78rem; letter-spacing: -0.01em; margin-left: 5px; }
+  .side-tab::before { content: '‹'; font-size: 1rem; margin-bottom: 5px; color: var(--blue); animation: side-nudge 1.6s ease-in-out infinite; display: inline-block; }
+  @keyframes side-nudge { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(3px); } }
+  .side-body { display: none; padding: 16px 16px 14px; width: 100%; }
+  .pair.open .side { border-style: solid; border-color: var(--blue); background: linear-gradient(160deg, rgba(47,123,255,0.10), rgba(47,123,255,0.02));
+    box-shadow: 0 18px 40px -22px rgba(47,123,255,0.7); animation: side-pop .45s cubic-bezier(.2,.9,.3,1.3); }
+  .pair.open .side-tab { display: none; }
+  .pair.open .side-body { display: block; animation: side-in .35s ease .08s both; }
+  .side.on { border-color: var(--blue); box-shadow: 0 14px 34px -18px rgba(47,123,255,0.55); background: var(--g0); }
+  .side .s-eyebrow { font-family: 'JetBrains Mono', monospace; font-size: 0.58rem; font-weight: 700; letter-spacing: 0.16em;
+    text-transform: uppercase; color: var(--blue-deep); display: flex; align-items: center; gap: 6px; }
+  .side .s-eyebrow i { width: 7px; height: 7px; border-radius: 50%; background: var(--blue); animation: blink 1.4s infinite; }
+  .side .s-name { font-weight: 800; letter-spacing: -0.02em; font-size: 1.02rem; color: var(--ink); margin-top: 6px; }
+  .side .s-price { font-weight: 800; font-size: 1.55rem; letter-spacing: -0.03em; color: var(--ink); margin-top: 4px; }
+  .side .s-price s { color: var(--faint); font-weight: 600; font-size: 0.8rem; margin-right: 6px; }
+  .side .s-price small { display: block; font-weight: 500; font-size: 0.72rem; color: var(--muted); letter-spacing: 0; }
+  .side .s-txt { font-size: 0.8rem; color: #3d4759; margin-top: 8px; line-height: 1.4; }
+  .side .s-cta { display: inline-block; margin-top: 12px; font-weight: 700; font-size: 0.84rem; color: #fff; background: var(--blue-deep);
+    padding: 9px 14px; border-radius: 980px; }
+  .side.on .s-cta { background: var(--bet); }
+  @keyframes side-pop { 0% { transform: scale(.96); opacity: .4; } 60% { transform: scale(1.02); } 100% { transform: none; opacity: 1; } }
+  @keyframes side-in { from { opacity: 0; transform: translateX(8px); } to { opacity: 1; transform: none; } }
+  @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: .25; } }
+  /* selector de modelos del plan "tres a elegir" */
+  .pick-lbl { font-family: 'JetBrains Mono', monospace; font-size: 0.6rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted); margin-top: 14px; margin-bottom: 8px; }
+  .picks { display: flex; flex-wrap: wrap; gap: 7px; }
+  .pick { font: inherit; font-size: 0.82rem; font-weight: 600; padding: 7px 12px; border-radius: 980px; border: 1.5px solid var(--line-2); background: #fff; color: var(--ink); cursor: pointer; transition: border-color .15s, background .15s, color .15s; }
+  .pick:hover { border-color: rgba(47,123,255,0.5); }
+  .pick.on { background: var(--blue); border-color: var(--blue); color: #fff; }
+  .go.off, .sticky a.off { opacity: 0.55; cursor: not-allowed; transform: none; }
+  .flag { display: inline-block; font-family: 'JetBrains Mono', monospace; font-size: 0.56rem;
+    font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; background: var(--blue-tint);
+    color: var(--blue-deep); border: 1px solid rgba(47,123,255,0.3); border-radius: 6px;
+    padding: 3px 7px; margin-left: 8px; vertical-align: 2px; }
+
+  /* "Próximamente": el modelo existe (corre en beta privada) pero sus
+     planes aún no están a la venta. Ocupa el lugar de las tarjetas para
+     que la columna de compra nunca se vea rota ni vacía. */
+  .soon { border: 1.5px dashed var(--line-2); border-radius: 16px; background: var(--g1); padding: 24px 22px; }
+  .soon .soon-lbl { font-family: 'JetBrains Mono', monospace; font-size: 0.6rem; font-weight: 700;
+    letter-spacing: 0.18em; text-transform: uppercase; color: var(--blue-deep); margin-bottom: 10px; }
+  .soon h2 { font-weight: 800; letter-spacing: -0.025em; font-size: 1.3rem; color: var(--ink); }
+  .soon p { color: #3d4759; font-size: 0.92rem; font-weight: 450; margin-top: 8px; max-width: 46ch; }
+  .soon .soon-ligas { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+  .soon .soon-ligas span { font-family: 'JetBrains Mono', monospace; font-size: 0.66rem; font-weight: 600;
+    letter-spacing: 0.04em; padding: 6px 11px; border-radius: 8px; background: var(--g0);
+    border: 1px solid var(--line-2); color: var(--muted); }
+  .soon a { display: inline-block; margin-top: 18px; font-weight: 600; font-size: 0.9rem; text-decoration: none; }
+  .soon a:hover { text-decoration: underline; }
+  /* Beta privada en la columna del pick (mismo marco oscuro de la card). */
+  .pk-beta { text-align: center; padding: 26px 10px; }
+  .pk-beta .pk-sel { font-size: 1.05rem; }
+  .pk-beta small { display: block; color: #8b96a8; font-size: 0.82rem; font-weight: 450; margin-top: 8px; line-height: 1.5; }
+
+  .go { display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%;
+    margin-top: 22px; background: var(--blue-deep); color: #fff; font-weight: 700; font-size: 1.05rem;
+    padding: 18px 22px; border-radius: 14px; text-decoration: none;
+    box-shadow: 0 16px 36px -16px rgba(29,78,216,0.75); transition: transform .15s ease, background .15s ease; }
+  .go:hover { transform: translateY(-2px); background: var(--blue); }
+  /* El aviso nace vacío y oculto; sin esta regla el display:flex le
+     ganaba al atributo hidden y se veía una barra verde vacía. */
+  .founder-note[hidden] { display: none; }
+  .founder-note { display: flex; align-items: flex-start; gap: 11px; margin-bottom: 16px;
+    background: linear-gradient(135deg, rgba(22,163,74,0.09), rgba(47,123,255,0.07));
+    border: 1px solid rgba(22,163,74,0.28); border-radius: 14px; padding: 14px 16px; }
+  .founder-note .fn-ico { flex: none; width: 26px; height: 26px; border-radius: 50%;
+    background: var(--bet); color: #fff; display: flex; align-items: center; justify-content: center;
+    font-size: 0.82rem; font-weight: 700; }
+  .founder-note b { display: block; font-size: 0.92rem; letter-spacing: -0.01em; color: var(--ink); }
+  .founder-note span { display: block; font-size: 0.84rem; color: #3d4759; font-weight: 450; margin-top: 2px; }
+  .trust { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-top: 16px; }
+  .trust span { font-size: 0.8rem; color: var(--muted); position: relative; padding-left: 20px; }
+  .trust span::before { content: '✓'; position: absolute; left: 0; color: var(--bet); font-weight: 700; }
+
+  /* ---- BARRA FIJA (móvil) ---- */
+  .sticky { position: sticky; bottom: 0; z-index: 30; display: none;
+    background: rgba(255,255,255,0.94); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+    border-top: 1px solid var(--line-2); padding: 11px 0 calc(11px + env(safe-area-inset-bottom)); }
+  .sticky .wrap { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .sticky .s-txt { font-weight: 700; font-size: 0.9rem; letter-spacing: -0.01em; }
+  .sticky .s-txt small { display: block; font-weight: 450; font-size: 0.74rem; color: var(--muted); }
+  .sticky a { background: var(--blue-deep); color: #fff; font-weight: 700; font-size: 0.9rem;
+    padding: 13px 22px; border-radius: 11px; text-decoration: none; white-space: nowrap; }
+
+  @media (max-width: 900px) {
+    /* En vertical: primero el título, luego la prueba (el pick real
+       corriendo) y al final los precios, como la referencia de AG1. */
+    .cols { grid-template-columns: 1fr; grid-template-areas: "head" "live" "buy"; row-gap: 28px; }
+    .opts { margin-top: 0; }
+    .sticky { display: block; }
+    .go { display: none; } /* en vertical manda la barra fija */
+    main { padding: 22px 0 30px; }
+  }
+  @media (max-width: 620px) {
+    /* En celular los 7 modelos no caben: la barra se desliza de lado
+       dentro de su recuadro (sin barra de scroll visible) y la pestaña
+       activa se centra sola al cargar. */
+    .model-toggle { display: flex; width: 100%; max-width: 100%; overflow-x: auto; overflow-y: hidden;
+      -webkit-overflow-scrolling: touch; scroll-snap-type: x proximity; scrollbar-width: none; scroll-padding: 0 12px; }
+    .model-toggle::-webkit-scrollbar { display: none; }
+    .model-toggle a, .model-toggle span { flex: 0 0 auto; padding: 10px 14px; font-size: 0.82rem; scroll-snap-align: center; }
+    .opt-row { grid-template-columns: 20px minmax(0, 1fr) minmax(88px, 40%); gap: 10px; padding: 15px 14px; }
+    .opt-body { padding-left: 44px; }
+    /* en vertical el menú escondido va debajo: tira angosta que crece */
+    .pair, .pair.open { grid-template-columns: 1fr; }
+    .side { min-height: 40px; }
+    .pair:not(.open) .side-tab { position: static; writing-mode: horizontal-tb; transform: none; padding: 12px 14px; display: flex; align-items: center; justify-content: center; gap: 8px; }
+    .side-tab::before { content: 'Full season · one payment'; font: inherit; color: inherit; margin: 0; animation: none; font-size: 0.62rem; }
+    .side-tab i { display: none; }
+    .side-tab b { margin: 0; font-size: 0.86rem; }
+    .side-tab::after { content: '›'; font-size: 1rem; color: var(--blue); }
+    .side-dot { top: 50%; right: 12px; transform: translateY(-50%); }
+    .opt-price { font-size: 1.15rem; }
+    .opt-price small { white-space: normal; line-height: 1.3; }
+    .opt-name { font-size: 0.96rem; }
+
+    /* En vertical todo va un punto más compacto: con los tamaños de
+       escritorio la card se comía la pantalla. */
+    .pk { padding: 17px 15px; border-radius: 16px; }
+    .pk-meta { font-size: 0.58rem; margin-bottom: 12px; }
+    .pk-team { grid-template-columns: 32px 1fr auto; gap: 11px; padding: 7px 0; }
+    .pk-team img { width: 32px; height: 32px; }
+    .pk-team .tn { font-size: 0.96rem; }
+    .pk-team .tn small { font-size: 0.7rem; }
+    .pk-team .pr { font-size: 1.05rem; }
+    .pk-bar { margin: 11px 0 13px; }
+    .pk-pick { padding: 11px 12px; gap: 10px; }
+    .pk-chip { font-size: 0.55rem; padding: 4px 8px; }
+    .pk-sel { font-size: 0.89rem; }
+    .pk-odds { font-size: 0.68rem; }
+    .pk-foot { font-size: 0.54rem; margin-top: 12px; }
+    .vrow { padding: 11px 12px; }
+    .vrow .vl { font-size: 0.87rem; }
+    .det-row { padding: 10px 12px; font-size: 0.78rem; }
+    .det-row .dv { font-size: 0.68rem; }
+    .buy-head h1 { font-size: 1.65rem; }
+    .buy-head .lede { font-size: 0.92rem; }
+  }
+  @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+  :focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; border-radius: 8px; }
+  /* Logotipo partido: DAT en tinta, TIP en azul. La marca se escribe
+     así en todo el sitio — si cambia el color, cambia aquí y en ningún
+     otro lado. */
+  .logo .tip { color: var(--blue); }
+</style>
+<link rel="icon" type="image/png" href="/img/favicon.png">
+<link rel="apple-touch-icon" href="/img/icono-180.png">
+<link rel="stylesheet" href="/marca.css">
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a href="/en/" class="logo"><span class="mark"><i class="dt-dot"></i></span><span class="brand-word">DAT<i class="dt-dot"></i><span class="tip">TIP</span></span></a>
+    <div class="nav-actions">
+      <a class="nav-btn" href="/en/mis-modelos.html">My models</a>
+      <button class="nav-btn" id="authBtn">Log in</button>
+      <a class="nav-btn" data-lang="es" href="/producto.html" aria-label="Ver en español">ES</a>
+    </div>
+  </div>
+</nav>
+
+<main>
+  <div class="wrap">
+    <div class="model-toggle" role="tablist" aria-label="Switch model">
+      <a href="/en/producto.html?m=mx"  data-m="mx"  role="tab">⚽ Liga MX</a>
+      <a href="/en/producto.html?m=nfl" data-m="nfl" role="tab">🏈 NFL</a>
+      <a href="/en/producto.html?m=epl" data-m="epl" role="tab">🏴󠁧󠁢󠁥󠁮󠁧󠁿 Premier</a>
+      <a href="/en/producto.html?m=laliga" data-m="laliga" role="tab">🇪🇸 LaLiga</a>
+      <a href="/en/producto.html?m=bundesliga" data-m="bundesliga" role="tab">🇩🇪 Bundesliga</a>
+      <a href="/en/producto.html?m=ucl" data-m="ucl" role="tab">🏆 Champions</a>
+      <a href="/en/producto.html?m=nba" data-m="nba" role="tab">🏀 NBA</a>
+      <a href="/en/producto.html?m=nhl" data-m="nhl" role="tab">🏒 NHL</a>
+      <a href="/en/producto.html?m=seriea" data-m="seriea" role="tab">🇮🇹 Serie A</a>
+      <a href="/en/producto.html?m=ligue1" data-m="ligue1" role="tab">🇫🇷 Ligue 1</a>
+      <a href="/en/producto.html?m=uel" data-m="uel" role="tab">🏆 Europa League</a>
+      <a href="/en/producto.html?m=uecl" data-m="uecl" role="tab">🏆 Conference</a>
+      <a href="/en/producto.html?m=mls" data-m="mls" role="tab">🇺🇸 MLS</a>
+    </div>
+
+    <div class="cols">
+      <!-- IZQUIERDA: el pick gratis en vivo -->
+      <section class="live">
+        <div class="live-head">
+          <span class="live-dot"></span>
+          <span class="live-lbl">Free pick · live</span>
+          <span class="live-sub" id="liveSub"></span>
+        </div>
+        <div class="deck">
+          <div class="viewport"><div class="slides" id="pickHolder"><div class="slide"><div class="pk-skeleton"></div></div></div></div>
+        </div>
+        <div class="dots-row">
+          <button class="arrow prev off" id="prevBtn" type="button" aria-label="Previous">
+            <svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+          <div class="dots" id="dots"></div>
+          <button class="arrow next off" id="nextBtn" type="button" aria-label="Next">
+            <svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+        </div>
+        <p class="live-note"><a href="/mlb.html" id="verTodos">See the full breakdown →</a></p>
+      </section>
+
+      <!-- DERECHA: la oferta -->
+      <header class="buy-head">
+        <!-- Copy visual, sin descripción: FREE PICK + la liga en azul. -->
+        <h1 id="buyTitle">Free pick</h1>
+        <!-- La marca otra vez, a la altura del título (pedido del dueño,
+             27-sep-2026). Es decorativa: el logo del menú ya lleva al
+             inicio, así que esta copia no es enlace ni la lee un lector
+             de pantalla. -->
+        <div class="logo logo-head" aria-hidden="true"><span class="mark"><i class="dt-dot"></i></span><span class="brand-word">DAT<i class="dt-dot"></i><span class="tip">TIP</span></span></div>
+      </header>
+      <section class="buy">
+        <!-- Aviso de precio especial: fundador, o "ya tienes un modelo".
+             Quién lo ve y a qué precio lo decide /api/my-access. -->
+        <div class="founder-note" id="founderNote" hidden></div>
+        <div class="opts" id="opts"></div>
+        <a class="go" id="goBtn" href="#">Continue</a>
+        <div class="trust">
+          <span>Secure card payment</span>
+          <span>Instant access</span>
+          <span>Cancel anytime</span>
+        </div>
+      </section>
+    </div>
+  </div>
+</main>
+
+<div class="sticky" id="sticky">
+  <div class="wrap">
+    <div class="s-txt" id="sTxt">—</div>
+    <a id="sGo" href="#">Continue</a>
+  </div>
+</div>
+
+<script src="/en/props-valor.js"></script>
+<script>
+const SUPABASE_URL = 'https://juzfncioexyerhwweaui.supabase.co';
+const SUPABASE_KEY = 'sb_publishable_9l3PIKomRJ5nQF3nXPXkgQ_0Osam0vj';
+const MX_TZ = 'America/Mexico_City';
+const $ = id => document.getElementById(id);
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pct = p => (p == null ? '—' : Math.round(p * 100) + '%');
+/* Los precios se publican en PESOS (17-sep-2026): es lo que se cobra
+   por default en las dos pasarelas. Con dólares, a la mayoría de los
+   clientes mexicanos su banco rechazaba el cargo o les sumaba comisión
+   por compra internacional; el dólar quedó como opción con tarjeta, que
+   se elige en el checkout. */
+const money = n => { const v = Math.round(Number(n) * 100) / 100;
+  return '$' + v.toLocaleString('en-US', { minimumFractionDigits: v % 1 ? 2 : 0, maximumFractionDigits: 2 }); };
+const dolares = n => n == null ? '' : '$' + Number(n).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' USD';
+/* Momio justo americano a partir de la probabilidad del modelo:
+   el mismo cálculo que la página del modelo. */
+const amOdds = p => (!p || p <= 0 || p >= 1) ? '—'
+  : (p > 0.5 ? '-' + Math.round(100 * p / (1 - p)) : '+' + Math.round(100 * (1 - p) / p));
+
+/* ---- qué modelo se está viendo ---- */
+const MODELOS = {
+  mx:  { nombre: 'Liga MX', pagina: '/mx.html',  api: '/api/mx-free?lang=en',
+         titulo: 'The full Apertura, matchday by matchday',
+         lede: 'Every match worked out scoreline by scoreline: 3-way moneyline, double chance, goals and both teams to score — with a clear verdict, measured against real odds.',
+         mensual: 'mx_mensual', temporada: 'mx_apertura' },
+  nfl: { nombre: 'NFL', pagina: '/en/nfl.html', api: '/api/nfl-picks?as=guest&lang=en',
+         titulo: 'The full 2026-27 season',
+         lede: 'All 16 games every week: spread, total, moneyline, 1st half and QB props. All the way to the Super Bowl.',
+         mensual: 'nfl_mensual', temporada: 'nfl_temporada' },
+  /* MLB fuera de temporada desde el 2-nov-2026 (vuelve en marzo): sin
+     pestaña ni planes. Para regresarla: su entrada aquí, su pestaña,
+     'mlb' en TODOS y quitar `upcoming` de sus planes en lib/plans.js. */
+  /* Ligas europeas: cuatro modelos independientes (una pestaña, un
+     pick gratis y unos planes cada uno), en la página /europa.html?liga=…
+     `euro: true` = mientras sus planes lleven `upcoming` se pinta
+     "próximamente" y su "todos" es todo_mensual (los 7 modelos). */
+  epl: { nombre: 'Premier League', pagina: '/europa.html?liga=epl', api: '/api/euro-free?liga=epl&lang=en', euro: true,
+         titulo: 'The full Premier League, matchday by matchday',
+         lede: 'All 38 Premier League matchdays, match by match: 3-way moneyline, double chance, goals, both teams to score and corners — with a clear verdict, measured against real odds.',
+         mensual: 'epl_mensual', temporada: 'epl_temporada' },
+  laliga: { nombre: 'LaLiga', pagina: '/europa.html?liga=laliga', api: '/api/euro-free?liga=laliga&lang=en', euro: true,
+         titulo: 'The full LaLiga season, matchday by matchday',
+         lede: 'All 38 LaLiga matchdays, match by match: 3-way moneyline, double chance, goals, both teams to score and corners — with a clear verdict, measured against real odds.',
+         mensual: 'laliga_mensual', temporada: 'laliga_temporada' },
+  bundesliga: { nombre: 'Bundesliga', pagina: '/europa.html?liga=bundesliga', api: '/api/euro-free?liga=bundesliga&lang=en', euro: true,
+         titulo: 'The full Bundesliga, matchday by matchday',
+         lede: 'All 34 Bundesliga matchdays, match by match: 3-way moneyline, double chance, goals, both teams to score and corners — with a clear verdict, measured against real odds.',
+         mensual: 'bundesliga_mensual', temporada: 'bundesliga_temporada' },
+  /* NBA: abierta al público el 27-oct-2026. `euro: true` = su "todos"
+     es todo_mensual y, si sus planes volvieran a `upcoming`, pintaría
+     "próximamente" solo. */
+  nba: { nombre: 'NBA', pagina: '/en/nba.html', api: '/api/nba-free?lang=en', euro: true,
+         titulo: 'The full 2026-27 season, night by night',
+         lede: 'Every game run possession by possession: moneyline, spread, total, 1st half and player props, with that day\'s injuries priced in and a verdict against real odds.',
+         mensual: 'nba_mensual', temporada: 'nba_temporada' },
+  ucl: { nombre: 'Champions League', pagina: '/europa.html?liga=ucl', api: '/api/euro-free?liga=ucl&lang=en', euro: true,
+         titulo: 'The full Champions League, from the league phase to the final',
+         lede: 'Every Champions League match worked out scoreline by scoreline: 3-way moneyline, double chance, goals and both teams to score — with a clear verdict, measured against real odds.',
+         mensual: 'ucl_mensual', temporada: 'ucl_temporada' },
+  /* 11-nov-2026: seis modelos más. `copa` cambia el texto de la temporada. */
+  seriea: { nombre: 'Serie A', pagina: '/europa.html?liga=seriea', api: '/api/euro-free?liga=seriea&lang=en', euro: true,
+         titulo: 'The full Serie A, matchday by matchday',
+         lede: 'All 38 Serie A matchdays, match by match: 3-way moneyline, double chance, goals, both teams to score and corners — with a clear verdict, measured against real odds.',
+         mensual: 'seriea_mensual', temporada: 'seriea_temporada' },
+  ligue1: { nombre: 'Ligue 1', pagina: '/europa.html?liga=ligue1', api: '/api/euro-free?liga=ligue1&lang=en', euro: true,
+         titulo: 'The full Ligue 1, matchday by matchday',
+         lede: 'All 34 Ligue 1 matchdays, match by match: 3-way moneyline, double chance, goals, both teams to score and corners — with a clear verdict, measured against real odds.',
+         mensual: 'ligue1_mensual', temporada: 'ligue1_temporada' },
+  uel: { nombre: 'Europa League', pagina: '/europa.html?liga=uel', api: '/api/euro-free?liga=uel&lang=en', euro: true, copa: true,
+         titulo: 'The full Europa League, from the league phase to the final',
+         lede: 'Every Europa League match worked out scoreline by scoreline: 3-way moneyline, double chance and goals — with a clear verdict, measured against real odds.',
+         mensual: 'uel_mensual', temporada: 'uel_temporada' },
+  uecl: { nombre: 'Conference League', pagina: '/europa.html?liga=uecl', api: '/api/euro-free?liga=uecl&lang=en', euro: true, copa: true,
+         titulo: 'The full Conference League, from the league phase to the final',
+         lede: 'Every Conference League match worked out scoreline by scoreline: 3-way moneyline, double chance, goals and both teams to score — with a clear verdict, measured against real odds.',
+         mensual: 'uecl_mensual', temporada: 'uecl_temporada' },
+  mls: { nombre: 'MLS', pagina: '/europa.html?liga=mls', api: '/api/euro-free?liga=mls&lang=en', euro: true,
+         titulo: 'MLS, from the regular season to MLS Cup',
+         lede: 'MLS regular season and playoffs, match by match: 3-way moneyline, double chance, goals, both teams to score and corners — with a clear verdict, measured against real odds.',
+         mensual: 'mls_mensual' },
+  nhl: { nombre: 'NHL', pagina: '/nhl.html', api: '/api/nhl-free?lang=en', euro: true, copa: true,
+         titulo: 'The full 2026-27 season, night by night',
+         lede: 'Every game built from goals, shots on goal, the goalie and rest: moneyline, puck line, total and 60-minute result, with a verdict against real odds.',
+         mensual: 'nhl_mensual', temporada: 'nhl_temporada' },
+};
+const param = new URLSearchParams(location.search).get('m');
+const M = MODELOS[param] ? param : 'nfl';
+const cfg = MODELOS[M];
+
+/* nav + toggle + enlaces al modelo */
+document.title = 'Dattip — ' + cfg.nombre + ' plan';
+$('buyTitle').innerHTML = 'FREE PICK <em>' + esc(cfg.nombre).toUpperCase() + '</em>';
+$('verTodos').href = cfg.pagina;
+document.querySelectorAll('.model-toggle a').forEach(a => {
+  if (a.dataset.m === M) {
+    const span = document.createElement('span');
+    span.className = 'active'; span.setAttribute('role', 'tab');
+    span.setAttribute('aria-selected', 'true'); span.innerHTML = a.innerHTML;
+    a.replaceWith(span);
+    /* barra deslizable (celular): que el modelo activo quede a la vista */
+    const bar = span.parentElement;
+    if (bar.scrollWidth > bar.clientWidth) {
+      bar.scrollLeft = Math.max(0, span.offsetLeft - (bar.clientWidth - span.offsetWidth) / 2);
+    }
+  }
+});
+
+/* ---- PRECIOS: se leen del servidor, nunca se escriben a mano ----
+   lib/plans.js es la fuente de verdad; /api/plans-public la expone.
+   Escribirlos aquí fue el bug de los banners (anunciaban $999 y un
+   plan retirado de $599 MXN). */
+const BULLETS = {
+  mensual: m => {
+    if (m === 'nhl') return ['Every game, every night', 'Moneyline, puck line, total and 60-minute result with a verdict', 'Renews monthly · cancel anytime'];
+    if (MODELOS[m].euro) return BULLETS.liga(MODELOS[m].nombre);
+    const base = [
+      'Every game and every market the model covers',
+      'PICK / MAYBE / SKIP verdict against real odds',
+      'Renews monthly · cancel anytime',
+    ];
+    if (m === 'nfl') base.splice(2, 0, 'Bonus for joining now: the preseason, free');
+    return base;
+  },
+  combo: () => ([
+    'All three full models: Liga MX, NFL and MLB',
+    'Baseball daily, Liga MX every week, NFL every week',
+    'Renews monthly · cancel anytime',
+  ]),
+  temporada: m => {
+    const base = [
+      'The whole model, through the end of the season',
+      'One payment: no renewals, no monthly charges',
+    ];
+    if (m === 'nfl') base.splice(1, 0, 'Playoffs and Super Bowl included, plus the preseason on us');
+    if (m === 'mx')  base.splice(1, 0, 'All 17 matchdays plus the full Liguilla playoffs');
+    if (MODELOS[m].euro) base.splice(1, 0, m === 'nhl' ? 'Playoffs and the Stanley Cup Final included' : (m === 'ucl' || MODELOS[m].copa) ? 'From the league phase to the final, match by match' : 'From August to the last matchday of 2026-27');
+    return base;
+  },
+  /* ---- ligas europeas ---- */
+  liga: nombre => ([
+    'Every ' + nombre + ' match, matchday by matchday',
+    '3-way moneyline, double chance, goals, both teams to score and corners, each with a verdict',
+    'Renews monthly · cancel anytime',
+  ]),
+  tres: () => ([
+    'Three full models, your choice — under $12 per model',
+    'Swap one of your three models every month from My models',
+    'Renews monthly · cancel anytime',
+  ]),
+  cinco: () => ([
+    'Five full models, your choice — about $8 per model',
+    'Swap one of your five models every month from My models',
+    'Already on the three-model plan? Upgrade from My models and keep your models',
+    'Renews monthly · cancel anytime',
+  ]),
+  todo: () => ([
+    'Every model: Liga MX, NFL, NBA, Premier League, LaLiga, Bundesliga and Champions League',
+    'NBA every night, soccer every weekend, NFL every week',
+    'Renews monthly · cancel anytime',
+  ]),
+};
+
+let planes = null, elegido = null, ofertas = {};
+
+/* El precio que le toca a ESTE cliente en un plan, o null si paga lista.
+   Lo calcula el servidor (lib/plans.js → precioDe) y aquí solo se pinta:
+   el cobro lo vuelve a decidir el servidor al crear el pago. */
+/* Versión en inglés: se publica en dólares, así que una oferta sin
+   precio en USD se trata como si no existiera (paga lista). */
+const ofertaDe = plan => { const o = ofertas[plan]; return o && o.usd != null ? o : null; };
+
+/* Aviso de arriba. Dos motivos posibles, con copy distinto porque son
+   cosas distintas: el fundador ya era cliente ANTES de que existiera la
+   promoción; el de "un modelo" es un cliente de hoy al que se le invita
+   a subir. */
+function pintaAviso() {
+  const box = document.getElementById('founderNote');
+  if (!box) return;
+  const tres = ofertaDe('tres_mensual'), todo = ofertaDe('todo_mensual');
+  const o = todo || tres;
+  if (!o) { box.hidden = true; return; }
+
+  if (o.motivo === 'fundador') {
+    const cuantos = o.count >= 2 ? 'several of our models' : 'one of our models';
+    box.innerHTML = '<span class="fn-ico">★</span><span>' +
+      '<b>You have founder pricing: ' + esc(money(o.usd)) + ' a month</b>' +
+      '<span>That\'s your discount for having been a customer of ' + cuantos + ' before. ' +
+      'It\'s yours as long as you don\'t cancel.</span></span>';
+  } else if (o.motivo === 'tres_modelos') {
+    /* Ya trae tres: el mensaje va por lo que SUBE, no por el descuento
+       (su precio es casi el de lista, tacharlo se vería ridículo). */
+    box.innerHTML = '<span class="fn-ico">★</span><span>' +
+      '<b>You already have 3 models. You\'re missing ' + (TODOS.length - 3) + '.</b>' +
+      '<span>' + (o.sube_usd != null ? 'For <b>' + esc(money(o.sube_usd)) + ' more a month</b> you get them all' : 'For <b>' + esc(money(o.usd)) + ' a month</b> you get them all') +
+      ' — no choosing, no missing out. ' +
+      'Your current plan cancels itself when you pay.</span></span>';
+  } else {
+    /* Copy del upgrade: corto, concreto y con los dos precios. */
+    const faltan = TODOS.length - 1;
+    const partes = [];
+    if (tres) partes.push('any 3 you pick for <b>' + esc(money(tres.usd)) + '</b> (was ' + esc(money(tres.lista_usd)) + ')');
+    if (todo) partes.push('all of them for <b>' + esc(money(todo.usd)) + '</b> (was ' + esc(money(todo.lista_usd)) + ')');
+    box.innerHTML = '<span class="fn-ico">★</span><span>' +
+      '<b>You already have 1 model. You\'re missing ' + faltan + '.</b>' +
+      '<span>Customer pricing: ' + partes.join(' or ') + ', per month. ' +
+      'The price stays as long as you don\'t cancel.</span></span>';
+  }
+  box.hidden = false;
+}
+
+async function sincronizaOfertas() {
+  try {
+    if (!sb) return;
+    const { data } = await sb.auth.getSession();
+    const nuevas = await (async () => {
+      if (!data || !data.session) return {};
+      const r = await fetch('/api/my-access?lang=en', { headers: { Authorization: 'Bearer ' + data.session.access_token } });
+      if (!r.ok) return {};
+      const a = await r.json();
+      return (a && a.ofertas) || {};
+    })();
+    const antes = JSON.stringify(ofertas);
+    ofertas = nuevas;
+    pintaAviso();
+    if (JSON.stringify(ofertas) !== antes && planes) pintaOpciones(planes);
+  } catch (e) { /* si falla, se queda el precio de lista */ }
+}
+
+/* Los modelos que se pueden elegir (orden canónico de lib/plans.js; MLB fuera de temporada) */
+const TODOS = ['mx','nfl','epl','laliga','bundesliga','ucl','nba','nhl','seriea','ligue1','uel','uecl','mls'];
+const NOMBRE = { mlb:'MLB', mx:'Liga MX', nfl:'NFL', epl:'Premier League', laliga:'LaLiga', bundesliga:'Bundesliga', ucl:'Champions League', nba:'NBA', seriea:'Serie A', ligue1:'Ligue 1', uel:'Europa League', uecl:'Conference League', mls:'MLS', nhl:'NHL' };
+const ICONO = { mlb:'⚾', mx:'⚽', nfl:'🏈', epl:'🏴󠁧󠁢󠁥󠁮󠁧󠁿', laliga:'🇪🇸', bundesliga:'🇩🇪', ucl:'🏆', nba:'🏀', seriea:'🇮🇹', ligue1:'🇫🇷', uel:'🏆', uecl:'🏆', mls:'🇺🇸', nhl:'🏒' };
+/* elección de los planes "a elegir" (tres y cinco la comparten; el tope
+   es el del plan elegido): arranca con el modelo de esta página */
+let elegidos = [M];
+const topeDe = id => (planes && planes[id] && planes[id].choose) || 0;
+
+/* div (no button): adentro va el selector de modelos, y un botón no
+   puede contener otros botones. */
+function tarjeta(id, nombre, sub, precio, nota, bullets, flag, ancla, extra, usd) {
+  return '<div class="opt" role="button" tabindex="0" data-plan="' + esc(id) + '" aria-pressed="false">' +
+    '<div class="opt-row">' +
+      '<span class="radio"></span>' +
+      '<span class="opt-name">' + esc(nombre) + (flag ? '<span class="flag">' + esc(flag) + '</span>' : '') +
+        '<small>' + esc(sub) + '</small></span>' +
+      '<span class="opt-price">' + (ancla ? '<s>' + esc(ancla) + '</s>' : '') + esc(precio) +
+        (nota ? '<small>' + esc(nota) + '</small>' : '') +
+        (usd ? '<small class="mxn">' + esc(dolares(usd)) + '</small>' : '') + '</span>' +
+    '</div>' +
+    '<div class="opt-body"><ul>' + bullets.map(b => '<li>' + esc(b) + '</li>').join('') + '</ul>' + (extra || '') + '</div>' +
+  '</div>';
+}
+
+/* Chips de un plan "a elegir": exactamente n encendidos. */
+function chipsHTML(n) {
+  const faltan = n - elegidos.length;
+  return '<div class="pick-lbl">Your ' + n + ' models' + (faltan > 0 ? ' · pick ' + faltan + ' more' : ' ✓') + '</div>' +
+    '<div class="picks">' + TODOS.map(m =>
+      '<button type="button" class="pick' + (elegidos.includes(m) ? ' on' : '') + '" data-m="' + m + '" aria-pressed="' + elegidos.includes(m) + '">' +
+        ICONO[m] + ' ' + esc(NOMBRE[m]) + '</button>').join('') + '</div>';
+}
+function pintaChips() {
+  document.querySelectorAll('.picker').forEach(box => {
+    const plan = box.dataset.plan, n = topeDe(plan);
+    if (!n) return;
+    box.innerHTML = chipsHTML(n);
+    box.querySelectorAll('.pick').forEach(b => b.addEventListener('click', e => {
+      e.stopPropagation();
+      const m = b.dataset.m;
+      if (elegidos.includes(m)) elegidos = elegidos.filter(x => x !== m);
+      else if (elegidos.length >= n) return;
+      else elegidos = TODOS.filter(x => elegidos.includes(x) || x === m);
+      elegir(plan);
+    }));
+  });
+}
+
+/* Liga europea todavía sin planes a la venta (beta privada): en vez del
+   texto de error, una caja de "próximamente" y sin botón de compra. */
+function pintaProximamente() {
+  $('opts').innerHTML = '<div class="soon">' +
+    '<div class="soon-lbl">Coming soon · private beta</div>' +
+    '<h2>' + esc(cfg.nombre) + ' plans aren\'t on sale yet.</h2>' +
+    '<p>The model is already running every matchday; we\'re tuning it in private beta before opening it up. Prices go up here the moment it launches.</p>' +
+    '<a href="/en/mis-modelos.html">In the meantime, check out your other models →</a>' +
+  '</div>';
+  $('goBtn').style.display = 'none';
+  $('sticky').style.display = 'none';
+}
+
+function pintaOpciones(p) {
+  /* Pricing por suscripción (28-ago-2026): mensual del modelo, mensual
+     de todos (el más elegido) y — cuando queda temporada por delante —
+     el pago único de la temporada completa. Ligas europeas: mientras su
+     mensual lleve `upcoming` en lib/plans.js no viene en el catálogo y
+     se pinta "próximamente"; su "todos" es todo_mensual (los 7). */
+  /* Tres tiers, todo suscripción (8-sep-2026): Un modelo (el de esta
+     página) · Tres modelos a elegir · Todos los modelos. Las
+     temporadas de pago único ya no se venden (upcoming en lib/plans.js
+     → no vienen en el catálogo). */
+  const men = p[cfg.mensual];
+  const tres = p.tres_mensual || null;
+  const cinco = p.cinco_mensual || null;
+  const todo = p.todo_mensual || null;
+  if (!men && cfg.euro) { pintaProximamente(); return; }
+  if (!men) { $('opts').innerHTML = '<p class="lede">We couldn\'t load the plans. Reload the page.</p>'; return; }
+  const tem = cfg.temporada ? p[cfg.temporada] : null;
+  let html = '';
+  /* "Un modelo" con su temporada de pago único como menú escondido a la
+     derecha (se despliega al elegir el mensual). */
+  html += '<div class="pair" id="pair">' +
+    tarjeta(men.id, 'One model · ' + cfg.nombre + ' only', 'Cancel anytime', money(men.price_usd),
+      'per month', BULLETS.mensual(M), null, null, null, null);
+  if (tem) {
+    const ahorro = tem.anchor_usd ? tem.anchor_usd - tem.price_usd : 0;
+    html += '<button type="button" class="side" id="side" data-plan="' + esc(tem.id) + '" aria-expanded="false">' +
+      '<span class="side-dot"></span>' +
+      '<span class="side-tab"><i>One-time</i><b>' + esc(money(tem.price_usd)) + '</b></span>' +
+      '<span class="side-body">' +
+        '<span class="s-eyebrow"><i></i>One-time payment · no renewals</span>' +
+        '<span class="s-name">Full ' + esc(cfg.nombre) + ' season</span>' +
+        '<span class="s-price">' + (tem.anchor_usd ? '<s>' + esc(money(tem.anchor_usd)) + '</s>' : '') + esc(money(tem.price_usd)) +
+          '<small>one time' + (ahorro > 0 ? ' · you save ' + esc(money(ahorro)) : '') + '</small></span>' +
+        '<span class="s-txt">' + esc(BULLETS.temporada(M)[0]) + '. Pay once and forget the monthly bill.</span>' +
+        '<span class="s-cta" id="sideCta">Get the season instead →</span>' +
+      '</span>' +
+    '</button>';
+  }
+  html += '</div>';
+  if (tres) {
+    /* Si al cliente le toca precio especial, se pinta ESE y se tacha el
+       de lista. El cobro lo vuelve a decidir el servidor. */
+    const oTres = ofertaDe(tres.id);
+    const pTres = oTres ? oTres.usd : tres.price_usd;
+    html += '<div class="sep">OR</div>';
+    html += tarjeta(tres.id, 'Three models of your choice', 'Any 3 you pick · swap one every month',
+      money(pTres), 'per month · ' + money(Math.round(pTres / 3 * 100) / 100) + ' per model',
+      BULLETS.tres().concat(oTres ? ['Your customer price — it stays as long as you don\'t cancel'] : []),
+      oTres ? 'Your price' : 'Most popular',
+      oTres ? money(tres.price_usd) : null,
+      '<div class="picker" data-plan="' + esc(tres.id) + '"></div>', null);
+  }
+  if (cinco) {
+    const oCinco = ofertaDe(cinco.id);
+    const pCinco = oCinco ? oCinco.usd : cinco.price_usd;
+    html += '<div class="sep">OR</div>';
+    html += tarjeta(cinco.id, 'Five models of your choice', 'Any 5 you pick · swap one every month',
+      money(pCinco), 'per month · ' + money(Math.round(pCinco / 5 * 100) / 100) + ' per model',
+      BULLETS.cinco().concat(oCinco ? ['Your customer price — it stays as long as you don\'t cancel'] : []),
+      oCinco ? 'Your price' : 'New',
+      oCinco ? money(cinco.price_usd) : null,
+      '<div class="picker" data-plan="' + esc(cinco.id) + '"></div>', null);
+  }
+  if (todo) {
+    const n = (todo.products || []).filter(p => TODOS.includes(p)).length || 7;
+    /* Precio especial (fundador o "ya tienes un modelo"): sustituye al de
+       lista y tacha los $899, no el ancla de "por separado". */
+    const oTodo = ofertaDe(todo.id);
+    const precio = oTodo ? oTodo.usd : todo.price_usd;
+    const ahorro = todo.anchor_usd ? todo.anchor_usd - precio : 0;
+    const etiqueta = !oTodo ? null
+      : oTodo.motivo === 'fundador' ? 'Founder pricing'
+      : oTodo.motivo === 'tres_modelos' ? 'Your upgrade'
+      : 'Your price';
+    const nota = !oTodo ? null
+      : oTodo.motivo === 'fundador' ? 'Your founder price stays as long as you don\'t cancel'
+      : oTodo.motivo === 'tres_modelos'
+        ? (oTodo.sube_usd != null ? 'Just ' + money(oTodo.sube_usd) + ' more a month than you pay now · your' : 'Your') + ' current plan cancels itself'
+        : 'Your customer price — it stays as long as you don\'t cancel';
+    /* Tachar "$899 → $898" se ve ridículo: el tachado solo si el ahorro
+       de verdad se nota. */
+    const tachado = oTodo && (todo.price_usd - precio) >= 3 ? money(todo.price_usd) : null;
+    const bullets = BULLETS.todo()
+      .concat(nota ? [nota] : [])
+      .concat(ahorro > 0 ? ['Bought separately they\'d run ' + money(todo.anchor_usd) + ' — you save ' + money(ahorro) + ' a month'] : []);
+    html += '<div class="sep">OR</div>';
+    html += tarjeta(todo.id, 'All models', 'Liga MX + NFL + NBA + Premier + LaLiga + Bundesliga + Champions',
+      money(precio), 'per month · ' + money(Math.round(precio / n * 100) / 100) + ' per model',
+      bullets, etiqueta,
+      tachado || (oTodo ? null : (todo.anchor_usd ? money(todo.anchor_usd) : null)),
+      null, null);
+  }
+  $('opts').innerHTML = html;
+  const side = document.getElementById('side');
+  if (side) {
+    side.addEventListener('click', () => elegir(side.dataset.plan));
+    side.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); elegir(side.dataset.plan); } });
+  }
+  document.querySelectorAll('.opt').forEach(b => {
+    b.addEventListener('click', () => elegir(b.dataset.plan));
+    b.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); elegir(b.dataset.plan); } });
+  });
+  elegir(elegido && p[elegido] ? elegido : (tres ? tres.id : men.id)); // "tres" viene preseleccionado
+}
+
+function elegir(id) {
+  elegido = id;
+  document.querySelectorAll('.opt').forEach(b => {
+    const on = b.dataset.plan === id;
+    b.classList.toggle('on', on);
+    b.setAttribute('aria-pressed', on ? 'true' : 'false');
+  });
+  /* menú escondido de la temporada: abierto con el mensual o con la
+     propia temporada; plegado con tres/todos */
+  const pair = document.getElementById('pair'), side = document.getElementById('side');
+  if (pair && side) {
+    const esTem = id === side.dataset.plan;
+    const abierto = esTem || id === cfg.mensual;
+    pair.classList.toggle('open', abierto);
+    pair.classList.toggle('sideon', esTem);
+    side.classList.toggle('on', esTem);
+    side.setAttribute('aria-expanded', abierto ? 'true' : 'false');
+    const cta = document.getElementById('sideCta');
+    if (cta) cta.textContent = esTem ? '✓ Season selected' : 'Get the season instead →';
+  }
+  const p = planes && planes[id];
+  const esTres = !!(p && p.choose);
+  /* de cinco a tres: se quedan los primeros tres que eligió */
+  if (esTres && elegidos.length > p.choose) elegidos = elegidos.slice(0, p.choose);
+  pintaChips();
+  const listo = !esTres || elegidos.length === (p.choose || 3);
+  const url = '/en/checkout.html?plan=' + encodeURIComponent(id) + (esTres ? '&modelos=' + elegidos.join(',') : '') + '&moneda=USD';
+  [$('goBtn'), $('sGo')].forEach(a => {
+    a.href = listo ? url : '#';
+    a.classList.toggle('off', !listo);
+    a.textContent = listo ? 'Continue' : 'Pick ' + ((p && p.choose) || 3) + ' models';
+  });
+  if (p) $('sTxt').innerHTML = esc(esTres ? (p.choose === 5 ? 'Five' : 'Three') + ' models of your choice' : (!p.recurring ? 'Full season · ' + cfg.nombre : p.title.split('—').pop().trim())) +
+    '<small>' + money(p.price_usd) + ' USD' + (p.recurring ? ' per month' : ' · one-time') + '</small>' +
+    (esTres && elegidos.length ? '<small>' + esc(elegidos.map(m => NOMBRE[m]).join(' + ')) + '</small>' : '');
+}
+document.addEventListener('click', e => {
+  const a = e.target.closest('#goBtn, #sGo');
+  if (a && a.classList.contains('off')) { e.preventDefault(); const pk = document.querySelector('.opt.on .picker'); if (pk) pk.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
+});
+
+/* no-store: tras un cambio de precios, un catálogo cacheado 5 min
+   dejaría la página pintando planes que ya no existen. */
+fetch('/api/plans-public?lang=en', { cache: 'no-store' })
+  .then(r => r.ok ? r.json() : null)
+  /* Versión en inglés: se publica en dólares; un plan sin price_usd no
+     se ofrece (nunca se pinta el número de pesos como si fueran dólares). */
+  .then(d => { planes = (d && d.plans) ? Object.fromEntries(Object.entries(d.plans).filter(([, p]) => p && p.price_usd != null)) : null; if (planes) pintaOpciones(planes); })
+  .catch(() => { $('opts').innerHTML = '<p class="lede">We couldn\'t load the plans. Reload the page.</p>'; });
+
+/* Etiqueta visible del veredicto: la llave sigue siendo el dato que
+   manda el modelo ('bet'); lo que lee el cliente es PICK. */
+const VCHIP = { bet: 'PICK', maybe: 'MAYBE', skip: 'SKIP', lectura: 'LEAN' };
+const chipTxt = v => VCHIP[v] || String(v || '').toUpperCase();
+
+/* ---- IZQUIERDA: el pick gratis, con los datos reales de cada modelo ---- */
+function chipClase(v) { return v === 'bet' ? '' : ' is-' + v; }
+
+function cardHTML(o) {
+  const fila = (t, favorito) =>
+    '<div class="pk-team' + (favorito ? ' fav' : '') + '">' +
+      (t.logo ? '<img src="' + esc(t.logo) + '" alt="">' : '<span></span>') +
+      '<span class="tn">' + esc(t.name) + (t.sub ? '<small>' + esc(t.sub) + '</small>' : '') + '</span>' +
+      '<span class="pr">' + esc(t.prob) + '</span>' +
+    '</div>';
+  return '<div class="slide"><div class="pk">' +
+    '<div class="pk-meta">' + esc(o.meta) + '</div>' +
+    fila(o.away, o.favAway) + fila(o.home, !o.favAway) +
+    '<div class="pk-bar"><i class="a" style="width:' + o.barA + '%"></i><i class="h" style="width:' + (100 - o.barA) + '%"></i></div>' +
+    '<div class="pk-pick' + chipClase(o.verdict) + '">' +
+      '<span class="pk-chip">' + esc(chipTxt(o.verdict)) + '</span>' +
+      '<span class="pk-sel">' + esc(o.label) + '</span>' +
+      '<span class="pk-odds">' + esc(o.odds) + '</span>' +
+    '</div>' +
+    '<div class="pk-foot"><span>10,000 simulations</span><span>' + esc(o.venue) + '</span></div>' +
+  '</div></div>';
+}
+
+/* ---- Diapositiva 2: todos los mercados con veredicto ---- */
+function veredictosHTML(vs) {
+  if (!vs || !vs.length) return '';
+  const filas = vs.map(v => {
+    const bits = [];
+    if (v.prob != null) bits.push((v.prob * 100).toFixed(1) + '%');
+    if (v.line_txt) bits.push(esc(v.line_txt));
+    return '<div class="vrow ' + esc(v.verdict) + '">' +
+      '<span class="vl">' + esc(v.label) +
+        (bits.length ? '<small>' + bits.join(' · ') + '</small>' : '') + '</span>' +
+      '<span class="vchip ' + esc(v.verdict) + '">' + esc(chipTxt(v.verdict)) + '</span>' +
+    '</div>';
+  }).join('');
+  return '<div class="slide"><div class="slide-lbl">Every market for this game</div>' + filas + '</div>';
+}
+
+/* ---- Diapositiva 3: momio justo de cada mercado + distribución ---- */
+function detalleInner(vs, extra, dist) {
+  const filas = (vs || []).map(v =>
+    '<div class="det-row"><span class="dl">' + esc(v.label) + '</span>' +
+    '<span class="dv">' + pct(v.prob) + ' · FAIR ODDS ' + amOdds(v.prob) + '</span></div>'
+  ).join('');
+  const cola = (extra || []).map(e =>
+    '<div class="det-row"><span class="dl">' + esc(e[0]) + '</span><span class="dv">' + esc(e[1]) + '</span></div>'
+  ).join('');
+  if (!filas && !cola) return '';
+  return '<div class="slide-lbl">What the model says, market by market</div>' +
+    '<div class="det-rows">' + filas + cola + '</div>' + distHTML(dist);
+}
+function detalleHTML(vs, extra, dist) {
+  const dentro = detalleInner(vs, extra, dist);
+  return dentro ? '<div class="slide">' + dentro + '</div>' : '';
+}
+
+/* ---- Diapositiva 3 de NFL y NBA: PROPS DE JUGADOR ----
+   En NFL la tercera vista no es el detalle de mercados sino los props
+   (decisión del dueño, 24-sep-2026): es lo que de verdad distingue al
+   modelo y lo que nadie más enseña gratis. Desde el 28-oct-2026 la NBA
+   hace lo mismo, con /api/nba-props y el mismo formato.
+
+   El endpoint deja pasar a INVITADOS, pero solo para el juego del pick
+   gratis de la semana, así que la página de compra puede pedirlo sin
+   sesión. Se pinta en dos tiempos —primero el esqueleto, luego los
+   datos— porque calcular props tarda: proyecta a cada titular contra
+   su historial y lo mide contra los momios de props del consenso. */
+function propsSlideHTML() {
+  return '<div class="slide" id="propsSlide">' +
+    '<div class="slide-lbl">Player props for this game</div>' +
+    '<div class="det-rows" id="propsBody"><div class="props-load">Projecting every starter…</div></div>' +
+  '</div>';
+}
+
+const PROPS_RANGO = { bet: 3, maybe: 2, lectura: 1, skip: 0 };
+async function cargaProps(ctx, respaldo) {
+  const caja = document.getElementById('propsBody');
+  if (!caja) return;
+  const fin = html => { caja.innerHTML = html; if (window.__midePick) window.__midePick(); };
+  let d = null;
+  try {
+    const r = await fetch(ctx.url);
+    if (r.ok) d = await r.json();
+  } catch (e) { /* sin conexión: abajo cae al respaldo */ }
+
+  const jug = (d && d.players) || [];
+  /* Si no hay props (pretemporada, juego sin líneas, error), la slide
+     no se queda vacía: enseña el detalle de mercados de siempre. */
+  if (!jug.length) {
+    const s = document.getElementById('propsSlide');
+    if (s && respaldo) { s.innerHTML = respaldo; if (window.__midePick) window.__midePick(); }
+    else fin('<div class="props-load">This game\'s props are inside the model.</div>');
+    return;
+  }
+
+  /* Del escaparate se enseñan CUATRO filas y VARIADAS: 2 PICK, 1 MAYBE
+     y 1 SKIP (regla del dueño, 27-sep-2026). Seis PICK seguidos se
+     veían a propaganda; con un SKIP a la vista se nota que el modelo
+     también dice "no", que es justo lo que lo separa de un tipster.
+
+     Los PICK y el MAYBE son los de más ventaja de su grupo. El SKIP es
+     el más claro (la ventaja más negativa): se enseña un "no" que se
+     entiende, no uno dudoso. Si a un grupo le faltan filas, el hueco se
+     llena con lo mejor que sobre, para que siempre salgan cuatro. */
+  const filas = [];
+  for (const p of jug) {
+    for (const mk of (p.markets || [])) {
+      if (!mk.line && mk.key !== 'anytime_td') continue;
+      filas.push({ p, mk, v: mk.verdict || 'lectura', r: PROPS_RANGO[mk.verdict] != null ? PROPS_RANGO[mk.verdict] : 1, ev: mk.ev == null ? -9 : mk.ev });
+    }
+  }
+  const TOPE = 4;
+  /* Sin líneas todavía (en NBA las casas abren los props el mismo día
+     del juego): en vez de una caja vacía, lo que espera el modelo de
+     los cuatro jugadores con más proyección, uno por renglón. */
+  if (!filas.length) {
+    const PRINCIPAL = { QB: 'pass_yds', RB: 'rush_yds', WR: 'reception_yds', TE: 'reception_yds' };
+    const proy = jug.map(p => {
+      const mk = (p.markets || []).find(m => m.key === (PRINCIPAL[p.pos] || 'pts')) ||
+        (p.markets || []).find(m => m.model && m.model.mu != null);
+      return mk && mk.model && mk.model.mu != null ? { p, mk } : null;
+    }).filter(Boolean).sort((a, b) => b.mk.model.mu - a.mk.model.mu).slice(0, TOPE);
+    if (!proy.length) {
+      const s = document.getElementById('propsSlide');
+      if (s && respaldo) { s.innerHTML = respaldo; if (window.__midePick) window.__midePick(); }
+      return;
+    }
+    const corto = n => { const t = String(n || '').split(' '); return t.length > 1 ? t[0][0] + '. ' + t.slice(1).join(' ') : String(n || ''); };
+    fin(proy.map(({ p, mk }) =>
+      '<div class="vrow lectura"><span class="vl">' + esc(corto(p.name)) + ' · ' + esc(mk.label) +
+        '<small>' + esc('Model projects ' + (Math.round(mk.model.mu * 10) / 10) + ' · books haven\'t posted a line yet') + '</small></span>' +
+        '<span class="vchip lectura">' + esc(chipTxt('lectura')) + '</span></div>').join('') +
+      '<div class="props-mas">' + jug.length + ' players projected · lines open on game day</div>');
+    return;
+  }
+  const MEZCLA = [['bet', 2], ['maybe', 1], ['skip', 1]];
+  const porEv = (a, b) => b.ev - a.ev;
+  /* Y cada fila de un JUGADOR DISTINTO (pedido del dueño): cuatro filas
+     del mismo quarterback no enseñan que el modelo proyecta a toda la
+     plantilla. Se llena en orden —PICK, MAYBE, SKIP— y a cada paso se
+     salta a quien ya salió. */
+  const usadas = new Set(), jugadores = new Set();
+  const idDe = f => f.p.id || f.p.name;
+  let muestra = [];
+  const toma = f => { muestra.push(f); usadas.add(f); jugadores.add(idDe(f)); };
+  for (const [veredicto, n] of MEZCLA) {
+    const grupo = filas.filter(f => f.v === veredicto);
+    grupo.sort(veredicto === 'skip' ? (a, b) => a.ev - b.ev : porEv);
+    let k = 0;
+    for (const f of grupo) {
+      if (k >= n) break;
+      if (jugadores.has(idDe(f))) continue;
+      toma(f); k++;
+    }
+  }
+  if (muestra.length < TOPE) {
+    const resto = filas.filter(f => !usadas.has(f)).sort((a, b) => (b.r - a.r) || porEv(a, b));
+    for (const f of resto) {
+      if (muestra.length >= TOPE) break;
+      if (jugadores.has(idDe(f))) continue;
+      toma(f);
+    }
+  }
+  /* Se leen en orden de convicción: primero los PICK, al final el SKIP. */
+  muestra.sort((a, b) => (b.r - a.r) || porEv(a, b));
+
+  /* Título: el nombre exacto del mercado con su línea, como lo busca el
+     cliente en su casa. Debajo, en palabras: la probabilidad y si vale
+     la pena por lo que paga la casa (props-valor.js, 28-oct-2026). La
+     proyección ± y la ventaja en número se quitaron: el cliente no
+     sabía leerlas. */
+  const corto = n => { const t = String(n || '').split(' '); return t.length > 1 ? t[0][0] + '. ' + t.slice(1).join(' ') : String(n || ''); };
+  const html = muestra.map(({ p, mk }) => {
+    const v = mk.verdict || 'lectura';
+    const desc = propDescripcion(mk);
+    return '<div class="vrow ' + esc(v) + '">' +
+      '<span class="vl">' + esc(corto(p.name)) + ' · ' + esc(propTitulo(mk)) +
+        (desc ? '<small>' + esc(desc) + '</small>' : '') + '</span>' +
+      '<span class="vchip ' + esc(v) + '">' + esc(chipTxt(v)) + '</span></div>';
+  }).join('');
+
+  const restantes = filas.length - muestra.length;
+  const pie = '<div class="props-mas">' +
+    (restantes > 0 ? restantes + ' more props on ' + jug.length + ' players, inside the model' : jug.length + ' players projected') +
+    (d.odds_books ? ' · odds from ' + d.odds_books + ' books' : '') + '</div>';
+  fin(html + pie);
+}
+
+
+/* Histograma de 10,000 simulaciones. Dos formas: 'conteo' (carreras,
+   con la línea del total marcada) y 'margen' (centrado en el empate). */
+function distHTML(d) {
+  if (!d || !d.valores || !d.valores.length) return '';
+  const v = d.valores, n = v.length, W = 720, H = 52;
+  const gap = n > 30 ? 2 : n > 12 ? 3 : 6;
+  const bw = (W - gap * (n - 1)) / n;
+  const max = Math.max.apply(null, v.concat([0.001]));
+  let bars = '';
+  for (let i = 0; i < n; i++) {
+    const h = Math.max(1.5, (v[i] / max) * (H - 16));
+    const x = i * (bw + gap);
+    let color;
+    if (d.tipo === 'margen') {
+      const m = i - d.centro;
+      color = m > 0 ? '#2f7bff' : m < 0 ? '#d8dfe9' : '#b8922e';
+    } else {
+      color = i > d.linea ? '#2f7bff' : '#d8dfe9';
+    }
+    bars += '<rect x="' + x + '" y="' + (H - 14 - h) + '" width="' + bw + '" height="' + h +
+      '" rx="1.5" fill="' + color + '"></rect>';
+    const et = d.tipo === 'margen'
+      ? ((i - d.centro) === 0 ? (d.empate || '0') : ((i - d.centro) > 0 ? '+' + (i - d.centro) : String(i - d.centro)))
+      : (i === n - 1 ? (n - 1) + '+' : String(i));
+    const mostrar = d.tipo === 'margen'
+      ? (n <= 12 || (i - d.centro + 21) % 7 === 0)
+      : (i % 5 === 0 || i === n - 1);
+    if (mostrar) {
+      bars += '<text x="' + (x + bw / 2) + '" y="' + H + '" text-anchor="middle" font-size="8" fill="#8a93a3"' +
+        ' font-family="JetBrains Mono,monospace">' + esc(et) + '</text>';
+    }
+  }
+  if (d.tipo !== 'margen' && d.linea != null) {
+    const lx = (d.linea + 0.5) * (bw + gap) - gap / 2;
+    bars += '<line x1="' + lx + '" y1="0" x2="' + lx + '" y2="' + (H - 12) + '" stroke="#d9b34a" stroke-width="1" stroke-dasharray="3 3"></line>';
+  }
+  return '<div class="dist"><div class="dist-lbl"><span>' + esc(d.etiqueta) + '</span>' +
+    (d.nota ? '<span>' + esc(d.nota) + '</span>' : '') + '</div>' +
+    '<svg viewBox="0 0 ' + W + ' ' + H + '" preserveAspectRatio="none" role="img" aria-label="Distribution of 10,000 simulations">' +
+    bars + '</svg></div>';
+}
+
+/* ---- navegación del carrusel ----
+   La diapositiva visible es una variable, no algo que se deduzca del
+   scroll: así las flechas y los puntos siempre coinciden con lo que se
+   ve, aunque el navegador no alcance a animar. */
+function montaCarrusel(html) {
+  const track = $('pickHolder');
+  track.innerHTML = html;
+  const slides = [...track.querySelectorAll('.slide')];
+  const dots = $('dots');
+  let i = 0;
+
+  dots.innerHTML = slides.length > 1
+    ? slides.map((_, k) => '<button type="button" aria-label="View ' + (k + 1) + ' of ' + slides.length + '"></button>').join('')
+    : '';
+
+  function ajustaAlto() {
+    const v = track.parentElement;
+    if (slides[i]) v.style.height = slides[i].offsetHeight + 'px';
+  }
+  function pinta() {
+    track.style.transform = 'translateX(calc(' + (-i * 100) + '% - ' + (i * 16) + 'px))';
+    ajustaAlto();
+    $('prevBtn').classList.toggle('off', i === 0);
+    $('nextBtn').classList.toggle('off', i >= slides.length - 1);
+    [...dots.children].forEach((b, k) => b.classList.toggle('on', k === i));
+    /* Lo que está fuera de cuadro no debe recibir foco al tabular. */
+    slides.forEach((s, k) => s.setAttribute('aria-hidden', k === i ? 'false' : 'true'));
+  }
+  function irA(k) { i = Math.max(0, Math.min(slides.length - 1, k)); pinta(); }
+
+  $('prevBtn').onclick = () => irA(i - 1);
+  $('nextBtn').onclick = () => irA(i + 1);
+  [...dots.children].forEach((b, k) => b.addEventListener('click', () => irA(k)));
+
+  /* Deslizar con el dedo, que en el celular es como se navega. */
+  let x0 = null;
+  track.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; }, { passive: true });
+  track.addEventListener('touchend', e => {
+    if (x0 == null) return;
+    const dx = e.changedTouches[0].clientX - x0;
+    x0 = null;
+    if (Math.abs(dx) > 45) irA(i + (dx < 0 ? 1 : -1));
+  }, { passive: true });
+
+  /* Con el teclado, flechas izquierda/derecha. */
+  $('pickHolder').closest('.live').addEventListener('keydown', e => {
+    if (e.key === 'ArrowRight') irA(i + 1);
+    if (e.key === 'ArrowLeft') irA(i - 1);
+  });
+
+  /* A la altura del segundo equipo, que es donde cae el porcentaje
+     grande: se mide sobre la card ya pintada, no se adivina. */
+  function alineaFlechas() {
+    const filas = track.querySelectorAll('.pk-team');
+    const fila = filas[1] || filas[0];
+    const caja = track.closest('.live');
+    if (!fila || !caja) return;
+    const y = fila.getBoundingClientRect().top + fila.getBoundingClientRect().height / 2
+      - caja.getBoundingClientRect().top;
+    caja.style.setProperty('--flechaY', Math.round(y) + 'px');
+  }
+  alineaFlechas();
+  addEventListener('resize', () => { alineaFlechas(); ajustaAlto(); });
+  /* Los props llegan después de montar el carrusel y cambian el alto de
+     su diapositiva: esto deja que quien los pinte pida una re-medición
+     en vez de dejar la caja con el alto del esqueleto. */
+  window.__midePick = () => { alineaFlechas(); ajustaAlto(); };
+  /* Los escudos y el histograma cambian de alto al terminar de cargar. */
+  if (window.ResizeObserver) {
+    const ro = new ResizeObserver(ajustaAlto);
+    slides.forEach(s => ro.observe(s));
+  }
+
+  window.__slide = () => i; // para verificar desde consola
+  pinta();
+}
+
+const ORDEN = { bet: 3, maybe: 2, skip: 1 };
+function mejorVeredicto(vs) {
+  const l = (vs || []).filter(v => v && v.label);
+  if (!l.length) return null;
+  return l.slice().sort((a, b) => {
+    const d = (ORDEN[b.verdict] || 0) - (ORDEN[a.verdict] || 0);
+    return d !== 0 ? d : (b.prob || 0) - (a.prob || 0);
+  })[0];
+}
+
+async function cargaPick() {
+  try {
+    const r = await fetch(cfg.api);
+    /* Liga europea en beta privada: el servidor contesta 403 {beta:true} a
+       quien no es admin. No es un error — se muestra como tal. */
+    const d = await r.json().catch(() => null);
+    if (r.status === 403 && d && d.beta) {
+      montaCarrusel('<div class="slide"><div class="pk pk-beta"><div class="pk-meta">' + esc(cfg.nombre) + ' · Private beta</div>' +
+        '<div class="pk-sel">The model is running, but still in private.</div>' +
+        '<small>Each matchday\'s free pick shows up here as soon as we open the model.</small></div></div>');
+      $('liveSub').textContent = 'BETA';
+      return;
+    }
+    if (!r.ok || !d) throw new Error('sin datos');
+    let o = null, vs = [], extra = [], dist = null, propsCtx = null;
+
+    if (M === 'mlb' && d.game) {
+      const g = d.game, v = g.verdict || null;
+      const favH = (g.moneyline.home || 0) >= (g.moneyline.away || 0);
+      o = {
+        meta: new Date(g.game_date).toLocaleString('en-US', { day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' }).toUpperCase(),
+        away: { name: g.away.name, sub: g.pitchers && g.pitchers.away ? 'SP ' + g.pitchers.away.name : '', prob: pct(g.moneyline.away), logo: 'https://www.mlbstatic.com/team-logos/team-cap-on-light/' + g.away.id + '.svg' },
+        home: { name: g.home.name, sub: g.pitchers && g.pitchers.home ? 'SP ' + g.pitchers.home.name : '', prob: pct(g.moneyline.home), logo: 'https://www.mlbstatic.com/team-logos/team-cap-on-light/' + g.home.id + '.svg' },
+        favAway: !favH, barA: Math.round((g.moneyline.away || 0.5) * 100),
+        verdict: v ? v.verdict : 'bet', label: v ? v.label : 'Model pick',
+        odds: v ? pct(v.prob) : '', venue: g.venue || '',
+      };
+      $('liveSub').textContent = 'TODAY';
+      vs = g.verdicts || [];
+      if (g.expected) extra.push(['Expected runs', g.away.abbr + ' ' + g.expected.away_runs + ' — ' + g.home.abbr + ' ' + g.expected.home_runs]);
+      dist = { tipo: 'conteo', valores: g.total_dist || [], linea: g.total_line,
+        etiqueta: 'How the runs land across 10,000 futures',
+        nota: g.total_line != null ? 'line ' + g.total_line : '' };
+    } else if (M === 'mx' && d.game) {
+      const g = d.game, ml = g.moneyline || {}, v = g.pick || null;
+      const favH = (ml.home || 0) >= (ml.away || 0);
+      o = {
+        meta: new Date(g.date).toLocaleString('en-US', { day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' }).toUpperCase(),
+        away: { name: g.away.name, sub: 'Away', prob: pct(ml.away), logo: g.away.logo },
+        home: { name: g.home.name, sub: 'Home', prob: pct(ml.home), logo: g.home.logo },
+        favAway: !favH, barA: Math.round((ml.away || 0.33) * 100),
+        verdict: v ? v.verdict : 'bet', label: v ? v.label : 'Model pick',
+        odds: v ? pct(v.prob) : '', venue: g.venue || '',
+      };
+      $('liveSub').textContent = d.jornada ? 'MATCHDAY ' + d.jornada : '';
+      vs = g.verdicts || [];
+      dist = { tipo: 'margen', valores: g.margin_dist || [], centro: 4, empate: 'D',
+        etiqueta: 'How the score lands: ' + g.home.name + ' margin (D = draw)' };
+    } else if (cfg.euro && d.game) {
+      /* /api/euro-free trae EXACTAMENTE la forma de /api/mx-free (más
+         league_id / league_name): misma card, misma distribución. */
+      const g = d.game, ml = g.moneyline || {}, v = g.pick || null;
+      const favH = (ml.home || 0) >= (ml.away || 0);
+      o = {
+        meta: new Date(g.date).toLocaleString('en-US', { day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' }).toUpperCase(),
+        away: { name: g.away.name, sub: 'Away', prob: pct(ml.away), logo: g.away.logo },
+        home: { name: g.home.name, sub: 'Home', prob: pct(ml.home), logo: g.home.logo },
+        favAway: !favH, barA: Math.round((ml.away || 0.33) * 100),
+        verdict: v ? v.verdict : 'bet', label: v ? v.label : 'Model pick',
+        odds: v ? pct(v.prob) : '', venue: g.venue || '',
+      };
+      $('liveSub').textContent = ((d.league_name || cfg.nombre) + (d.jornada ? ' · MD' + d.jornada : '')).toUpperCase();
+      vs = g.verdicts || [];
+      /* La NBA usa la forma de euro-free, pero su tercera vista son los
+         props de jugador, como en NFL. El endpoint deja pasar a invitados
+         solo para el juego del pick gratis, que es este. */
+      if (M === 'nba') propsCtx = { url: '/api/nba-props?game=' + encodeURIComponent(g.id) + '&lang=en' };
+      dist = { tipo: 'margen', valores: g.margin_dist || [], centro: M === 'nhl' ? 5 : 4, empate: 'D',
+        etiqueta: 'How the score lands: ' + g.home.name + ' margin (D = draw)' };
+    } else if (M === 'nfl') {
+      const g = (d.games || []).find(x => x.id === d.featured_id);
+      if (g) {
+        /* El servidor puede fijar qué mercado enseña la card (override
+           manual); si no lo manda, se calcula aquí como siempre. */
+        const v = d.featured_pick || mejorVeredicto(g.verdicts);
+        const ml = (g.markets && g.markets.moneyline) || {};
+        const favH = (ml.home || 0) >= (ml.away || 0);
+        o = {
+          meta: new Date(g.date).toLocaleString('en-US', { day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' }).toUpperCase(),
+          away: { name: g.away.name, sub: g.away.city || '', prob: pct(ml.away), logo: g.away.logo },
+          home: { name: g.home.name, sub: g.home.city || '', prob: pct(ml.home), logo: g.home.logo },
+          favAway: !favH, barA: Math.round((ml.away || 0.5) * 100),
+          verdict: v ? v.verdict : 'bet', label: v ? v.label : 'Model pick',
+          odds: v ? pct(v.prob) : '', venue: g.venue || '',
+        };
+        $('liveSub').textContent = (g.preseason ? 'PRESEASON ' : 'WEEK ') + (d.week || '');
+        vs = g.verdicts || [];
+        const mk = g.markets || {};
+        if (mk.total) extra.push(['Expected points', 'model projects ' + mk.total.model_total + ' (line ' + mk.total.line + ')']);
+        dist = { tipo: 'margen', valores: mk.margin_dist || [], centro: 21,
+          etiqueta: 'How the margin lands (' + g.home.abbr + ' positive) across 10,000 futures' };
+        /* Con qué pedirle los props a /api/nfl-props. El endpoint solo
+           se los da a un invitado si es EXACTAMENTE el juego del pick
+           gratis de la semana, que es justo este. */
+        propsCtx = { url: '/api/nfl-props?' + new URLSearchParams({ game: g.id, st: d.seasontype || (g.preseason ? 1 : 2), week: d.week, lang: 'en' }) };
+      }
+    }
+
+    if (!o) {
+      montaCarrusel('<div class="slide"><div class="pk"><div class="pk-meta">No games right now</div>' +
+        '<div class="pk-sel">Check back when the next slate starts.</div></div></div>');
+      return;
+    }
+    /* Tres vistas del MISMO pick gratis, las mismas que vería dentro del
+       modelo: la card, sus mercados con veredicto y —en NFL y NBA— los
+       props de jugador; en el resto, el detalle con momios justos y la
+       distribución. */
+    const tercera = propsCtx ? propsSlideHTML() : detalleHTML(vs, extra, dist);
+    montaCarrusel(cardHTML(o) + veredictosHTML(vs) + tercera);
+    if (propsCtx) cargaProps(propsCtx, detalleInner(vs, extra, dist));
+  } catch (e) {
+    montaCarrusel('<div class="slide"><div class="pk"><div class="pk-meta">Free pick</div>' +
+      '<div class="pk-sel">We couldn\'t load it. See it inside the model.</div></div></div>');
+  }
+}
+cargaPick();
+
+/* ---- sesión (mismo comportamiento que el resto del sitio) ---- */
+let sb = null, _session = null;
+try { sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY); } catch (e) {}
+function pintaSesion() {
+  const b = $('authBtn');
+  b.textContent = _session ? 'Log out' : 'Log in';
+  b.title = _session ? _session.user.email + ' — log out' : 'Log in';
+}
+if (sb) {
+  sb.auth.onAuthStateChange((_e, s) => { _session = s; pintaSesion(); sincronizaOfertas(); });
+  $('authBtn').addEventListener('click', async () => {
+    if (_session) { await sb.auth.signOut(); return; }
+    /* "Entrar" = iniciar sesión, no comprar: el checkout en modo entrar
+       (login por defecto) y de regreso a esta misma página. */
+    location.href = '/en/checkout.html?entrar=1&next=' + encodeURIComponent(location.pathname + location.search);
+  });
+}
+</script>
+<script src="/en/telefono.js"></script>
+<script src="/en/telefono-aviso.js" defer></script>
+<script src="/huella.js" defer></script>
+<script src="/lang.js" defer></script>
+</body>
+</html>
