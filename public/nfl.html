@@ -788,10 +788,13 @@ function playerItems(d) {
   return out;
 }
 
-/* Orden: primero lo que más rebasa su raya; sin raya, lo más probable. */
+/* Orden: los picks del partido (equipo) SIEMPRE arriba de los de
+   jugador, para que no se pierdan cuando cargan los jugadores. Dentro
+   de cada grupo: lo que más rebasa su raya; sin raya, lo más probable. */
 const exc = it => (it.raya != null && it.p != null ? it.p - it.raya : null);
 function sortItems(a) {
   return a.slice().sort((x, y) => {
+    if (!x.player !== !y.player) return x.player ? 1 : -1;
     const ex = exc(x), ey = exc(y);
     if ((ex != null) !== (ey != null)) return ex != null ? -1 : 1;
     return ex != null ? ey - ex : (y.p || 0) - (x.p || 0);
