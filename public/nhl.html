@@ -490,8 +490,21 @@ function metaRow(g) {
 }
 
 const barV = (p, bet, maybe) => (p == null ? null : p >= bet ? 'bet' : p >= maybe ? 'maybe' : 'skip');
-const chipV = v => (v ? '<span class="vchip ' + v + '">' + VCHIP[v] + '</span>' : '');
-function det(l, v, verdict) { return '<div class="det-row"><span class="dl">' + l + '</span><span class="dv"><span>' + v + '</span>' + chipV(verdict) + '</span></div>'; }
+const chipV = v => (v ? '<span class="chip ' + v + '">' + VCHIP[v] + '</span>' : '');
+/* Un renglón de "todos los números", con el formato de la tarjeta. Si el
+   valor empieza con un porcentaje solo, ese es el número grande y su
+   barra; lo demás (separado por " · ") sale como fichas debajo, junto a
+   la ficha PICK / MAYBE / SKIP. */
+function det(l, v, verdict) {
+  const parts = String(v).split(' · ');
+  const m = /^(\d+(?:\.\d+)?)%$/.exec(parts[0]);
+  const facts = chipV(verdict) + (m ? parts.slice(1) : parts).filter(Boolean).map(x => '<i>' + x + '</i>').join('');
+  const foot = facts ? '<div class="dr-f">' + facts + '</div>' : '';
+  if (!m) return '<div class="det-row txt"><div class="dr-t"><span class="dl">' + l + '</span></div>' + foot + '</div>';
+  const p = Math.round(Number(m[1]));
+  return '<div class="det-row ' + (verdict || 'neu') + '"><div class="dr-t"><span class="dl">' + l + '</span><b class="dr-p">' + p + '%</b></div>' +
+    '<div class="pb"><i class="f2" style="width:' + p + '%"></i></div>' + foot + '</div>';
+}
 const DET_NOTE = '<div class="det-note">El ganador, la línea de gol y el total cuentan tiempo extra y penales (quien gana ahí gana por un gol). “60 minutos” es solo el tiempo reglamentario y lleva empate. Donde no hay momio publicado, el veredicto va por la probabilidad del modelo: compáralo con lo que paga tu casa.</div>';
 
 function moreDetails(g) {
@@ -511,7 +524,7 @@ function moreDetails(g) {
   const tth = ttSide(m.team_totals.home), tta = ttSide(m.team_totals.away);
   const fp = m.first_period, p1 = fp.over >= 0.5 ? ['Más', fp.over] : ['Menos', 1 - fp.over];
   const marketRows = mo
-    ? '<div class="det-h">Momios del mercado (' + esc(mo.source || '') + ')</div>' +
+    ? '<div class="det-h">Lo que paga tu casa<span>' + esc(mo.source || '') + '</span></div>' +
       (mo.ml_home != null ? det('Ganador', g.home.abbr + ' ' + am(mo.ml_home) + ' · ' + g.away.abbr + ' ' + am(mo.ml_away)) : '') +
       (mo.pl != null ? det('Línea de gol', g.home.abbr + ' ' + sg(mo.pl) + px(mo.pl_home) + ' · ' + g.away.abbr + ' ' + sg(-mo.pl) + px(mo.pl_away)) : '') +
       (mo.total != null ? det('Total de goles', 'Más de ' + mo.total + px(mo.total_over) + ' · Menos de ' + mo.total + px(mo.total_under)) : '') +
@@ -519,24 +532,24 @@ function moreDetails(g) {
     : '';
   const rows = marketRows +
     '<div class="det-h">Ganador (con tiempo extra y penales)</div>' +
-    det('Ganan ' + esc(g.home.name), pct1(m.moneyline.home) + ' · justo ' + am(fo.ml_home), onRow(vml, g.home.name)) +
-    det('Ganan ' + esc(g.away.name), pct1(m.moneyline.away) + ' · justo ' + am(fo.ml_away), onRow(vml, g.away.name)) +
+    det('Ganan ' + esc(g.home.name), pct1(m.moneyline.home) + ' · precio justo ' + am(fo.ml_home), onRow(vml, g.home.name)) +
+    det('Ganan ' + esc(g.away.name), pct1(m.moneyline.away) + ' · precio justo ' + am(fo.ml_away), onRow(vml, g.away.name)) +
     '<div class="det-h">Línea de gol</div>' +
     det(esc(g.home.name) + ' −1.5 (gana por 2 o más)', pct1(m.puck_line.home_minus), onRow(vpl, g.home.name + ' -1.5')) +
     det(esc(g.home.name) + ' +1.5 (gana, o pierde por 1)', pct1(m.puck_line.home_plus), onRow(vpl, g.home.name + ' +1.5')) +
     det(esc(g.away.name) + ' −1.5 (gana por 2 o más)', pct1(1 - m.puck_line.home_plus), onRow(vpl, g.away.name + ' -1.5')) +
     det(esc(g.away.name) + ' +1.5 (gana, o pierde por 1)', pct1(1 - m.puck_line.home_minus), onRow(vpl, g.away.name + ' +1.5')) +
     '<div class="det-h">Goles</div>' +
-    det('Total: más de ' + m.total.line, pct1(m.total.over) + ' · modelo espera ' + m.total.model_total.toFixed(1), vto ? vto.verdict : null) +
-    det('Goles de ' + esc(g.home.name) + ': ' + tth[0].toLowerCase() + ' de ' + m.team_totals.home.line, pct1(tth[1]) + ' · esperado ' + m.team_totals.home.mean.toFixed(1), lean(tth[1], 0.6)) +
-    det('Goles de ' + esc(g.away.name) + ': ' + tta[0].toLowerCase() + ' de ' + m.team_totals.away.line, pct1(tta[1]) + ' · esperado ' + m.team_totals.away.mean.toFixed(1), lean(tta[1], 0.6)) +
+    det('Total: más de ' + m.total.line, pct1(m.total.over) + ' · el modelo espera ' + m.total.model_total.toFixed(1), vto ? vto.verdict : null) +
+    det('Goles de ' + esc(g.home.name) + ': ' + tth[0].toLowerCase() + ' de ' + m.team_totals.home.line, pct1(tth[1]) + ' · el modelo espera ' + m.team_totals.home.mean.toFixed(1), lean(tth[1], 0.6)) +
+    det('Goles de ' + esc(g.away.name) + ': ' + tta[0].toLowerCase() + ' de ' + m.team_totals.away.line, pct1(tta[1]) + ' · el modelo espera ' + m.team_totals.away.mean.toFixed(1), lean(tta[1], 0.6)) +
     '<div class="det-h">60 minutos (sin tiempo extra)</div>' +
     det('Gana ' + esc(g.home.name), pct1(m.regulation.home), onRow(v60, 'gana ' + g.home.name)) +
     det('Empate (se van a tiempo extra)', pct1(m.regulation.draw), onRow(v60, 'empate')) +
     det('Gana ' + esc(g.away.name), pct1(m.regulation.away), onRow(v60, 'gana ' + g.away.name)) +
     det('Si hay tiempo extra, lo gana ' + esc(g.home.name), pct1(m.overtime.home_win)) +
     '<div class="det-h">1er periodo</div>' +
-    det('Goles en el 1er periodo: ' + p1[0].toLowerCase() + ' de ' + fp.total_line, pct1(p1[1]) + ' · esperado ' + fp.model_total.toFixed(1), lean(p1[1], 0.58)) +
+    det('Goles en el 1er periodo: ' + p1[0].toLowerCase() + ' de ' + fp.total_line, pct1(p1[1]) + ' · el modelo espera ' + fp.model_total.toFixed(1), lean(p1[1], 0.58)) +
     det('Termina el 1er periodo', g.home.abbr + ' arriba ' + pct(fp.home) + ' · empate ' + pct(fp.draw) + ' · ' + g.away.abbr + ' arriba ' + pct(fp.away));
   return '<div class="det-rows">' + rows + DET_NOTE + '</div>' + distChart(m, g);
 }

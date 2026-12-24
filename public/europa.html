@@ -630,8 +630,21 @@ function field(id, key, label, value) {
    probabilidad del modelo contra una barra (la misma idea que usa el
    servidor para los mercados sin momio). */
 const barV = (p, bet, maybe) => (p == null ? null : p >= bet ? 'bet' : p >= maybe ? 'maybe' : 'skip');
-const chipV = v => (v ? '<span class="vchip ' + v + '">' + VCHIP[v] + '</span>' : '');
-function det(l, v, verdict) { return '<div class="det-row"><span class="dl">' + l + '</span><span class="dv"><span>' + v + '</span>' + chipV(verdict) + '</span></div>'; }
+const chipV = v => (v ? '<span class="chip ' + v + '">' + VCHIP[v] + '</span>' : '');
+/* Un renglón de "todos los números", con el formato de la tarjeta. Si el
+   valor empieza con un porcentaje solo, ese es el número grande y su
+   barra; lo demás (separado por " · ") sale como fichas debajo, junto a
+   la ficha PICK / MAYBE / SKIP. */
+function det(l, v, verdict) {
+  const parts = String(v).split(' · ');
+  const m = /^(\d+(?:\.\d+)?)%$/.exec(parts[0]);
+  const facts = chipV(verdict) + (m ? parts.slice(1) : parts).filter(Boolean).map(x => '<i>' + x + '</i>').join('');
+  const foot = facts ? '<div class="dr-f">' + facts + '</div>' : '';
+  if (!m) return '<div class="det-row txt"><div class="dr-t"><span class="dl">' + l + '</span></div>' + foot + '</div>';
+  const p = Math.round(Number(m[1]));
+  return '<div class="det-row ' + (verdict || 'neu') + '"><div class="dr-t"><span class="dl">' + l + '</span><b class="dr-p">' + p + '%</b></div>' +
+    '<div class="pb"><i class="f2" style="width:' + p + '%"></i></div>' + foot + '</div>';
+}
 const DET_NOTE = '<div class="det-note">Donde no hay momio publicado, el veredicto va por la probabilidad del modelo: compáralo con lo que paga tu casa.</div>';
 const ev1x2 = (p, amOdd, mk) => evOf(p, amOdd, mk, EVP.x2);
 
@@ -644,7 +657,7 @@ function moreDetails(g) {
   const sv = k => (g.verdicts || []).find(x => x.market === k) || null;
   const v1 = sv('1x2'), vdc = sv('double_chance'), vt = sv('total'), vb = sv('btts');
   // momio real del mercado + el que calcula el modelo, lado a lado
-  const vs = (mkt, fairAm) => (mkt != null ? 'mercado ' + am(mkt) + ' · ' : '') + 'modelo ' + am(fairAm);
+  const vs = (mkt, fairAm) => (mkt != null ? 'tu casa ' + am(mkt) + ' · ' : '') + 'precio justo ' + am(fairAm);
   /* 1X2: el lado que eligió el servidor lleva su veredicto; los otros
      dos, EV con el momio publicado o barra si no lo hay. */
   const has3 = mo.ml_home != null && mo.ml_draw != null && mo.ml_away != null;
@@ -661,38 +674,46 @@ function moreDetails(g) {
     if (vt && vt.line_txt && vt.line_txt.indexOf(' ' + t.line + ' ') >= 0) return vt.line_txt.charAt(0) === 'O' ? vt.verdict : 'skip';
     return barV(t.over, 1.01, 0.575);
   };
+  /* la línea que eligió el servidor sale del lado que eligió (si fue
+     "Menos", el renglón es el Menos con su veredicto, no un Más en SKIP) */
+  const totRow = t => {
+    const mine = vt && vt.line_txt && vt.line_txt.indexOf(' ' + t.line + ' ') >= 0;
+    if (mine && vt.line_txt.charAt(0) !== 'O') return det('Menos de ' + t.line + ' goles', pct1(1 - t.over), vt.verdict);
+    return det('Más de ' + t.line + ' goles', pct1(t.over), totV(t));
+  };
+  const bNo = vb ? /NO\s*$/i.test(vb.label) : m.btts.no > m.btts.yes;
   const best3 = (h, d, a) => { const arr = [[h, H], [d, 'empate'], [a, A]].sort((x, y) => (y[0] || 0) - (x[0] || 0))[0]; return arr; };
   const ht = best3(m.first_half.home, m.first_half.draw, m.first_half.away);
   const cSide = m.corners.over >= 0.5 ? 'Más' : 'Menos';
   const cP = m.corners.over >= 0.5 ? m.corners.over : 1 - m.corners.over;
   let rows =
-    '<div class="det-h">Resultado (momios: mercado vs modelo)</div>' +
+    '<div class="det-h">Resultado</div>' +
     det('Gana ' + H, pct1(ml.home) + ' · ' + vs(mo.ml_home, fair.home), side1('Gana ' + H, ml.home, mo.ml_home, dv3[0])) +
     det('Empate', pct1(ml.draw) + ' · ' + vs(mo.ml_draw, fair.draw), side1('Empate', ml.draw, mo.ml_draw, dv3[1])) +
     det('Gana ' + A, pct1(ml.away) + ' · ' + vs(mo.ml_away, fair.away), side1('Gana ' + A, ml.away, mo.ml_away, dv3[2])) +
-    det(H + ' o empate (1X)', pct1(m.double_chance.home_draw), dcV(H + ' o empate (1X)', m.double_chance.home_draw)) +
-    det(A + ' o empate (X2)', pct1(m.double_chance.away_draw), dcV(A + ' o empate (X2)', m.double_chance.away_draw)) +
-    det('No hay empate (12)', pct1(m.double_chance.home_away), barV(m.double_chance.home_away, 0.76, 0.70)) +
-    det('Empate no acción: ' + H, pct1(m.dnb.home), barV(m.dnb.home, 0.62, 0.56)) +
+    det(H + ' o empate', pct1(m.double_chance.home_draw), dcV(H + ' o empate (1X)', m.double_chance.home_draw)) +
+    det(A + ' o empate', pct1(m.double_chance.away_draw), dcV(A + ' o empate (X2)', m.double_chance.away_draw)) +
+    det('No hay empate', pct1(m.double_chance.home_away), barV(m.double_chance.home_away, 0.76, 0.70)) +
+    det('Gana ' + H + ' (si empatan, te devuelven)', pct1(m.dnb.home), barV(m.dnb.home, 0.62, 0.56)) +
     (m.asian_handicap && m.asian_handicap.line != null
-      ? det('Hándicap ' + H + ' ' + (m.asian_handicap.line > 0 ? '+' : '') + m.asian_handicap.line, pct1(m.asian_handicap.home_cover) + ' cubre', barV(m.asian_handicap.home_cover, 0.58, 0.54))
+      ? det('Hándicap ' + H + ' ' + (m.asian_handicap.line > 0 ? '+' : '') + m.asian_handicap.line, pct1(m.asian_handicap.home_cover), barV(m.asian_handicap.home_cover, 0.58, 0.54))
       : '') +
     '<div class="det-h">Goles</div>' +
     (mo.total_line != null
-      ? det('Total del mercado O/U ' + mo.total_line, 'Más ' + am(mo.total_over) + ' · Menos ' + am(mo.total_under) + (vt ? ' · modelo: ' + esc(vt.label) : ''), vt ? vt.verdict : null)
+      ? det('Lo que paga tu casa por ' + mo.total_line + ' goles', 'Más ' + am(mo.total_over) + ' · Menos ' + am(mo.total_under))
       : '') +
-    m.totals.map(t => det('Más de ' + t.line + ' goles', pct1(t.over), totV(t))).join('') +
-    det('Ambos anotan', 'Sí ' + pct1(m.btts.yes) + ' · No ' + pct1(m.btts.no) + (vb ? ' · modelo: ' + (vb.label.indexOf('SÍ') >= 0 ? 'sí' : 'no') : ''), vb ? vb.verdict : barV(Math.max(m.btts.yes, m.btts.no), 0.555, 0.535)) +
-    det('Anota ' + H, 'esperado ' + m.team_totals.home.mean + ' goles · anota ' + pct1(m.team_totals.home.over_05) + ' · 2+ ' + pct1(m.team_totals.home.over_15), barV(m.team_totals.home.over_05, 0.82, 0.75)) +
-    det('Anota ' + A, 'esperado ' + m.team_totals.away.mean + ' goles · anota ' + pct1(m.team_totals.away.over_05) + ' · 2+ ' + pct1(m.team_totals.away.over_15), barV(m.team_totals.away.over_05, 0.82, 0.75)) +
+    m.totals.map(totRow).join('') +
+    det('Ambos anotan: ' + (bNo ? 'no' : 'sí'), pct1(bNo ? m.btts.no : m.btts.yes), vb ? vb.verdict : barV(Math.max(m.btts.yes, m.btts.no), 0.555, 0.535)) +
+    det('Anota ' + H, pct1(m.team_totals.home.over_05) + ' · el modelo espera ' + m.team_totals.home.mean + ' goles · 2 o más: ' + pct1(m.team_totals.home.over_15), barV(m.team_totals.home.over_05, 0.82, 0.75)) +
+    det('Anota ' + A, pct1(m.team_totals.away.over_05) + ' · el modelo espera ' + m.team_totals.away.mean + ' goles · 2 o más: ' + pct1(m.team_totals.away.over_15), barV(m.team_totals.away.over_05, 0.82, 0.75)) +
     det('Portería en cero ' + H, pct1(m.clean_sheet.home), barV(m.clean_sheet.home, 0.58, 0.52)) +
     det('Portería en cero ' + A, pct1(m.clean_sheet.away), barV(m.clean_sheet.away, 0.58, 0.52)) +
     '<div class="det-h">1ª mitad</div>' +
-    det('Al descanso: ' + H + ' / empate / ' + A, pct1(m.first_half.home) + ' / ' + pct1(m.first_half.draw) + ' / ' + pct1(m.first_half.away) + ' · modelo: ' + esc(ht[1]), barV(ht[0], 0.55, 0.48)) +
-    det('Gol antes del descanso (O 0.5)', pct1(m.first_half.over_05), barV(m.first_half.over_05, 0.80, 0.72)) +
+    det(ht[1] === 'empate' ? 'Empate al descanso' : ht[1] + ' gana al descanso', pct1(ht[0]) + ' · ' + esc(g.home.abbr) + ' ' + pct1(m.first_half.home) + ' · empate ' + pct1(m.first_half.draw) + ' · ' + esc(g.away.abbr) + ' ' + pct1(m.first_half.away), barV(ht[0], 0.55, 0.48)) +
+    det('Gol antes del descanso', pct1(m.first_half.over_05), barV(m.first_half.over_05, 0.80, 0.72)) +
     det('1ª mitad: más de 1.5 goles', pct1(m.first_half.over_15), barV(m.first_half.over_15, 0.60, 0.55)) +
     '<div class="det-h">Córneres</div>' +
-    det('Total de córneres O/U ' + m.corners.line, 'Más ' + pct1(m.corners.over) + ' · modelo espera ' + m.corners.model_total + ' · modelo: ' + cSide, barV(cP, 0.60, 0.55));
+    det('Córneres: ' + (cSide === 'Más' ? 'más' : 'menos') + ' de ' + m.corners.line, pct1(cP) + ' · el modelo espera ' + m.corners.model_total, barV(cP, 0.60, 0.55));
 
   const scores = (m.exact_scores || []).map(e =>
     '<div class="score-cell"><b>' + esc(e.score) + '</b><span>' + pct1(e.p) + '</span></div>'

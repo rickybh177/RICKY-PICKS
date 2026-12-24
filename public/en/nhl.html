@@ -491,8 +491,21 @@ function metaRow(g) {
 }
 
 const barV = (p, bet, maybe) => (p == null ? null : p >= bet ? 'bet' : p >= maybe ? 'maybe' : 'skip');
-const chipV = v => (v ? '<span class="vchip ' + v + '">' + VCHIP[v] + '</span>' : '');
-function det(l, v, verdict) { return '<div class="det-row"><span class="dl">' + l + '</span><span class="dv"><span>' + v + '</span>' + chipV(verdict) + '</span></div>'; }
+const chipV = v => (v ? '<span class="chip ' + v + '">' + VCHIP[v] + '</span>' : '');
+/* Un renglón de "todos los números", con el formato de la tarjeta. Si el
+   valor empieza con un porcentaje solo, ese es el número grande y su
+   barra; lo demás (separado por " · ") sale como fichas debajo, junto a
+   la ficha PICK / MAYBE / SKIP. */
+function det(l, v, verdict) {
+  const parts = String(v).split(' · ');
+  const m = /^(\d+(?:\.\d+)?)%$/.exec(parts[0]);
+  const facts = chipV(verdict) + (m ? parts.slice(1) : parts).filter(Boolean).map(x => '<i>' + x + '</i>').join('');
+  const foot = facts ? '<div class="dr-f">' + facts + '</div>' : '';
+  if (!m) return '<div class="det-row txt"><div class="dr-t"><span class="dl">' + l + '</span></div>' + foot + '</div>';
+  const p = Math.round(Number(m[1]));
+  return '<div class="det-row ' + (verdict || 'neu') + '"><div class="dr-t"><span class="dl">' + l + '</span><b class="dr-p">' + p + '%</b></div>' +
+    '<div class="pb"><i class="f2" style="width:' + p + '%"></i></div>' + foot + '</div>';
+}
 const DET_NOTE = '<div class="det-note">Moneyline, puck line and total all count overtime and the shootout (whoever wins there wins by one goal). “Regulation” is the 60-minute line only, and the draw is in play. Where no odds are posted, the verdict runs on the model\'s probability: compare it with what your book is paying.</div>';
 
 function moreDetails(g) {
@@ -514,7 +527,7 @@ function moreDetails(g) {
   const tth = ttSide(m.team_totals.home), tta = ttSide(m.team_totals.away);
   const fp = m.first_period, p1 = fp.over >= 0.5 ? ['Over', fp.over] : ['Under', 1 - fp.over];
   const marketRows = mo
-    ? '<div class="det-h">Market odds (' + esc(mo.source || '') + ')</div>' +
+    ? '<div class="det-h">What your book pays<span>' + esc(mo.source || '') + '</span></div>' +
       (mo.ml_home != null ? det('Moneyline', g.home.abbr + ' ' + am(mo.ml_home) + ' · ' + g.away.abbr + ' ' + am(mo.ml_away)) : '') +
       (mo.pl != null ? det('Puck line', g.home.abbr + ' ' + sg(mo.pl) + px(mo.pl_home) + ' · ' + g.away.abbr + ' ' + sg(-mo.pl) + px(mo.pl_away)) : '') +
       (mo.total != null ? det('Total', 'Over ' + mo.total + px(mo.total_over) + ' · Under ' + mo.total + px(mo.total_under)) : '') +
@@ -522,24 +535,24 @@ function moreDetails(g) {
     : '';
   const rows = marketRows +
     '<div class="det-h">Moneyline (overtime and shootout included)</div>' +
-    det(esc(g.home.name) + ' to win', pct1(m.moneyline.home) + ' · fair ' + am(fo.ml_home), onRow(vml, g.home.name)) +
-    det(esc(g.away.name) + ' to win', pct1(m.moneyline.away) + ' · fair ' + am(fo.ml_away), onRow(vml, g.away.name)) +
+    det(esc(g.home.name) + ' to win', pct1(m.moneyline.home) + ' · fair price ' + am(fo.ml_home), onRow(vml, g.home.name)) +
+    det(esc(g.away.name) + ' to win', pct1(m.moneyline.away) + ' · fair price ' + am(fo.ml_away), onRow(vml, g.away.name)) +
     '<div class="det-h">Puck line</div>' +
     det(esc(g.home.name) + ' −1.5 (win by 2 or more)', pct1(m.puck_line.home_minus), onRow(vpl, g.home.name + ' -1.5')) +
     det(esc(g.home.name) + ' +1.5 (win, or lose by 1)', pct1(m.puck_line.home_plus), onRow(vpl, g.home.name + ' +1.5')) +
     det(esc(g.away.name) + ' −1.5 (win by 2 or more)', pct1(1 - m.puck_line.home_plus), onRow(vpl, g.away.name + ' -1.5')) +
     det(esc(g.away.name) + ' +1.5 (win, or lose by 1)', pct1(1 - m.puck_line.home_minus), onRow(vpl, g.away.name + ' +1.5')) +
     '<div class="det-h">Goals</div>' +
-    det('Total: over ' + m.total.line, pct1(m.total.over) + ' · model expects ' + m.total.model_total.toFixed(1), vto ? vto.verdict : null) +
-    det(esc(g.home.name) + ' team total: ' + tth[0].toLowerCase() + ' ' + m.team_totals.home.line, pct1(tth[1]) + ' · expected ' + m.team_totals.home.mean.toFixed(1), lean(tth[1], 0.6)) +
-    det(esc(g.away.name) + ' team total: ' + tta[0].toLowerCase() + ' ' + m.team_totals.away.line, pct1(tta[1]) + ' · expected ' + m.team_totals.away.mean.toFixed(1), lean(tta[1], 0.6)) +
+    det('Total: over ' + m.total.line, pct1(m.total.over) + ' · the model expects ' + m.total.model_total.toFixed(1), vto ? vto.verdict : null) +
+    det(esc(g.home.name) + ' team total: ' + tth[0].toLowerCase() + ' ' + m.team_totals.home.line, pct1(tth[1]) + ' · the model expects ' + m.team_totals.home.mean.toFixed(1), lean(tth[1], 0.6)) +
+    det(esc(g.away.name) + ' team total: ' + tta[0].toLowerCase() + ' ' + m.team_totals.away.line, pct1(tta[1]) + ' · the model expects ' + m.team_totals.away.mean.toFixed(1), lean(tta[1], 0.6)) +
     '<div class="det-h">Regulation — 60 minutes (no overtime)</div>' +
     det(esc(g.home.name) + ' in regulation', pct1(m.regulation.home), on60('home')) +
     det('Draw (goes to overtime)', pct1(m.regulation.draw), on60('draw')) +
     det(esc(g.away.name) + ' in regulation', pct1(m.regulation.away), on60('away')) +
     det('If it goes to overtime, ' + esc(g.home.name) + ' win', pct1(m.overtime.home_win)) +
     '<div class="det-h">1st period</div>' +
-    det('1st-period goals: ' + p1[0].toLowerCase() + ' ' + fp.total_line, pct1(p1[1]) + ' · expected ' + fp.model_total.toFixed(1), lean(p1[1], 0.58)) +
+    det('1st-period goals: ' + p1[0].toLowerCase() + ' ' + fp.total_line, pct1(p1[1]) + ' · the model expects ' + fp.model_total.toFixed(1), lean(p1[1], 0.58)) +
     det('After the 1st period', g.home.abbr + ' ahead ' + pct(fp.home) + ' · tied ' + pct(fp.draw) + ' · ' + g.away.abbr + ' ahead ' + pct(fp.away));
   return '<div class="det-rows">' + rows + DET_NOTE + '</div>' + distChart(m, g);
 }

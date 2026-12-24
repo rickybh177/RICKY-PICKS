@@ -184,3 +184,32 @@ details.skips.neu .skips-h { border-top-color: var(--line); }
   .tm.sm .tm-nm { font-size: 0.84rem; white-space: normal; line-height: 1.15; text-wrap: balance; }
   .tm.sm.r .tm-nm { text-align: right; }
 }
+
+/* "Todos los números" (debajo de los jugadores), con el formato de la
+   tarjeta: título y porcentaje grandes, barra, y los datos en fichas. */
+.full .analysis-box { border: 0; background: #f4f6fa; border-radius: 16px; padding: 16px; font-size: 0.9rem; font-weight: 450; line-height: 1.55; color: #33405a; }
+.full .analysis-box .a-lbl { font-family: inherit; font-size: 1.02rem; font-weight: 800; letter-spacing: -0.01em; text-transform: none; color: #0b1e3f; margin-bottom: 6px; }
+.full .det-rows { border: 0; border-radius: 0; background: none; overflow: visible; margin-top: 0; }
+.full .det-h { font-family: inherit; font-size: 1.02rem; font-weight: 800; letter-spacing: -0.01em; text-transform: none; color: #0b1e3f; padding: 22px 0 2px; display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 8px; }
+.full .det-h:first-child { padding-top: 0; }
+.full .det-h span { font-size: 0.76rem; font-weight: 500; letter-spacing: 0; color: var(--muted); }
+.full .det-row { display: block; padding: 12px 0; border-bottom: 1px solid var(--line); font-size: inherit; }
+.full .det-row .dr-t { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+.full .det-row .dl { font-size: 0.94rem; font-weight: 700; letter-spacing: -0.01em; color: var(--text); }
+.full .det-row .dr-p { font-family: 'JetBrains Mono', monospace; font-size: 0.94rem; font-weight: 700; font-variant-numeric: tabular-nums; flex-shrink: 0; }
+.full .det-row .pb { margin-top: 7px; height: 10px; }
+.full .det-row .dr-f { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 8px; }
+.full .det-row .dr-f i { font-style: normal; font-size: 0.78rem; font-weight: 600; color: #475066; background: #f1f4f8; border-radius: 999px; padding: 4px 10px; font-variant-numeric: tabular-nums; }
+.full .det-row .dr-f .chip { font-size: 0.6rem; padding: 4px 9px; }
+.full .det-row.bet .dr-p { color: #166534; }
+.full .det-row.maybe .dr-p { color: #a16207; } .full .det-row.maybe .pb .f2 { background: #e5a50a; }
+.full .det-row.skip .dr-p { color: #b91c1c; } .full .det-row.skip .pb .f2 { background: #f3a5a5; }
+.full .det-row.skip .dl, .full .det-row.neu .dl { color: #475066; }
+.full .det-row.neu .dr-p { color: var(--muted); } .full .det-row.neu .pb .f2 { background: #c3cad6; }
+.full .det-note { border-top: 0; padding: 12px 0 0; font-size: 0.78rem; line-height: 1.45; color: var(--muted); }
+.full .scores-grid { padding: 10px 0 4px; }
+.full .score-cell { background: #f4f6fa; border: 0; border-radius: 12px; padding: 10px 4px; }
+.full .score-cell b { font-family: inherit; font-size: 1rem; font-weight: 800; letter-spacing: -0.01em; }
+.full .score-cell span { font-family: 'JetBrains Mono', monospace; font-size: 0.72rem; font-weight: 600; color: var(--muted); }
+.full .dist-lbl { font-family: inherit; font-size: 0.8rem; font-weight: 600; letter-spacing: 0; text-transform: none; color: var(--muted); }
+.full .uodds-toggle { font-family: inherit; font-size: 0.88rem; font-weight: 700; letter-spacing: 0; text-transform: none; border-style: solid; border-radius: 14px; padding: 13px 14px; text-align: center; }

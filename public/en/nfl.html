@@ -383,6 +383,35 @@ src="https://www.facebook.com/tr?id=1031713479672830&ev=PageView&noscript=1"
     .hero h2 { font-size: 1.7rem; }
   }
   @media (prefers-reduced-motion: reduce) { details.skips summary svg, .allbtn { transition: none; } }
+
+  /* "Todos los números" (debajo de los jugadores), con el formato de la
+     tarjeta: título y porcentaje grandes, barra, y los datos en fichas. */
+  .full .analysis-box { border: 0; background: #f4f6fa; border-radius: 16px; padding: 16px; font-size: 0.9rem; font-weight: 450; line-height: 1.55; color: #33405a; }
+  .full .analysis-box .a-lbl { font-family: inherit; font-size: 1.02rem; font-weight: 800; letter-spacing: -0.01em; text-transform: none; color: #0b1e3f; margin-bottom: 6px; }
+  .full .det-rows { border: 0; border-radius: 0; background: none; overflow: visible; margin-top: 0; }
+  .full .det-h { font-family: inherit; font-size: 1.02rem; font-weight: 800; letter-spacing: -0.01em; text-transform: none; color: #0b1e3f; padding: 22px 0 2px; display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 8px; }
+  .full .det-h:first-child { padding-top: 0; }
+  .full .det-h span { font-size: 0.76rem; font-weight: 500; letter-spacing: 0; color: var(--muted); }
+  .full .det-row { display: block; padding: 12px 0; border-bottom: 1px solid var(--line); font-size: inherit; }
+  .full .det-row .dr-t { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+  .full .det-row .dl { font-size: 0.94rem; font-weight: 700; letter-spacing: -0.01em; color: var(--text); }
+  .full .det-row .dr-p { font-family: 'JetBrains Mono', monospace; font-size: 0.94rem; font-weight: 700; font-variant-numeric: tabular-nums; flex-shrink: 0; }
+  .full .det-row .pb { margin-top: 7px; height: 10px; }
+  .full .det-row .dr-f { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 8px; }
+  .full .det-row .dr-f i { font-style: normal; font-size: 0.78rem; font-weight: 600; color: #475066; background: #f1f4f8; border-radius: 999px; padding: 4px 10px; font-variant-numeric: tabular-nums; }
+  .full .det-row .dr-f .chip { font-size: 0.6rem; padding: 4px 9px; }
+  .full .det-row.bet .dr-p { color: #166534; }
+  .full .det-row.maybe .dr-p { color: #a16207; } .full .det-row.maybe .pb .f2 { background: #e5a50a; }
+  .full .det-row.skip .dr-p { color: #b91c1c; } .full .det-row.skip .pb .f2 { background: #f3a5a5; }
+  .full .det-row.skip .dl, .full .det-row.neu .dl { color: #475066; }
+  .full .det-row.neu .dr-p { color: var(--muted); } .full .det-row.neu .pb .f2 { background: #c3cad6; }
+  .full .det-note { border-top: 0; padding: 12px 0 0; font-size: 0.78rem; line-height: 1.45; color: var(--muted); }
+  .full .scores-grid { padding: 10px 0 4px; }
+  .full .score-cell { background: #f4f6fa; border: 0; border-radius: 12px; padding: 10px 4px; }
+  .full .score-cell b { font-family: inherit; font-size: 1rem; font-weight: 800; letter-spacing: -0.01em; }
+  .full .score-cell span { font-family: 'JetBrains Mono', monospace; font-size: 0.72rem; font-weight: 600; color: var(--muted); }
+  .full .dist-lbl { font-family: inherit; font-size: 0.8rem; font-weight: 600; letter-spacing: 0; text-transform: none; color: var(--muted); }
+  .full .uodds-toggle { font-family: inherit; font-size: 0.88rem; font-weight: 700; letter-spacing: 0; text-transform: none; border-style: solid; border-radius: 14px; padding: 13px 14px; text-align: center; }
 </style>
 <script src="/en/barras.js"></script>
 <script src="/en/props-valor.js"></script>
@@ -954,31 +983,35 @@ function moreDetails(g) {
   /* ML: el lado que eligió el servidor lleva su veredicto; el otro, por
      probabilidad con tope MAYBE (no es el de mejor valor). */
   const mlV = (team, p) => (vml && vml.label.indexOf(team) >= 0) ? vml.verdict : barV(p, 1.01, 0.60);
-  const ttV = tt => { const p = tt.over >= 0.5 ? tt.over : 1 - tt.over; return [barV(p, 0.60, 0.55), tt.over >= 0.5 ? 'Over' : 'Under']; };
-  const tth = ttV(m.team_totals.home), tta = ttV(m.team_totals.away);
-  const h1p = m.first_half.home_win >= 0.5 ? m.first_half.home_win : 1 - m.first_half.home_win;
-  const h1side = m.first_half.home_win >= 0.5 ? g.home.name : g.away.name;
-  const h1t = m.first_half.over >= 0.5 ? ['Over', m.first_half.over] : ['Under', 1 - m.first_half.over];
+  /* Cada renglón habla del lado que prefiere el modelo y abre con su
+     probabilidad: det() la vuelve el número grande y la barra. */
+  const sgn = v => (v > 0 ? '+' : '') + v;
+  const isUnder = (v, over) => (v && /\b(under|menos)\b/i.test(v.label)) ? true : (v && /\b(over|m[aá]s)\b/i.test(v.label)) ? false : over < 0.5;
+  const ou = (under, line) => (under ? 'under' : 'over') + ' ' + line;
+  const spAway = vsp && vsp.label.indexOf(g.away.name) >= 0 ? true : vsp && vsp.label.indexOf(g.home.name) >= 0 ? false : m.spread.home_cover < 0.5;
+  const spP = spAway ? 1 - m.spread.home_cover : m.spread.home_cover;
+  const toU = isUnder(vto, m.total.over), toP = toU ? 1 - m.total.over : m.total.over;
+  const ttS = t => { const u = t.over < 0.5, p = u ? 1 - t.over : t.over; return { u, p, v: barV(p, 0.60, 0.55) }; };
+  const tth = ttS(m.team_totals.home), tta = ttS(m.team_totals.away);
+  const h1Home = m.first_half.home_win >= 0.5, h1p = h1Home ? m.first_half.home_win : 1 - m.first_half.home_win;
+  const h1side = h1Home ? g.home.name : g.away.name;
+  const h1U = isUnder(vh1, m.first_half.over), h1tp = h1U ? 1 - m.first_half.over : m.first_half.over;
   const marketRows = mo
-    ? '<div class="det-h">Market odds (' + esc(mo.source || '') + ')</div>' +
-      (mo.spread != null
-        ? det('Spread', g.home.abbr + ' ' + (mo.spread > 0 ? '+' : '') + mo.spread + px(mo.spread_home) +
-            ' · ' + g.away.abbr + ' ' + (-mo.spread > 0 ? '+' : '') + (-mo.spread) + px(mo.spread_away)) : '') +
-      (mo.total != null
-        ? det('Total', 'O ' + mo.total + px(mo.total_over) + ' · U ' + mo.total + px(mo.total_under)) : '') +
+    ? '<div class="det-h">What your book pays<span>' + esc(mo.source || '') + '</span></div>' +
+      (mo.spread != null ? det('Spread', g.home.abbr + ' ' + sgn(mo.spread) + px(mo.spread_home) + ' · ' + g.away.abbr + ' ' + sgn(-mo.spread) + px(mo.spread_away)) : '') +
+      (mo.total != null ? det('Total points', 'Over ' + mo.total + px(mo.total_over) + ' · Under ' + mo.total + px(mo.total_under)) : '') +
       (mo.ml_home != null ? det('Moneyline', g.home.abbr + ' ' + am(mo.ml_home) + ' · ' + g.away.abbr + ' ' + am(mo.ml_away)) : '')
     : '';
-  const rows =
-    marketRows +
-    '<div class="det-h">Team markets (model)</div>' +
-    det(g.home.name + ' to win (ML)', pct1(m.moneyline.home) + ' · fair ' + am(fo.ml_home), mlV(g.home.name, m.moneyline.home)) +
-    det(g.away.name + ' to win (ML)', pct1(m.moneyline.away) + ' · fair ' + am(fo.ml_away), mlV(g.away.name, m.moneyline.away)) +
-    det('Spread ' + g.home.abbr + ' ' + (m.spread.line > 0 ? '+' : '') + m.spread.line, pct1(m.spread.home_cover) + ' to cover · fair line ' + (m.spread.fair_line > 0 ? '+' : '') + m.spread.fair_line + (vsp ? ' · model: ' + esc(vsp.label) : ''), vsp ? vsp.verdict : null) +
-    det('Total O/U ' + m.total.line, 'Over ' + pct1(m.total.over) + ' · model projects ' + m.total.model_total + (vto ? ' · model: ' + esc(vto.label) : ''), vto ? vto.verdict : null) +
-    det(g.home.name + ' team total (O/U ' + m.team_totals.home.line + ')', 'Over ' + pct1(m.team_totals.home.over) + ' · projected ' + m.team_totals.home.mean + ' · model: ' + tth[1], tth[0]) +
-    det(g.away.name + ' team total (O/U ' + m.team_totals.away.line + ')', 'Over ' + pct1(m.team_totals.away.over) + ' · projected ' + m.team_totals.away.mean + ' · model: ' + tta[1], tta[0]) +
-    det('1st half: ' + g.home.name + ' to win', pct1(m.first_half.home_win) + ' · model: ' + esc(h1side), barV(h1p, 0.62, 0.56)) +
-    det('1st half: total O/U ' + m.first_half.total_line, 'Over ' + pct1(m.first_half.over) + ' · projected ' + m.first_half.model_total + ' · model: ' + h1t[0], vh1 ? vh1.verdict : barV(h1t[1], 0.58, 0.54));
+  const rows = marketRows +
+    '<div class="det-h">What the model says</div>' +
+    det(g.home.name + ' to win', pct1(m.moneyline.home) + ' · fair price ' + am(fo.ml_home), mlV(g.home.name, m.moneyline.home)) +
+    det(g.away.name + ' to win', pct1(m.moneyline.away) + ' · fair price ' + am(fo.ml_away), mlV(g.away.name, m.moneyline.away)) +
+    det((spAway ? g.away.name : g.home.name) + ' ' + sgn(spAway ? -m.spread.line : m.spread.line), pct1(spP) + ' · fair line ' + sgn(spAway ? -m.spread.fair_line : m.spread.fair_line), vsp ? vsp.verdict : null) +
+    det('Total: ' + ou(toU, m.total.line) + ' points', pct1(toP) + ' · the model expects ' + m.total.model_total, vto ? vto.verdict : null) +
+    det(g.home.name + ' points: ' + ou(tth.u, m.team_totals.home.line), pct1(tth.p) + ' · the model expects ' + m.team_totals.home.mean, tth.v) +
+    det(g.away.name + ' points: ' + ou(tta.u, m.team_totals.away.line), pct1(tta.p) + ' · the model expects ' + m.team_totals.away.mean, tta.v) +
+    det('1st half: ' + h1side + ' to win', pct1(h1p), barV(h1p, 0.62, 0.56)) +
+    det('1st half: ' + ou(h1U, m.first_half.total_line) + ' points', pct1(h1tp) + ' · the model expects ' + m.first_half.model_total, vh1 ? vh1.verdict : barV(h1tp, 0.58, 0.54));
   return '<div class="det-rows">' + rows + DET_NOTE + '</div>' + distChart(m, g);
 }
 /* Veredicto en cada fila de la tabla completa. Donde el servidor ya
@@ -986,8 +1019,21 @@ function moreDetails(g) {
    probabilidad del modelo contra una barra (la misma idea que usa el
    servidor para los mercados sin momio). */
 const barV = (p, bet, maybe) => (p == null ? null : p >= bet ? 'bet' : p >= maybe ? 'maybe' : 'skip');
-const chipV = v => (v ? '<span class="vchip ' + v + '">' + VCHIP[v] + '</span>' : '');
-function det(l, v, verdict) { return '<div class="det-row"><span class="dl">' + l + '</span><span class="dv"><span>' + v + '</span>' + chipV(verdict) + '</span></div>'; }
+const chipV = v => (v ? '<span class="chip ' + v + '">' + VCHIP[v] + '</span>' : '');
+/* Un renglón de "todos los números", con el formato de la tarjeta. Si el
+   valor empieza con un porcentaje solo, ese es el número grande y su
+   barra; lo demás (separado por " · ") sale como fichas debajo, junto a
+   la ficha PICK / MAYBE / SKIP. */
+function det(l, v, verdict) {
+  const parts = String(v).split(' · ');
+  const m = /^(\d+(?:\.\d+)?)%$/.exec(parts[0]);
+  const facts = chipV(verdict) + (m ? parts.slice(1) : parts).filter(Boolean).map(x => '<i>' + x + '</i>').join('');
+  const foot = facts ? '<div class="dr-f">' + facts + '</div>' : '';
+  if (!m) return '<div class="det-row txt"><div class="dr-t"><span class="dl">' + l + '</span></div>' + foot + '</div>';
+  const p = Math.round(Number(m[1]));
+  return '<div class="det-row ' + (verdict || 'neu') + '"><div class="dr-t"><span class="dl">' + l + '</span><b class="dr-p">' + p + '%</b></div>' +
+    '<div class="pb"><i class="f2" style="width:' + p + '%"></i></div>' + foot + '</div>';
+}
 const DET_NOTE = '<div class="det-note">Where no odds are posted, the verdict runs on the model\'s probability: compare it with what your book is paying.</div>';
 
 /* ---- picks de jugador: bajo demanda (cuestan momios), por juego ----
