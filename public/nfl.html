@@ -640,7 +640,7 @@ const T = {
   loadingP: 'Cargando picks de jugadores…', noConn: 'Sin conexión.', propsErr: 'No se pudieron calcular los picks de jugadores.',
   propsLock: 'Los picks de jugadores de este partido están en tu plan.', noPlayers: 'Sin jugadores con historial suficiente.',
   td: 'Anota touchdown', q: 'Questionable', newTeam: 'Nuevo equipo', analysis: 'Qué ve el modelo',
-  lockT: 'Los picks de este partido están en tu plan', unlock: 'Desbloquear la semana',
+  lockT: 'Los picks de este partido están en tu plan', unlock: 'Desbloquear NFL',
   price: (p, d) => {
     if (d && d.moneda === 'USD' && p.price_usd != null) return { largo: '$' + p.price_usd + ' USD al mes', corto: '$' + p.price_usd + ' USD/mes' };
     if (p.price == null) return null;
