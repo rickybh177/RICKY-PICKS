@@ -44,7 +44,7 @@ src="https://www.facebook.com/tr?id=1031713479672830&ev=PageView&noscript=1"
     --text: #14181e; --muted: #667084; --faint: #8a93a3;
     --blue: #2f7bff; --blue-deep: #1d4ed8; --blue-tint: rgba(47,123,255,0.08);
     --bet: #16a34a; --bet-bg: rgba(22,163,74,0.1);
-    --maybe: #2f7bff; --maybe-bg: rgba(47,123,255,0.08);
+    --maybe: #a16207; --maybe-bg: rgba(250,204,21,0.2);
     --skip: #dc2626; --skip-bg: rgba(220,38,38,0.08);
     --beta: #7c3aed; --beta-bg: rgba(124,58,237,0.09);
   }
@@ -108,7 +108,7 @@ src="https://www.facebook.com/tr?id=1031713479672830&ev=PageView&noscript=1"
   .vrow .vl small { display: block; font-family: 'JetBrains Mono', monospace; font-size: 0.62rem; font-weight: 500; color: var(--faint); margin-top: 2px; }
   .vchip { font-family: 'JetBrains Mono', monospace; font-size: 0.6rem; font-weight: 700; letter-spacing: 0.1em; padding: 5px 11px; border-radius: 6px; white-space: nowrap; }
   .vchip.bet { background: var(--bet-bg); color: var(--bet); border: 1px solid rgba(22,163,74,0.3); }
-  .vchip.maybe { background: var(--maybe-bg); color: var(--maybe); border: 1px solid rgba(47,123,255,0.3); }
+  .vchip.maybe { background: var(--maybe-bg); color: var(--maybe); border: 1px solid rgba(202,138,4,0.45); }
   .vchip.skip { background: var(--skip-bg); color: var(--skip); border: 1px solid rgba(220,38,38,0.25); }
   .vrow.skip .vl { color: var(--faint); font-weight: 500; }
   .vchip.lectura { background: var(--g2); color: var(--muted); border: 1px solid var(--line-2); }
@@ -269,7 +269,9 @@ src="https://www.facebook.com/tr?id=1031713479672830&ev=PageView&noscript=1"
      otro lado. */
   .logo .tip { color: var(--blue); }
 </style>
+<link rel="stylesheet" href="/tarjeta.css">
 <script src="/en/barras.js"></script>
+<script src="/tarjeta.js"></script>
 <script src="/en/props-valor.js"></script>
 <link rel="icon" type="image/png" href="/img/favicon.png">
 <link rel="apple-touch-icon" href="/img/icono-180.png">
@@ -348,9 +350,9 @@ src="https://www.facebook.com/tr?id=1031713479672830&ev=PageView&noscript=1"
 
 <div class="plans-banner" id="plansBanner">
   <div class="wrap">
-    <div class="txt">Here for the free pick… or the full slate?<small>NBA only for $19.99 a month, any three models for $34.99, or all of them for $49.99. USD. Cancel anytime.</small></div>
+    <div class="txt">Here for the free pick or the full slate?<small>One model, any three, or all of them. Cancel anytime.</small></div>
     <div class="acts">
-      <a class="day" href="/en/checkout.html?plan=nba_mensual">NBA only $19.99/mo</a>
+      <a class="day" href="/en/checkout.html?plan=nba_mensual">NBA only<span data-precio="corto"></span></a>
       <a class="founder" href="/en/producto.html?m=nba">See plans</a>
     </div>
   </div>
@@ -493,27 +495,26 @@ function renderBoard(bd) {
      de inicio, agrupado por día. */
   const featured = games.find(g => g.id === bd.featured_id) || null;
   const rest = games.filter(g => g !== featured).sort((a, b) => new Date(a.date) - new Date(b.date));
-  let html = '', lastDay = null, i = 0;
+  Tarjeta.reset();
+  const nLocked = games.filter(g => g.locked).length, anyOpen = nLocked < games.length;
+  let html = anyOpen ? Tarjeta.legend() : '', lastDay = null, i = 0, headed = false;
+  /* antes del primer candado: el título de lo que se abre con el plan */
+  const lockHead = g => { if (g.locked && !headed) { headed = true; html += Tarjeta.moreHead(nLocked, anyOpen); } };
   if (featured) {
+    lockHead(featured);
     html += '<div class="day-h">Free pick · ' + dayLabel(featured.day_mx) + '</div>';
-    html += featured.locked ? lockedCard(featured, i) : gameCard(featured, i, guest);
+    /* el encabezado ya dice que es el pick gratis: la tarjeta no repite la etiqueta */
+    html += featured.locked ? Tarjeta.locked(featured, i) : Tarjeta.card(featured, i, { isFree: guest, flag: false });
     i++;
   }
   for (const g of rest) {
+    lockHead(g);
     if (g.day_mx !== lastDay) { html += '<div class="day-h">' + dayLabel(g.day_mx) + '</div>'; lastDay = g.day_mx; }
-    html += g.locked ? lockedCard(g, i) : gameCard(g, i, false);
+    html += g.locked ? Tarjeta.locked(g, i) : Tarjeta.card(g, i);
     i++;
   }
   $('games').innerHTML = html;
-}
-
-function lockedCard(g, i) {
-  const fake = ['Spread', 'Total', 'Moneyline', 'Player props']
-    .map(l => '<div class="vrow"><span class="vl">' + l + '</span><span class="vchip maybe">····</span></div>').join('');
-  return '<div class="card" style="--i:' + i + '">' + metaRow(g) + teamRows(g) +
-    '<div class="locked-zone"><div class="verdicts locked-rows">' + fake + '</div>' +
-      '<div class="lock-cta"><div class="lk">🔒</div><div class="t">This game\'s verdicts come with your plan</div>' +
-        '<a href="/en/checkout.html?plan=nba_mensual">Unlock the full slate — $19.99/mo</a></div></div></div>';
+  Tarjeta.prices();
 }
 
 function metaRow(g) {
@@ -525,69 +526,7 @@ function metaRow(g) {
   if (g.state === 'post') badges += '<span class="badge final">Final</span>';
   const nAbs = g.absences ? (g.absences.home || []).length + (g.absences.away || []).length : 0;
   if (nAbs) badges += '<span class="badge abs">' + nAbs + ' out</span>';
-  return '<div class="card-meta"><span>' + day + ' · ' + time.toUpperCase() + '</span><span class="sep">·</span>' +
-    '<span>' + esc((g.venue || '').toUpperCase()) + '</span><span style="flex:1"></span>' + badges + '</div>';
-}
-
-function teamRows(g) {
-  const final = g.state !== 'pre' && g.score;
-  const absTxt = list => (list && list.length) ? 'Out: ' + list.slice(0, 3).map(p => p.name).join(', ') + (list.length > 3 ? ' and ' + (list.length - 3) + ' more' : '') : null;
-  const row = (t, score, sub) =>
-    '<div class="team-row">' +
-    '<img src="' + esc(t.logo) + '" alt="" loading="lazy" onerror="this.style.visibility=\'hidden\'">' +
-    '<div class="team-name">' + esc(t.name) + '<span class="rec2">' + esc(t.record || '') + '</span>' +
-    (sub ? '<span class="sub">' + esc(sub) + '</span>' : '') + '</div>' +
-    '<div class="team-score">' + (final && score != null ? score : '') + '</div>' +
-    '</div>';
-  const rest = g.rest || {}, abs = g.absences || {};
-  const subA = [rest.away, absTxt(abs.away)].filter(Boolean).join(' · ');
-  const subH = [rest.home, absTxt(abs.home)].filter(Boolean).join(' · ');
-  return row(g.away, final ? g.score.away : null, subA) + row(g.home, final ? g.score.home : null, subH);
-}
-
-/* barras de un vistazo: modelo vs. dónde está el dinero (public/barras.js) */
-function barras(g) {
-  const m = g.markets, mo = m && m.market_odds;
-  return window.barrasPartido ? barrasPartido([g.away.abbr, g.home.abbr],
-    m && m.moneyline && [m.moneyline.away, m.moneyline.home],
-    mo && [mo.ml_away, mo.ml_home]) : '';
-}
-
-function gameCard(g, i, isFree) {
-  const verdicts = (g.verdicts || []).map(v =>
-    '<div class="vrow ' + esc(v.verdict) + '"><span class="vl">' + esc(v.label) +
-    '<small>' + esc(v.line_txt || '') + ' · ' + pct1(v.prob) + (v.edge != null ? ' · edge ' + (v.edge >= 0 ? '+' : '') + (v.edge * 100).toFixed(1) + '%' : '') + '</small></span>' +
-    chipDe(v) + '</div>').join('');
-  const analysis = g.analysis ? '<div class="analysis-box"><div class="a-lbl">What the model sees</div>' + esc(g.analysis) + '</div>' : '';
-  const playedNote = (isFree && g.state === 'post')
-    ? '<div class="lock-cta" style="margin-top:12px"><div class="lk">✅</div><div class="t">Today\'s free pick is already final. The rest of the slate is still live in the full model.</div>' +
-      '<a href="/en/checkout.html?plan=nba_mensual">Unlock the full slate — $19.99/mo</a></div>' : '';
-  return '<div class="card" style="--i:' + i + '">' +
-    (isFree ? '<span class="freeflag">Free pick of the day' + (g.state === 'post' ? ' · final' : '') + '</span>' : '') +
-    metaRow(g) + teamRows(g) + barras(g) + mainPick(g) + '<div class="vhead">Market by market</div><div class="verdicts">' + verdicts + '</div>' + playedNote + analysis + moreDetails(g) + '</div>';
-}
-
-/* Chip de un renglón. Un mercado SIN momio y sin inclinación no es un
-   "no lo juegues": es solo la línea que calcula el modelo. Se pinta
-   como LECTURA (gris) en vez de SKIP (rojo), que confundía. */
-function chipDe(v) {
-  if (v.verdict === 'skip' && v.edge == null) return '<span class="vchip lectura">LEAN</span>';
-  return '<span class="vchip ' + esc(v.verdict) + '">' + VCHIP[v.verdict] + '</span>';
-}
-
-/* La conclusión del partido, antes que cualquier tabla: el PICK
-   principal con su porqué en una frase, o por qué no hay pick. */
-function mainPick(g) {
-  if (!g.conclusion && !g.main_pick) return '';
-  const started = g.state !== 'pre';
-  if (g.main_pick) {
-    const mp = g.main_pick;
-    return '<div class="mainpick bet"><div class="mp-lbl">Pick of the game' + (started ? ' · locked at tip-off' : '') + '</div>' +
-      '<div class="mp-sel"><span>' + esc(mp.label) + '</span><span class="mp-p">' + pct(mp.prob) + '</span></div>' +
-      '<div class="mp-why">' + esc(g.conclusion || '') + '</div></div>';
-  }
-  return '<div class="mainpick none"><div class="mp-lbl">' + (started ? 'No pick' : 'Pass on this game') + '</div>' +
-    '<div class="mp-why">' + esc(g.conclusion || '') + '</div></div>';
+  return '<div class="card-meta"><span>' + day + ' · ' + time.replace(/\./g, '').toUpperCase() + '</span>' + (badges ? '<span class="bdg">' + badges + '</span>' : '') + '</div>';
 }
 
 const barV = (p, bet, maybe) => (p == null ? null : p >= bet ? 'bet' : p >= maybe ? 'maybe' : 'skip');
@@ -628,70 +567,8 @@ function moreDetails(g) {
     det('1st half: total O/U ' + m.first_half.total_line, 'Over ' + pct1(m.first_half.over) + ' · projected ' + m.first_half.model_total, vh1 ? vh1.verdict : null) +
     det('1st quarter: ' + esc(q1side) + ' to win', pct1(q1p) + ' · projected margin ' + m.first_quarter.exp_margin, barV(q1p, 1.01, 0.6)) +
     det('1st quarter: total O/U ' + m.first_quarter.total_line, 'Over ' + pct1(m.first_quarter.over) + ' · projected ' + m.first_quarter.model_total + ' · model: ' + q1t[0], barV(q1t[1], 1.01, 0.56));
-  return '<details class="more"><summary>All markets and props</summary>' +
-    '<div class="det-rows">' + rows + DET_NOTE + '</div>' + propsBlock(g) + distChart(m, g) + '</details>';
+  return '<div class="det-rows">' + rows + DET_NOTE + '</div>' + distChart(m, g);
 }
-
-/* ---- props de jugador: bajo demanda (cuestan momios), por juego ---- */
-function propsBlock(g) {
-  if (!g.env || g.state === 'post') return '';
-  return '<details class="props" data-game="' + esc(g.id) + '">' +
-    '<summary>Player props — points, rebounds, assists, threes</summary>' +
-    '<div class="props-body"><div class="props-state">Loading projections and prop odds…</div></div></details>';
-}
-const PCHIP = { bet: 'PICK', maybe: 'MAYBE', skip: 'SKIP', lectura: 'LEAN' };
-async function loadProps(det) {
-  if (det.dataset.loaded) return;
-  det.dataset.loaded = '1';
-  const body = det.querySelector('.props-body');
-  const q = new URLSearchParams({ game: det.dataset.game, lang: 'en' });
-  const as = _params.get('as'); if (as) q.set('as', as);
-  const headers = await authHeader();
-  let res;
-  try { res = await fetch('/api/nba-props?' + q.toString(), { headers }); }
-  catch (e) { body.innerHTML = '<div class="props-state">No connection.</div>'; det.dataset.loaded = ''; return; }
-  if (res.status === 403) { body.innerHTML = '<div class="props-state">🔒 This game\'s props come with your plan.</div>'; return; }
-  if (!res.ok) { body.innerHTML = '<div class="props-state">Couldn\'t run the props.</div>'; det.dataset.loaded = ''; return; }
-  const d = await res.json();
-  if (!d.players || !d.players.length) { body.innerHTML = '<div class="props-state">' + esc(d.note || 'No players with enough history.') + '</div>'; return; }
-  /* orden: los props "interesantes" primero — jugadores con PICK/MAYBE,
-     luego por minutos */
-  const rank = { bet: 2, maybe: 1 };
-  const score = p => p.markets.reduce((s, mk) => s + (rank[mk.verdict] || 0) * (1 + Math.max(0, mk.ev || 0)), 0);
-  const list = d.players.slice().sort((a, b) => score(b) - score(a) || b.minutes - a.minutes);
-  let html = '<div class="props-meta">Real game logs for every player · prop odds from ' + (d.odds_books || 0) + ' books · ' + d.with_lines + ' markets with a line</div>';
-  for (const p of list) {
-    html += '<div class="player"><div class="player-h">' + esc(p.name) + ' <span class="pp">' + esc(p.pos || '') + ' · ' + esc(p.team) + ' · ' + p.minutes + ' min</span>' +
-      (p.status ? ' <span class="badge wx">' + esc(p.status) + '</span>' : '') +
-      (p.team_changed ? ' <span class="badge neutral">New team</span>' : '') + '</div>';
-    const rows = p.markets.slice().sort((a, b) => (rank[b.verdict] || 0) - (rank[a.verdict] || 0) || (b.ev || -9) - (a.ev || -9));
-    for (const mk of rows) {
-      const v = mk.verdict || 'lectura';
-      /* Título: el mercado con su nombre exacto y su línea (como sale en
-         la casa). Debajo: la probabilidad y si vale la pena por lo que
-         paga la casa (props-valor.js, 28-oct-2026). */
-      const partes = [];
-      if (mk.line) {
-        [propProb(mk.p), propValor(mk)].forEach(t => { if (t) partes.push(t); });
-      } else {
-        const pdd = mk.p != null ? mk.p : mk.model && mk.model.p;
-        if (mk.key === 'dd') { if (pdd != null) partes.push(propProb(pdd)); }
-        else if (mk.model && mk.model.mu != null) partes.push('Model projects ' + mk.model.mu);
-        partes.push('No line posted yet');
-      }
-      if (mk.note) partes.push(mk.note);
-      html += '<div class="prow ' + esc(v) + '"><span class="pl">' + esc(propTitulo(mk)) +
-        '<small>' + partes.map(t => '<span>' + esc(t) + '</span>').join('') + '</small></span>' +
-        '<span class="vchip ' + esc(v) + '">' + PCHIP[v] + '</span></div>';
-    }
-    html += '</div>';
-  }
-  body.innerHTML = html;
-}
-document.addEventListener('toggle', e => {
-  const t = e.target;
-  if (t && t.matches && t.matches('details.props') && t.open) loadProps(t);
-}, true);
 
 function distChart(m, g) {
   const d = m.margin_dist || [];
@@ -710,6 +587,21 @@ function distChart(m, g) {
   return '<div class="dist"><div class="dist-lbl"><span>How the margin lands (' + esc(g.home.abbr) + ' positive), per the model</span></div>' +
     '<svg viewBox="0 0 ' + W + ' ' + H + '" preserveAspectRatio="none" role="img" aria-label="Margin distribution">' + bars + '</svg></div>';
 }
+
+/* La tarjeta de cada partido la pinta /tarjeta.js, compartida por
+   todas las ligas y los dos idiomas. Aquí solo va lo propio de esta
+   página: su renglón de fecha y su tabla de todos los números. */
+Tarjeta.setup({
+  sport: 'nba', unit: 'slate', plan: 'nba_mensual', unlockHref: '/en/checkout.html?plan=nba_mensual',
+  games: $('games'), meta: metaRow, full: moreDetails, auth: authHeader,
+  /* picks de jugador: bajo demanda (cuestan momios), al tocar "Ver todos los picks" */
+  props: g => {
+    if (!g.env || g.state === 'post') return null;
+    const q = new URLSearchParams({ game: g.id, lang: 'en' });
+    const as = _params.get('as'); if (as) q.set('as', as);
+    return '/api/nba-props?' + q.toString();
+  },
+});
 
 /* ---- login (candado) ---- */
 $('lkGo').addEventListener('click', async () => {
@@ -759,6 +651,7 @@ $('prevDay').addEventListener('click', () => shiftDay(-1));
 $('nextDay').addEventListener('click', () => shiftDay(currentDay ? 1 : 2));
 $('refreshBtn').addEventListener('click', () => load(currentDay, true));
 
+Tarjeta.prices();
 load(_params.get('day') && /^\d{4}-\d{2}-\d{2}$/.test(_params.get('day')) ? _params.get('day') : null);
 </script>
 

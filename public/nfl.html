@@ -43,7 +43,7 @@ src="https://www.facebook.com/tr?id=1031713479672830&ev=PageView&noscript=1"
     --text: #14181e; --muted: #667084; --faint: #8a93a3;
     --blue: #2f7bff; --blue-deep: #1d4ed8; --blue-tint: rgba(47,123,255,0.08);
     --bet: #16a34a; --bet-bg: rgba(22,163,74,0.1);
-    --maybe: #2f7bff; --maybe-bg: rgba(47,123,255,0.08);
+    --maybe: #a16207; --maybe-bg: rgba(250,204,21,0.2);
     --skip: #dc2626; --skip-bg: rgba(220,38,38,0.08);
     --beta: #7c3aed; --beta-bg: rgba(124,58,237,0.09);
   }
@@ -107,7 +107,7 @@ src="https://www.facebook.com/tr?id=1031713479672830&ev=PageView&noscript=1"
   .vrow .vl small { display: block; font-family: 'JetBrains Mono', monospace; font-size: 0.62rem; font-weight: 500; color: var(--faint); margin-top: 2px; }
   .vchip { font-family: 'JetBrains Mono', monospace; font-size: 0.6rem; font-weight: 700; letter-spacing: 0.1em; padding: 5px 11px; border-radius: 6px; white-space: nowrap; }
   .vchip.bet { background: var(--bet-bg); color: var(--bet); border: 1px solid rgba(22,163,74,0.3); }
-  .vchip.maybe { background: var(--maybe-bg); color: var(--maybe); border: 1px solid rgba(47,123,255,0.3); }
+  .vchip.maybe { background: var(--maybe-bg); color: var(--maybe); border: 1px solid rgba(202,138,4,0.45); }
   .vchip.skip { background: var(--skip-bg); color: var(--skip); border: 1px solid rgba(220,38,38,0.25); }
   .vrow.skip .vl { color: var(--faint); font-weight: 500; }
   .vchip.lectura { background: var(--g2); color: var(--muted); border: 1px solid var(--line-2); }
@@ -280,7 +280,7 @@ src="https://www.facebook.com/tr?id=1031713479672830&ev=PageView&noscript=1"
 
   /* chips sólidos: se leen de lejos */
   .chip { font-family: 'JetBrains Mono', monospace; font-size: 0.69rem; font-weight: 700; letter-spacing: 0.1em; color: #fff; border-radius: 999px; padding: 5px 11px; white-space: nowrap; }
-  .chip.bet { background: #15803d; } .chip.maybe { background: #1d4ed8; } .chip.skip { background: #b91c1c; }
+  .chip.bet { background: #15803d; } .chip.maybe { background: #facc15; color: #2b2000; } .chip.skip { background: #b91c1c; }
 
   /* el pick grande */
   .pk-zone, .pl-zone { display: flex; flex-direction: column; gap: 16px; }
@@ -288,28 +288,28 @@ src="https://www.facebook.com/tr?id=1031713479672830&ev=PageView&noscript=1"
   .pl-h { font-size: 1.25rem; line-height: 1.1; font-weight: 800; letter-spacing: -0.02em; color: #0b1e3f; padding-top: 4px; }
   .hero { border-radius: 18px; padding: 16px; display: flex; flex-direction: column; gap: 10px; }
   .hero.bet { background: #ecfdf3; border: 1.5px solid #86efac; }
-  .hero.maybe { background: #eff5ff; border: 1.5px solid #a9c8ff; }
+  .hero.maybe { background: #fffbea; border: 1.5px solid #f5d565; }
   .hero.none { background: var(--g1); border: 1.5px solid var(--line); }
   .hero-h { display: flex; align-items: center; gap: 9px; flex-wrap: wrap; }
   .hero-k { font-family: 'JetBrains Mono', monospace; font-size: 0.69rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #15803d; }
-  .hero.maybe .hero-k { color: #1e40af; } .hero.none .hero-k { color: var(--muted); }
+  .hero.maybe .hero-k { color: #854d0e; } .hero.none .hero-k { color: var(--muted); }
   .hero h2 { font-size: 1.85rem; line-height: 1.05; font-weight: 800; letter-spacing: -0.02em; color: #0b1e3f; text-wrap: balance; }
   .hero .why { font-size: 0.82rem; font-weight: 600; color: #166534; }
-  .hero.maybe .why { color: #1e40af; } .hero.none .why { color: var(--muted); font-weight: 500; }
+  .hero.maybe .why { color: #854d0e; } .hero.none .why { color: var(--muted); font-weight: 500; }
   .sc { display: flex; flex-direction: column; margin-top: 2px; }
   .sc-l { font-family: 'JetBrains Mono', monospace; font-size: 0.69rem; color: #0b1e3f; border-left: 2px solid #0b1e3f; padding: 0 0 5px 6px; white-space: nowrap; box-sizing: border-box; }
   .sc-l.r { border-left: 0; border-right: 2px solid #0b1e3f; padding: 0 6px 5px 0; text-align: right; }
   .sc-l.m { font-weight: 700; color: #15803d; border-color: #15803d; padding-top: 5px; padding-bottom: 0; }
-  .hero.maybe .sc-l.m { color: #1d4ed8; border-color: #1d4ed8; }
+  .hero.maybe .sc-l.m { color: #a16207; border-color: #a16207; }
   .sc-t { display: flex; height: 10px; background: #c9f2d8; border-radius: 5px; overflow: hidden; }
   .sc-t i { display: block; height: 100%; } .sc-t i.on { background: #15803d; }
-  .hero.maybe .sc-t { background: #d5e4ff; } .hero.maybe .sc-t i.on { background: #1d4ed8; }
+  .hero.maybe .sc-t { background: #fbe7a1; } .hero.maybe .sc-t i.on { background: #e5a50a; }
 
   /* listas PICK / MAYBE */
   .sec { display: flex; flex-direction: column; gap: 14px; }
   .sec ~ .sec { border-top: 1px solid var(--line); padding-top: 16px; }
   .sec-h { display: flex; align-items: center; gap: 9px; font-size: 0.88rem; font-weight: 700; }
-  .sec-h.bet { color: #166534; } .sec-h.maybe { color: #1e40af; }
+  .sec-h.bet { color: #166534; } .sec-h.maybe { color: #854d0e; }
   .pg { display: flex; gap: 12px; }
   .pg-av { width: 40px; height: 40px; border-radius: 50%; flex-shrink: 0; object-fit: contain; }
   span.pg-av { position: relative; overflow: hidden; background: #e7ebf1; color: #0b1e3f; font-size: 0.88rem; font-weight: 800; display: flex; align-items: center; justify-content: center; }
@@ -324,7 +324,7 @@ src="https://www.facebook.com/tr?id=1031713479672830&ev=PageView&noscript=1"
   .pk-n svg { flex-shrink: 0; }
   .pk-p { font-family: 'JetBrains Mono', monospace; font-size: 0.94rem; font-weight: 700; font-variant-numeric: tabular-nums; }
   .pk.bet .pk-p, .pk.bet .pk-n svg { color: #15803d; }
-  .pk.maybe .pk-p, .pk.maybe .pk-n svg { color: #1d4ed8; }
+  .pk.maybe .pk-p, .pk.maybe .pk-n svg { color: #a16207; }
   .pk.skip .pk-p, .pk.skip .pk-n svg { color: #b91c1c; }
   .pk.skip .pk-n, .pk.lectura .pk-n { color: #475066; }
   .pk.lectura .pk-p, .pk.lectura .pk-n svg { color: var(--muted); }
@@ -334,7 +334,7 @@ src="https://www.facebook.com/tr?id=1031713479672830&ev=PageView&noscript=1"
   .pb i { display: block; height: 100%; }
   .pb .tk { flex: 0 0 3px; background: #0b1e3f; }
   .pb .f1 { background: #86efac; } .pb .f2 { background: #15803d; }
-  .pk.maybe .pb .f1 { background: #a9c8ff; } .pk.maybe .pb .f2 { background: #1d4ed8; }
+  .pk.maybe .pb .f1 { background: #fde68a; } .pk.maybe .pb .f2 { background: #e5a50a; }
   .pk.skip .pb .f1, .pk.skip .pb .f2 { background: #f3a5a5; }
   .pk.lectura .pb .f1, .pk.lectura .pb .f2 { background: #c3cad6; }
   .pk.skip .pb .gp { border: 1.5px dashed #b91c1c; border-right: 0; box-sizing: border-box; background: #fff; }

@@ -1,0 +1,186 @@
+/* ============================================================
+   Tarjeta de partido (dic-2026), compartida por TODAS las ligas.
+
+   Un pick grande con su porqué, luego PICK / MAYBE con barra contra
+   la raya, los SKIP cerrados y un solo botón para abrir todo. El
+   objetivo del dueño: que de un vistazo se sepa qué meter y por qué.
+
+   Se carga DESPUÉS del <style> de cada página (pisa su tarjeta vieja)
+   y usa las variables de color que todas definen (--g0, --line…).
+   La lógica vive en /tarjeta.js. Un cambio aquí cambia NFL, NBA, NHL,
+   Liga MX y las ligas de Europa, en español y en inglés.
+   ============================================================ */
+body { background: var(--g1); }
+.games { gap: 14px; }
+.card { background: var(--g0); border-radius: 22px; padding: 18px; display: flex; flex-direction: column; gap: 16px; }
+.card-meta { margin: 0; justify-content: space-between; font-size: 0.69rem; letter-spacing: 0.08em; color: var(--muted); }
+.card-meta .bdg { display: flex; flex-wrap: wrap; gap: 6px; }
+.badge { border-radius: 999px; padding: 4px 9px; font-size: 0.62rem; letter-spacing: 0.06em; }
+.badge.wx { background: #fef3c7; color: #92400e; }
+.freeflag { align-self: flex-start; margin: 0; border-radius: 999px; padding: 4px 10px; background: #15803d; }
+
+.legend { background: var(--g0); border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; display: flex; align-items: center; gap: 14px; font-size: 0.82rem; line-height: 1.35; color: #475066; }
+.legend b { color: var(--text); }
+.legend .pb { width: 76px; flex-shrink: 0; }
+
+/* equipos en un renglón + quién gana según el modelo */
+.tmw { display: flex; flex-direction: column; gap: 8px; }
+.tms { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+.tm { display: flex; align-items: center; gap: 9px; min-width: 0; }
+.tm img { width: 34px; height: 34px; object-fit: contain; flex-shrink: 0; }
+.tm-nm { font-size: 1.06rem; font-weight: 700; letter-spacing: -0.01em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+.tm-n { font-family: 'JetBrains Mono', monospace; font-size: 0.94rem; font-weight: 700; color: #0b1e3f; font-variant-numeric: tabular-nums; }
+.tm.r .tm-n { color: var(--blue-deep); }
+.tm-r { font-family: 'JetBrains Mono', monospace; font-size: 0.69rem; color: var(--muted); white-space: nowrap; }
+.tm-bar { display: flex; gap: 3px; height: 8px; }
+.tm-bar i { display: block; border-radius: 4px; background: #0b1e3f; min-width: 4px; }
+.tm-bar i.h { background: var(--blue); }
+
+/* chips sólidos: se leen de lejos */
+.chip { font-family: 'JetBrains Mono', monospace; font-size: 0.69rem; font-weight: 700; letter-spacing: 0.1em; color: #fff; border-radius: 999px; padding: 5px 11px; white-space: nowrap; }
+.chip.bet { background: #15803d; } .chip.maybe { background: #facc15; color: #2b2000; } .chip.skip { background: #b91c1c; }
+
+/* el pick grande */
+.pk-zone, .pl-zone { display: flex; flex-direction: column; gap: 16px; }
+.pl-zone:empty { display: none; }
+.pl-h { font-size: 1.25rem; line-height: 1.1; font-weight: 800; letter-spacing: -0.02em; color: #0b1e3f; padding-top: 4px; }
+.hero { border-radius: 18px; padding: 16px; display: flex; flex-direction: column; gap: 10px; }
+.hero.bet { background: #ecfdf3; border: 1.5px solid #86efac; }
+.hero.maybe { background: #fffbea; border: 1.5px solid #f5d565; }
+.hero.none { background: var(--g1); border: 1.5px solid var(--line); }
+.hero-h { display: flex; align-items: center; gap: 9px; flex-wrap: wrap; }
+.hero-k { font-family: 'JetBrains Mono', monospace; font-size: 0.69rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #15803d; }
+.hero.maybe .hero-k { color: #854d0e; } .hero.none .hero-k { color: var(--muted); }
+.hero h2 { font-size: 1.85rem; line-height: 1.05; font-weight: 800; letter-spacing: -0.02em; color: #0b1e3f; text-wrap: balance; }
+.hero .why { font-size: 0.82rem; font-weight: 600; color: #166534; }
+.hero.maybe .why { color: #854d0e; } .hero.none .why { color: var(--muted); font-weight: 500; }
+.sc { display: flex; flex-direction: column; margin-top: 2px; }
+.sc-l { font-family: 'JetBrains Mono', monospace; font-size: 0.69rem; color: #0b1e3f; border-left: 2px solid #0b1e3f; padding: 0 0 5px 6px; white-space: nowrap; box-sizing: border-box; }
+.sc-l.r { border-left: 0; border-right: 2px solid #0b1e3f; padding: 0 6px 5px 0; text-align: right; }
+.sc-l.m { font-weight: 700; color: #15803d; border-color: #15803d; padding-top: 5px; padding-bottom: 0; }
+.hero.maybe .sc-l.m { color: #a16207; border-color: #a16207; }
+.sc-t { display: flex; height: 10px; background: #c9f2d8; border-radius: 5px; overflow: hidden; }
+.sc-t i { display: block; height: 100%; } .sc-t i.on { background: #15803d; }
+.hero.maybe .sc-t { background: #fbe7a1; } .hero.maybe .sc-t i.on { background: #e5a50a; }
+
+/* listas PICK / MAYBE */
+.sec { display: flex; flex-direction: column; gap: 14px; }
+.sec ~ .sec { border-top: 1px solid var(--line); padding-top: 16px; }
+.sec-h { display: flex; align-items: center; gap: 9px; font-size: 0.88rem; font-weight: 700; }
+.sec-h.bet { color: #166534; } .sec-h.maybe { color: #854d0e; }
+.pg { display: flex; gap: 12px; }
+.pg-av { width: 40px; height: 40px; border-radius: 50%; flex-shrink: 0; object-fit: contain; }
+span.pg-av { position: relative; overflow: hidden; background: #e7ebf1; color: #0b1e3f; font-size: 0.88rem; font-weight: 800; display: flex; align-items: center; justify-content: center; }
+span.pg-av.pts { font-family: 'JetBrains Mono', monospace; font-size: 0.62rem; font-weight: 700; letter-spacing: 0.04em; }
+span.pg-av img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; background: #e7ebf1; }
+.pg-b { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 10px; justify-content: center; }
+.pg-l { font-size: 0.82rem; font-weight: 700; color: #475066; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 7px; }
+.pg-l small { font-family: 'JetBrains Mono', monospace; font-size: 0.62rem; font-weight: 500; letter-spacing: 0.06em; color: var(--muted); }
+.pk { display: flex; flex-direction: column; gap: 5px; }
+.pk-t { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+.pk-n { display: flex; align-items: center; gap: 6px; font-size: 0.94rem; font-weight: 700; letter-spacing: -0.01em; min-width: 0; }
+.pk-n svg { flex-shrink: 0; }
+.pk-p { font-family: 'JetBrains Mono', monospace; font-size: 0.94rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+.pk.bet .pk-p, .pk.bet .pk-n svg { color: #15803d; }
+.pk.maybe .pk-p, .pk.maybe .pk-n svg { color: #a16207; }
+.pk.skip .pk-p, .pk.skip .pk-n svg { color: #b91c1c; }
+.pk.skip .pk-n, .pk.lectura .pk-n { color: #475066; }
+.pk.lectura .pk-p, .pk.lectura .pk-n svg { color: var(--muted); }
+.pk-note { font-size: 0.75rem; color: var(--muted); }
+/* la barra: qué tan seguido pasa; la raya: lo que se necesita */
+.pb { display: flex; height: 12px; background: #eef1f6; border-radius: 6px; overflow: hidden; }
+.pb i { display: block; height: 100%; }
+.pb .tk { flex: 0 0 3px; background: #0b1e3f; }
+.pb .f1 { background: #86efac; } .pb .f2 { background: #15803d; }
+.pk.maybe .pb .f1 { background: #fde68a; } .pk.maybe .pb .f2 { background: #e5a50a; }
+.pk.skip .pb .f1, .pk.skip .pb .f2 { background: #f3a5a5; }
+.pk.lectura .pb .f1, .pk.lectura .pb .f2 { background: #c3cad6; }
+.pk.skip .pb .gp { border: 1.5px dashed #b91c1c; border-right: 0; box-sizing: border-box; background: #fff; }
+.pb-l { font-family: 'JetBrains Mono', monospace; font-size: 0.62rem; color: #475066; border-left: 3px solid #0b1e3f; padding: 0 0 2px 5px; margin-bottom: -5px; white-space: nowrap; box-sizing: border-box; }
+.pb-l.r { border-left: 0; border-right: 3px solid #0b1e3f; padding: 0 5px 2px 0; text-align: right; }
+.state-s { font-family: 'JetBrains Mono', monospace; font-size: 0.69rem; color: var(--muted); }
+
+/* los SKIP, cerrados en un renglón */
+details.skips { background: #fdf1f1; border-radius: 14px; }
+details.skips summary { list-style: none; cursor: pointer; min-height: 52px; padding: 10px 14px; display: flex; align-items: center; gap: 12px; font-size: 0.94rem; font-weight: 700; user-select: none; }
+details.skips summary::-webkit-details-marker { display: none; }
+details.skips summary svg { margin-left: auto; flex-shrink: 0; transition: transform .2s; }
+details.skips[open] summary svg { transform: rotate(180deg); }
+.skips-b { padding: 6px 14px 16px; display: flex; flex-direction: column; gap: 14px; }
+.skips-b .pb { background: #fff; }
+.skips-h { font-family: 'JetBrains Mono', monospace; font-size: 0.62rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); border-top: 1px solid #f3d3d3; padding-top: 12px; }
+
+.allbtn { width: 100%; min-height: 52px; border-radius: 14px; background: #0b1e3f; color: #fff; font-size: 0.94rem; font-weight: 700; transition: background .15s; }
+.allbtn:hover { background: #14306a; }
+.lessbtn { width: 100%; min-height: 48px; border-radius: 14px; background: var(--g0); border: 1px solid var(--line-2); color: #0b1e3f; font-size: 0.9rem; font-weight: 700; }
+.full { display: flex; flex-direction: column; gap: 16px; }
+.full[hidden] { display: none; }
+.full .analysis-box, .full .det-rows, .full .dist { margin-top: 0; }
+.played { background: var(--g1); border: 1px solid var(--line); border-radius: 14px; padding: 16px; display: flex; flex-direction: column; align-items: center; gap: 12px; text-align: center; font-weight: 700; font-size: 0.92rem; }
+
+/* partidos bloqueados (invitado): se ve que hay pick, no cuál */
+.more-h { padding: 10px 6px 0; display: flex; flex-direction: column; gap: 6px; }
+.more-h h2 { font-size: 1.6rem; line-height: 1.1; font-weight: 800; letter-spacing: -0.02em; color: #0b1e3f; }
+.more-h p { font-size: 0.88rem; line-height: 1.4; color: #475066; }
+.lz { position: relative; border-radius: 16px; overflow: hidden; }
+.lz-b { filter: blur(5px); display: flex; flex-direction: column; gap: 14px; padding: 4px; pointer-events: none; user-select: none; }
+.lz-b .fh { background: #ecfdf3; border: 1.5px solid #86efac; border-radius: 16px; padding: 14px; display: flex; flex-direction: column; gap: 10px; }
+.lz-b .fr { display: flex; justify-content: space-between; align-items: center; gap: 9px; }
+.lz-b b { display: block; border-radius: 5px; }
+.lz-c { position: absolute; inset: 0; background: rgba(255,255,255,0.6); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; padding: 0 10px; text-align: center; }
+.lz-k { width: 44px; height: 44px; border-radius: 12px; background: #fff; border: 1px solid var(--line-2); display: flex; align-items: center; justify-content: center; color: #0b1e3f; }
+.lz-t { font-size: 1.06rem; line-height: 1.2; font-weight: 800; color: #0b1e3f; text-wrap: balance; }
+.lz-c a, .played a { width: 100%; max-width: 420px; min-height: 50px; border-radius: 14px; background: var(--blue-deep); color: #fff; font-size: 0.94rem; font-weight: 800; text-decoration: none; display: flex; align-items: center; justify-content: center; padding: 8px 12px; }
+.plans-banner a.founder { background: var(--blue-deep); }
+
+@media (max-width: 420px) {
+  .tm { gap: 7px; }
+  .tm img { width: 30px; height: 30px; }
+  .tm-nm { font-size: 0.94rem; }
+  .tm-n { font-size: 0.84rem; }
+  .hero h2 { font-size: 1.7rem; }
+}
+@media (prefers-reduced-motion: reduce) { details.skips summary svg, .allbtn { transition: none; } }
+
+/* ---- lo que no traía la tarjeta de NFL ---- */
+.freeflag { display: inline-block; font-family: 'JetBrains Mono', monospace; font-size: 0.58rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #fff; }
+.day-h { padding: 12px 6px 0; }
+.badge.abs { background: #f1ebfe; color: #6d28d9; }
+.badge.alt, .badge.rest { border-radius: 999px; }
+.badge.noodds { background: #eef2f7; color: var(--muted); }
+
+/* futbol: local a la izquierda, empate en medio de la barra */
+.tm-bar i.d { background: #c3cad6; }
+.tm-x { font-family: 'JetBrains Mono', monospace; font-size: 0.69rem; color: var(--muted); text-align: center; margin-top: -2px; }
+.tm-nm .ab { display: none; }
+
+/* mercados que solo traen la línea del modelo: gris, no rojo */
+details.skips.neu { background: var(--g1); }
+details.skips.neu .skips-h { border-top-color: var(--line); }
+.chip.lectura { background: #64748b; }
+
+/* contexto del partido (bajas, porteros, descanso, sede) */
+.ctx { display: flex; flex-direction: column; gap: 6px; font-size: 0.82rem; line-height: 1.4; color: #475066; }
+.ctx b { color: var(--text); }
+.ctx .ctx-v { font-family: 'JetBrains Mono', monospace; font-size: 0.66rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.ctx .form { margin-left: 4px; }
+
+/* aviso de que los veredictos van con los momios del cliente */
+.ubadge { align-self: flex-start; font-family: 'JetBrains Mono', monospace; font-size: 0.62rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; background: #eff5ff; color: #1d4ed8; border-radius: 999px; padding: 4px 10px; }
+.full .uodds-toggle, .full .uodds-panel { margin-top: 0; }
+
+@media (max-width: 420px) {
+  .tm.long .tm-nm .fu { display: none; }
+  .tm.long .tm-nm .ab { display: inline; }
+}
+
+/* lo que va arriba de las tarjetas (NBA: combinada del día) sobre el fondo gris */
+.parlay { background: var(--g0); border-radius: 18px; }
+.meta-chip { background: var(--g0); }
+
+/* futbol: los clubes no se reconocen por sus siglas; el nombre largo se
+   achica y puede partir en dos renglones */
+@media (max-width: 420px) {
+  .tm.sm .tm-nm { font-size: 0.84rem; white-space: normal; line-height: 1.15; text-wrap: balance; }
+  .tm.sm.r .tm-nm { text-align: right; }
+}

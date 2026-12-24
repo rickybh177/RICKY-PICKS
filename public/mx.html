@@ -45,7 +45,7 @@ src="https://www.facebook.com/tr?id=1031713479672830&ev=PageView&noscript=1"
     --text: #14181e; --muted: #667084; --faint: #8a93a3;
     --blue: #2f7bff; --blue-deep: #1d4ed8; --blue-tint: rgba(47,123,255,0.08);
     --bet: #16a34a; --bet-bg: rgba(22,163,74,0.1);
-    --maybe: #2f7bff; --maybe-bg: rgba(47,123,255,0.08);
+    --maybe: #a16207; --maybe-bg: rgba(250,204,21,0.2);
     --skip: #dc2626; --skip-bg: rgba(220,38,38,0.08);
     --beta: #7c3aed; --beta-bg: rgba(124,58,237,0.09);
     --alt: #b8922e; --alt-bg: rgba(229,185,74,0.12);
@@ -110,7 +110,7 @@ src="https://www.facebook.com/tr?id=1031713479672830&ev=PageView&noscript=1"
   .vrow .vl small { display: block; font-family: 'JetBrains Mono', monospace; font-size: 0.62rem; font-weight: 500; color: var(--faint); margin-top: 2px; }
   .vchip { font-family: 'JetBrains Mono', monospace; font-size: 0.6rem; font-weight: 700; letter-spacing: 0.1em; padding: 5px 11px; border-radius: 6px; white-space: nowrap; }
   .vchip.bet { background: var(--bet-bg); color: var(--bet); border: 1px solid rgba(22,163,74,0.3); }
-  .vchip.maybe { background: var(--maybe-bg); color: var(--maybe); border: 1px solid rgba(47,123,255,0.3); }
+  .vchip.maybe { background: var(--maybe-bg); color: var(--maybe); border: 1px solid rgba(202,138,4,0.45); }
   .vchip.skip { background: var(--skip-bg); color: var(--skip); border: 1px solid rgba(220,38,38,0.25); }
   .vrow.skip .vl { color: var(--faint); font-weight: 500; }
 
@@ -257,7 +257,9 @@ src="https://www.facebook.com/tr?id=1031713479672830&ev=PageView&noscript=1"
      otro lado. */
   .logo .tip { color: var(--blue); }
 </style>
+<link rel="stylesheet" href="/tarjeta.css">
 <script src="/barras.js"></script>
+<script src="/tarjeta.js"></script>
 <link rel="icon" type="image/png" href="/img/favicon.png">
 <link rel="apple-touch-icon" href="/img/icono-180.png">
 <link rel="stylesheet" href="/marca.css">
@@ -334,9 +336,9 @@ src="https://www.facebook.com/tr?id=1031713479672830&ev=PageView&noscript=1"
 
 <div class="plans-banner" id="plansBanner">
   <div class="wrap">
-    <div class="txt">¿Vienes por el pick gratis… o por la jornada completa?<small>Solo Liga MX por $349 al mes, tres modelos a elegir por $599 o los ocho por $899. Cancela cuando quieras.</small></div>
+    <div class="txt">¿Vienes por el pick gratis o por la jornada completa?<small>Un modelo, tres a elegir o todos. Cancela cuando quieras.</small></div>
     <div class="acts">
-      <a class="day" href="/checkout.html?plan=mx_mensual">Solo Liga MX $349/mes</a>
+      <a class="day" href="/checkout.html?plan=mx_mensual">Solo Liga MX<span data-precio="corto"></span></a>
       <a class="founder" href="/producto.html?m=mx">Ver los planes</a>
     </div>
   </div>
@@ -488,17 +490,26 @@ function renderBoard(bd) {
      más próximo al más lejano. */
   const destacado = games.find(g => g.id === featuredId);
   const resto = destacado ? games.filter(g => g !== destacado) : games;
-  let html = '', lastDay = '', i = 0;
+  Tarjeta.reset();
+  const guest = currentAccess === 'guest';
+  const nLocked = games.filter(g => g.locked).length, anyOpen = nLocked < games.length;
+  let html = anyOpen ? Tarjeta.legend() : '', lastDay = '', i = 0, headed = false;
+  const paint = g => { const k = (i++) % 12; return g.locked ? Tarjeta.locked(g, k) : Tarjeta.card(g, k, { isFree: guest && g.id === featuredId }); };
+  /* antes del primer candado: el título de lo que se abre con el plan */
+  const lockHead = g => { if (g.locked && !headed) { headed = true; html += Tarjeta.moreHead(nLocked, anyOpen); } };
   if (destacado) {
+    lockHead(destacado);
     html += '<div class="day-h">' + esc(dayKey(destacado.date).toUpperCase()) + '</div>';
-    html += gameCard(destacado, i++);
+    html += paint(destacado);
   }
   for (const g of resto) {
+    lockHead(g);
     const d = dayKey(g.date);
     if (d !== lastDay) { html += '<div class="day-h">' + esc(d.toUpperCase()) + '</div>'; lastDay = d; }
-    html += gameCard(g, i++);
+    html += paint(g);
   }
   $('games').innerHTML = html;
+  Tarjeta.prices();
   reapplyUserOdds();
 }
 
@@ -507,79 +518,11 @@ function metaRow(g) {
   const time = d.toLocaleTimeString('es-MX', { hour: 'numeric', minute: '2-digit', timeZone: MX_TZ });
   const live = g.state === 'in', final = g.state === 'post';
   let badges = '';
-  if (currentAccess === 'guest' && g.id === featuredId && !g.locked) badges += '<span class="badge free">Pick gratis</span>';
   if (live) badges += '<span class="badge live">En vivo</span>';
   if (final) badges += '<span class="badge final">Terminó</span>';
   if (g.altitude_m >= 700) badges += '<span class="badge alt">+' + g.altitude_m.toLocaleString() + ' m para la visita</span>';
   if (!g.market_source && !final && !live) badges += '<span class="badge noodds">Aún sin momios</span>';
-  return '<div class="card-meta"><span>' + time.toUpperCase() + '</span><span class="sep">·</span>' +
-    '<span>' + esc((g.venue || '').toUpperCase()) + '</span><span style="flex:1"></span>' + badges + '</div>';
-}
-
-function formDots(f) {
-  if (!f) return '';
-  return '<span class="form">' + f.slice(0, 5).split('').map(c =>
-    '<i class="' + (c === 'W' ? 'W' : c === 'D' ? 'D' : 'L') + '">' + (c === 'W' ? 'G' : c === 'D' ? 'E' : 'P') + '</i>'
-  ).join('') + '</span>';
-}
-
-function teamRows(g) {
-  const final = g.state !== 'pre' && g.score;
-  const row = (t, score) =>
-    '<div class="team-row">' +
-    '<img src="' + esc(t.logo) + '" alt="" loading="lazy" onerror="this.style.visibility=\'hidden\'">' +
-    '<div><div class="team-name">' + esc(t.name) + ' ' + formDots(t.form) + '</div>' +
-    (t.record ? '<span class="team-sub mono">' + esc(t.record) + ' (G-E-P)</span>' : '') + '</div>' +
-    '<div class="team-score">' + (final && score != null ? score : '') + '</div>' +
-    '</div>';
-  // convención Liga MX: el LOCAL va arriba (a diferencia de MLB/NFL)
-  return row(g.home, final ? g.score.home : null) + row(g.away, final ? g.score.away : null);
-}
-
-/* barras de un vistazo: modelo vs. dónde está el dinero (public/barras.js) */
-function barras(g) {
-  const m = g.markets, mo = m && m.market_odds;
-  return window.barrasPartido ? barrasPartido([g.home.abbr || g.home.name, 'Empate', g.away.abbr || g.away.name],
-    m && m.moneyline && [m.moneyline.home, m.moneyline.draw, m.moneyline.away],
-    mo && [mo.ml_home, mo.ml_draw, mo.ml_away]) : '';
-}
-
-function gameCard(g, i) {
-  // invitado: partido bloqueado — equipos visibles, veredictos censurados
-  // (el candado es del servidor: aquí no hay datos que esconder)
-  if (g.locked) {
-    return '<div class="card" style="--i:' + (i % 12) + '">' +
-      metaRow(g) + teamRows(g) +
-      '<div class="lockedbox">' +
-      '<div class="fake"><div class="frow"></div><div class="frow"></div><div class="frow"></div></div>' +
-      '<div class="over">' +
-      '<div class="lk-t">4 veredictos listos para este partido</div>' +
-      '<div class="lk-s">1X2 · DOBLE OPORTUNIDAD · GOLES · AMBOS ANOTAN</div>' +
-      '<a href="/producto.html?m=mx">Desbloquear la jornada</a>' +
-      '</div></div></div>';
-  }
-  const analysis = g.analysis
-    ? '<div class="analysis-box"><div class="a-lbl">Qué ve el modelo</div>' + esc(g.analysis) + '</div>'
-    : '';
-  return '<div class="card" style="--i:' + (i % 12) + '">' +
-    metaRow(g) + teamRows(g) + barras(g) +
-    '<div class="verdicts" id="v-' + esc(g.id) + '">' + vrowsHtml(g.verdicts) + '</div>' +
-    (g.state === 'pre' ? uoddsHtml(g) : '') +
-    analysis + moreDetails(g) +
-  '</div>';
-}
-
-/* filas de veredicto (reutilizable: render inicial y recálculo con
-   los momios del usuario) */
-function vrowsHtml(verdicts, customBadge) {
-  const rows = (verdicts || []).map(v =>
-    '<div class="vrow ' + esc(v.verdict) + '">' +
-    '<span class="vl">' + esc(v.label) +
-    '<small>' + esc(v.line_txt || '') + ' · ' + pct1(v.prob) + (v.edge != null ? ' · EV ' + (v.edge >= 0 ? '+' : '') + (v.edge * 100).toFixed(1) + '%' : '') + '</small></span>' +
-    '<span class="vchip ' + esc(v.verdict) + '">' + VCHIP[v.verdict] + '</span>' +
-    '</div>'
-  ).join('');
-  return (customBadge ? '<span class="uodds-badge">Veredictos con TUS momios</span>' : '') + rows;
+  return '<div class="card-meta"><span>' + time.replace(/\./g, '').toUpperCase() + '</span>' + (badges ? '<span class="bdg">' + badges + '</span>' : '') + '</div>';
 }
 
 /* ---- momios manuales (opcional): panel por partido ---- */
@@ -687,11 +630,10 @@ function moreDetails(g) {
     '<div class="score-cell"><b>' + esc(e.score) + '</b><span>' + pct1(e.p) + '</span></div>'
   ).join('');
 
-  return '<details class="more"><summary>Todos los mercados</summary>' +
-    '<div class="det-rows">' + rows +
+  return '<div class="det-rows">' + rows +
     '<div class="det-h">Marcadores más probables (' + esc(g.home.abbr) + '-' + esc(g.away.abbr) + ')</div>' +
     '<div class="scores-grid">' + scores + '</div>' + DET_NOTE +
-    '</div>' + distChart(m, g) + '</details>';
+    '</div>' + distChart(m, g);
 }
 
 function distChart(m, g) {
@@ -784,24 +726,32 @@ function recalcUserVerdicts(gid, o) {
   }
   if (!Object.keys(repl).length) return null;
   // misma estructura y orden que el servidor; DC se conserva tal cual
-  return (g.verdicts || []).map(v => repl[v.market] || v);
+  return (g.verdicts || []).map(v => repl[v.market] ? Object.assign({ market: v.market }, repl[v.market]) : v);
 }
 
+/* Los precios que metió el cliente, en el formato de market_odds, para
+   que la raya de cada pick salga de SU casa. Solo pisa un mercado
+   cuando lo llenó completo (la misma regla que recalcUserVerdicts). */
+function uoToOdds(gid, o) {
+  const g = gamesById[gid];
+  const base = Object.assign({}, g && g.markets && g.markets.market_odds);
+  if (o.mlh != null && o.mld != null && o.mla != null) { base.ml_home = o.mlh; base.ml_draw = o.mld; base.ml_away = o.mla; }
+  if (o.ovr != null && o.und != null) { base.total_line = o.line; base.total_over = o.ovr; base.total_under = o.und; }
+  if (o.btsy != null && o.btsn != null) { base.btts_yes = o.btsy; base.btts_no = o.btsn; }
+  return base;
+}
 function saveUserOdds() { try { localStorage.setItem('rp_mx_odds', JSON.stringify(userOdds)); } catch (e) {} }
 
 function applyUserOdds(gid) {
   const o = readUoInputs(gid);
   const list = recalcUserVerdicts(gid, o);
-  const box = document.getElementById('v-' + gid);
-  if (!list || !box) return;
+  if (!list) return;
   userOdds[gid] = o; saveUserOdds();
-  box.innerHTML = vrowsHtml(list, true);
+  Tarjeta.update(gid, { verdicts: list, odds: uoToOdds(gid, o), badge: true });
 }
 function resetUserOdds(gid) {
   delete userOdds[gid]; saveUserOdds();
-  const g = gamesById[gid];
-  const box = document.getElementById('v-' + gid);
-  if (g && box) box.innerHTML = vrowsHtml(g.verdicts);
+  Tarjeta.update(gid, null);
   const panel = document.getElementById('uo-' + gid);
   if (panel) panel.classList.remove('open');
 }
@@ -810,8 +760,7 @@ function reapplyUserOdds() {
   for (const gid in userOdds) {
     if (!gamesById[gid]) continue;
     const list = recalcUserVerdicts(gid, userOdds[gid]);
-    const box = document.getElementById('v-' + gid);
-    if (list && box) box.innerHTML = vrowsHtml(list, true);
+    if (list) Tarjeta.update(gid, { verdicts: list, odds: uoToOdds(gid, userOdds[gid]), badge: true });
   }
 }
 $('games').addEventListener('click', e => {
@@ -820,6 +769,16 @@ $('games').addEventListener('click', e => {
   if (t.dataset.uo != null) { const p = document.getElementById('uo-' + t.dataset.uo); if (p) p.classList.toggle('open'); }
   else if (t.dataset.uoapply != null) applyUserOdds(t.dataset.uoapply);
   else if (t.dataset.uoreset != null) resetUserOdds(t.dataset.uoreset);
+});
+
+/* La tarjeta de cada partido la pinta /tarjeta.js, compartida por
+   todas las ligas y los dos idiomas. Aquí solo va lo propio de esta
+   página: su renglón de hora, el panel de momios del cliente y la
+   tabla de todos los números. */
+Tarjeta.setup({
+  sport: 'soccer', unit: 'round', plan: 'mx_mensual', unlockHref: '/producto.html?m=mx',
+  games: $('games'), meta: metaRow, auth: authHeader,
+  full: g => (g.state === 'pre' ? uoddsHtml(g) : '') + moreDetails(g),
 });
 
 /* ---- login (candado) ---- */

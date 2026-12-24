@@ -55,7 +55,7 @@ src="https://www.facebook.com/tr?id=1031713479672830&ev=PageView&noscript=1"
     --ink: #0b1e3f;
     --blue: #2f7bff; --blue-deep: #1d4ed8; --blue-tint: rgba(47,123,255,0.08);
     --bet: #16a34a; --bet-bg: rgba(22,163,74,0.1);
-    --maybe: #2f7bff; --maybe-bg: rgba(47,123,255,0.08);
+    --maybe: #a16207; --maybe-bg: rgba(250,204,21,0.2);
     --skip: #dc2626; --skip-bg: rgba(220,38,38,0.08);
     --col: 640px;
   }
@@ -154,7 +154,7 @@ src="https://www.facebook.com/tr?id=1031713479672830&ev=PageView&noscript=1"
   /* Sobre la card oscura los chips van sólidos, como el chip de la card del pick. */
   .wow-card .vchip { display: inline-block; border: 0; padding: 6px 12px; }
   .wow-card .vchip.bet { background: #16a34a; color: #04220f; }
-  .wow-card .vchip.maybe { background: #2f7bff; color: #04122e; }
+  .wow-card .vchip.maybe { background: #facc15; color: #2b2000; }
   .wow-card .vchip.skip { background: #f2695c; color: #2b0606; }
   .wc-row b { font-family: 'JetBrains Mono', monospace; font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
   .wc-row.hi b { color: #6ea2ff; font-size: 1.15rem; }
@@ -206,7 +206,7 @@ src="https://www.facebook.com/tr?id=1031713479672830&ev=PageView&noscript=1"
   .vchip { flex: none; font-style: normal; font-family: 'JetBrains Mono', monospace; font-size: 0.6rem; font-weight: 700;
     letter-spacing: 0.1em; padding: 5px 11px; border-radius: 6px; white-space: nowrap; margin-top: 2px; }
   .vchip.bet { background: var(--bet-bg); color: var(--bet); border: 1px solid rgba(22,163,74,0.3); }
-  .vchip.maybe { background: var(--maybe-bg); color: var(--maybe); border: 1px solid rgba(47,123,255,0.3); }
+  .vchip.maybe { background: var(--maybe-bg); color: var(--maybe); border: 1px solid rgba(202,138,4,0.45); }
   .vchip.skip { background: var(--skip-bg); color: var(--skip); border: 1px solid rgba(220,38,38,0.25); }
 
   /* ---- COMPARA ---- */
@@ -319,11 +319,11 @@ src="https://www.facebook.com/tr?id=1031713479672830&ev=PageView&noscript=1"
   .freepick .pk-bar .a { background: #46536b; } .freepick .pk-bar .h { background: #2f7bff; }
   .freepick .pk-pick { display: flex; align-items: center; gap: 12px; background: rgba(22,163,74,0.1);
     border: 1px solid rgba(22,163,74,0.32); border-radius: 12px; padding: 13px 15px; }
-  .freepick .pk-pick.is-maybe { background: rgba(47,123,255,0.1); border-color: rgba(47,123,255,0.34); }
+  .freepick .pk-pick.is-maybe { background: rgba(250,204,21,0.12); border-color: rgba(250,204,21,0.42); }
   .freepick .pk-pick.is-skip { background: rgba(242,105,92,0.1); border-color: rgba(242,105,92,0.3); }
   .freepick .pk-chip { font-family: 'JetBrains Mono', monospace; font-size: 0.6rem; font-weight: 700;
     letter-spacing: 0.12em; padding: 5px 10px; border-radius: 7px; background: #16a34a; color: #04220f; }
-  .freepick .pk-pick.is-maybe .pk-chip { background: #2f7bff; color: #04122e; }
+  .freepick .pk-pick.is-maybe .pk-chip { background: #facc15; color: #2b2000; }
   .freepick .pk-pick.is-skip .pk-chip { background: #f2695c; color: #2b0606; }
   .freepick .pk-sel { font-weight: 700; font-size: 0.98rem; letter-spacing: -0.01em; }
   .freepick .pk-odds { font-family: 'JetBrains Mono', monospace; font-size: 0.74rem; color: #8b96a8; margin-left: auto; white-space: nowrap; }
