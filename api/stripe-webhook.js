@@ -22,6 +22,7 @@ const { grantEntitlement } = require('../lib/supabaseAdmin');
 const { cancelOtherRecurring, cancelCoveredRecurring } = require('../lib/cancel-recurring');
 const { FULL_PASS_PLANS, isSubscription } = require('../lib/plans');
 const { avisa } = require('../lib/cobros');
+const { duenoDeSesion, cuentaPorCorreo } = require('../lib/invitado');
 
 const stripe = Stripe(process.env.STRIPE_SECRET_KEY);
 
@@ -50,7 +51,14 @@ module.exports = async function handler(req, res) {
       // Respaldo del alta inicial (por si el cliente no regresa al sitio
       // y stripe-capture nunca corre).
       const s = event.data.object;
-      const meta = s.metadata || {};
+      let meta = s.metadata || {};
+      /* Compra sin cuenta: la cuenta es la del correo que dio en Stripe
+         (se crea si no existe). Si esto falla se responde 500 y Stripe
+         reintenta: es un pago hecho, no se puede perder. */
+      if (meta.guest && meta.plan && (s.payment_status === 'paid' || s.status === 'complete')) {
+        const dueno = await duenoDeSesion(stripe, s);
+        meta = { ...meta, user_id: dueno.userId };
+      }
       if (meta.user_id && meta.plan && (s.payment_status === 'paid' || s.status === 'complete')) {
         const models = meta.models ? String(meta.models).split(',') : undefined; // "a elegir"
         const granted = await grantEntitlement(meta.user_id, meta.plan, { products: models });
@@ -105,7 +113,17 @@ module.exports = async function handler(req, res) {
       }
       if (subId) {
         const sub = await stripe.subscriptions.retrieve(subId);
-        const meta = sub.metadata || {};
+        let meta = sub.metadata || {};
+        /* Suscripción de invitado que todavía no tiene dueño anotado (el
+           primer cobro puede avisar antes que checkout.session.completed,
+           o esa anotación falló): se resuelve por el correo del cobro y
+           se anota, para que NINGUNA renovación se quede sin otorgar. */
+        if (meta.guest && meta.plan && !meta.user_id && inv.customer_email) {
+          const { user } = await cuentaPorCorreo(inv.customer_email);
+          await stripe.subscriptions.update(subId, { metadata: { user_id: user.id } });
+          meta = { ...meta, user_id: user.id };
+          console.log('stripe-webhook: suscripción de invitado', subId, '→', user.id);
+        }
         /* La factura de un CAMBIO de plan (subir de tres a cinco en
            api/upgrade-cinco) no es una renovación: ese endpoint ya dio
            el acceso con el periodo que corre. Otorgar aquí reiniciaría

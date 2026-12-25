@@ -125,6 +125,13 @@ src="https://www.facebook.com/tr?id=1031713479672830&ev=PageView&noscript=1"
   .msg.bad { display: block; background: rgba(220,38,38,0.06); color: var(--loss); }
   .msg.info { display: block; background: rgba(47,123,255,0.08); color: var(--blue-deep); }
 
+  /* COMPRA SIN CUENTA (24-dic-2026): el paso de "crea tu cuenta" llega
+     después del pago. */
+  .paid-ok { display: inline-flex; align-items: center; gap: 7px; background: rgba(22,163,74,0.10); color: var(--win); font-weight: 700; font-size: 0.82rem; padding: 7px 13px; border-radius: 980px; margin-bottom: 14px; }
+  .paid-ok i { width: 18px; height: 18px; border-radius: 50%; background: var(--win); color: #fff; font-style: normal; font-size: 0.72rem; display: grid; place-items: center; }
+  .wait-dot { width: 34px; height: 34px; border: 3px solid var(--line); border-top-color: var(--blue); border-radius: 50%; animation: spin .8s linear infinite; margin-bottom: 18px; }
+  .hint { font-size: 0.76rem; color: var(--muted); margin-top: 6px; line-height: 1.45; }
+
   /* USER INFO */
   .user-bar { display: flex; align-items: center; justify-content: space-between; background: var(--soft); border-radius: 14px; padding: 12px 16px; margin-bottom: 20px; }
   .user-bar .email { font-size: 0.88rem; color: var(--ink); font-weight: 500; }
@@ -186,7 +193,7 @@ src="https://www.facebook.com/tr?id=1031713479672830&ev=PageView&noscript=1"
     <!-- AUTH + PAYMENT -->
     <div class="auth-card">
       <!-- Paso 1: autenticación (se oculta cuando hay sesión) -->
-      <div id="authStep">
+      <div id="authStep" style="display:none">
         <h2 id="stepTitle">Inicia sesión</h2>
         <p class="sub">Tu compra queda vinculada a tu cuenta para que puedas acceder desde cualquier dispositivo.</p>
         <div id="userBar" class="user-bar" style="display:none">
@@ -215,6 +222,7 @@ src="https://www.facebook.com/tr?id=1031713479672830&ev=PageView&noscript=1"
             <span id="authBtnText">Entrar</span>
           </button>
           <div class="auth-toggle" id="authToggle">¿No tienes cuenta? Crea una</div>
+          <div class="auth-toggle" id="forgotLink" style="font-size:0.8rem;color:var(--muted);margin-top:8px">¿Olvidaste tu contraseña?</div>
           <div class="msg" id="authMsg"></div>
           <!-- Salida sin registro: el pick gratis no necesita cuenta.
                Solo comprar la necesita. -->
@@ -229,7 +237,7 @@ src="https://www.facebook.com/tr?id=1031713479672830&ev=PageView&noscript=1"
       <!-- Paso 2: pago (aparece cuando hay sesión y no hay entitlement) -->
       <div id="payStep" style="display:none">
         <h2>Confirmar compra</h2>
-        <p class="sub">Sesión iniciada como <strong id="payEmail"></strong></p>
+        <p class="sub" id="paySub">Sesión iniciada como <strong id="payEmail"></strong></p>
         <div style="margin:24px 0 20px;padding:18px;background:var(--paper);border-radius:12px;border:1px solid var(--line)">
           <div style="font-family:'JetBrains Mono',monospace;font-size:0.7rem;text-transform:uppercase;letter-spacing:0.1em;color:var(--muted);margin-bottom:8px">Resumen</div>
           <div style="display:flex;justify-content:space-between;align-items:center">
@@ -244,6 +252,13 @@ src="https://www.facebook.com/tr?id=1031713479672830&ev=PageView&noscript=1"
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><rect width="24" height="24" rx="4" fill="#635BFF"/><path d="M11.5 9.5c0-.8.7-1.1 1.8-1.1 1.6 0 3.7.5 5.2 1.4V6.2C17 5.4 15.3 5 13.3 5 9.9 5 7.6 6.7 7.6 9.7c0 4.6 6.3 3.9 6.3 5.9 0 .9-.8 1.2-2 1.2-1.7 0-3.9-.7-5.6-1.7v3.7c1.9.8 3.8 1.2 5.6 1.2 3.5 0 5.9-1.7 5.9-4.8-.1-5-6.3-4.1-6.3-5.7z" fill="#fff"/></svg>
           <span id="stripeBtnText">Pagar con tarjeta</span>
         </button>
+        <!-- Solo invitados: Mercado Pago exige un correo para cobrar la
+             suscripción. Aparece al tocar su botón. -->
+        <div class="form-group" id="guestMailGroup" style="display:none;margin:14px 0 10px">
+          <label class="form-label" for="guestMail">Tu correo de Mercado Pago</label>
+          <input class="form-input" type="email" id="guestMail" placeholder="tu@correo.com" autocomplete="email" inputmode="email">
+          <div class="hint">Mercado Pago lo pide para cobrar. Tu cuenta la creas después de pagar.</div>
+        </div>
         <button class="btn-pay" id="mpBtn" style="background:#009EE3;color:#fff">
           <svg width="20" height="20" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="24" cy="24" r="24" fill="#009EE3"/><path d="M10 24c0-7.732 6.268-14 14-14s14 6.268 14 14-6.268 14-14 14S10 31.732 10 24z" fill="#fff"/><path d="M24 16c-4.418 0-8 3.582-8 8s3.582 8 8 8 8-3.582 8-8-3.582-8-8-8z" fill="#009EE3"/></svg>
           <span id="mpBtnText">Pagar con Mercado Pago</span>
@@ -260,7 +275,8 @@ src="https://www.facebook.com/tr?id=1031713479672830&ev=PageView&noscript=1"
           <div class="msg" id="redeemMsg" style="margin-top:8px"></div>
         </div>
 
-        <div style="margin-top:14px;font-size:0.8rem;color:var(--muted);text-align:center">¿No eres tú? <span class="auth-toggle" id="signOutLink" style="display:inline">Cambiar cuenta</span></div>
+        <div id="payFoot" style="margin-top:14px;font-size:0.8rem;color:var(--muted);text-align:center">¿No eres tú? <span class="auth-toggle" id="signOutLink" style="display:inline">Cambiar cuenta</span></div>
+        <div id="guestFoot" style="display:none;margin-top:14px;font-size:0.8rem;color:var(--muted);text-align:center">¿Ya tienes cuenta? <span class="auth-toggle" id="guestLogin" style="display:inline">Inicia sesión</span></div>
       </div>
 
       <!-- Ya tiene acceso -->
@@ -268,6 +284,36 @@ src="https://www.facebook.com/tr?id=1031713479672830&ev=PageView&noscript=1"
         <h2>Ya tienes acceso</h2>
         <p class="sub">Tu cuenta ya tiene el plan activo. Entra a tus modelos para ver los picks.</p>
         <a href="/mis-modelos.html" class="btn-pay" id="entitledGo" style="margin-top:20px;text-decoration:none">Ir a Mis modelos →</a>
+      </div>
+      <!-- COMPRA SIN CUENTA: regreso del pago. Primero se confirma el
+           cobro (waitStep) y luego el cliente crea su cuenta (claimStep). -->
+      <div id="waitStep" style="display:none">
+        <div class="wait-dot" id="waitDot"></div>
+        <h2 id="waitTitle">Confirmando tu pago…</h2>
+        <p class="sub" id="waitSub">No cierres esta página. Tarda unos segundos.</p>
+        <button class="btn-pay" id="waitRetry" style="display:none;background:var(--ink)">Reintentar</button>
+      </div>
+      <div id="claimStep" style="display:none">
+        <div class="paid-ok"><i>✓</i>Pago recibido</div>
+        <h2>Crea tu cuenta</h2>
+        <p class="sub">Último paso. Con ella entras a tus picks desde cualquier dispositivo.</p>
+        <div class="form-group">
+          <label class="form-label">Tu correo</label>
+          <div class="user-bar" style="margin-bottom:0"><span class="email" id="claimEmail"></span></div>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="claimPass">Crea tu contraseña</label>
+          <input class="form-input" type="password" id="claimPass" placeholder="Mínimo 6 caracteres" autocomplete="new-password">
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="claimTel">Teléfono (WhatsApp)</label>
+          <div style="display:flex;gap:8px">
+            <select class="form-input" id="claimPais" aria-label="País" style="width:auto;flex:none;padding-right:8px"></select>
+            <input class="form-input" type="tel" id="claimTel" placeholder="10 dígitos" autocomplete="tel" inputmode="tel" style="flex:1;min-width:0">
+          </div>
+        </div>
+        <button class="btn-pay" id="claimSubmit"><span id="claimBtnText">Crear cuenta y entrar</span></button>
+        <div class="msg" id="claimMsg"></div>
       </div>
     </div>
   </div>
@@ -1260,12 +1306,87 @@ function authErrMsg(e){
 }
 function clearMsg(el){ el.className = 'msg'; el.textContent = ''; }
 
+/* ---- COMPRA SIN CUENTA (24-dic-2026, lo pidió el dueño) ----
+   Sin sesión ya no se pide cuenta para pagar: se paga primero y la
+   cuenta se crea al volver del pago (api/crear-cuenta.js). Con tarjeta
+   no se pide nada antes; Mercado Pago exige un correo para cobrar, así
+   que su botón pide solo eso. Quien ya tiene cuenta entra desde
+   "¿Ya tienes cuenta? Inicia sesión" y todo sigue como antes (sus
+   precios de cliente, su candado de "ya lo tienes"). */
+const waitStep  = document.getElementById('waitStep');
+const claimStep = document.getElementById('claimStep');
+const claimMsg  = document.getElementById('claimMsg');
+let _quiereEntrar = false;  // pidió iniciar sesión en vez de pagar sin cuenta
+let _invitadoOk = false;    // este plan se puede pagar sin cuenta
+let _turno = 0;             // cuántas veces se ha pintado (0 = todavía nada)
+/* Regreso de un pago hecho sin cuenta: esa pantalla manda sobre las demás. */
+const _reclamo = { activo: false, datos: null, email: null, dest: null };
+let _authLista; const authLista = new Promise(r => { _authLista = r; });
+const espera = ms => new Promise(r => setTimeout(r, ms));
+const mismoCorreo = (a, b) => !!a && !!b && String(a).trim().toLowerCase() === String(b).trim().toLowerCase();
+function soloPaso(el){
+  [authStep, payStep, entitledStep, waitStep, claimStep, document.getElementById('retiredStep')]
+    .forEach(x => { if(x) x.style.display = x === el ? 'block' : 'none'; });
+}
+/* ¿Este plan se puede pagar sin cuenta? Los que están a la venta, sí.
+   Uno fuera del catálogo solo con un código válido para él. */
+async function puedeInvitado(){
+  if(ENTRAR || !plan) return false;
+  await catalogoListo;
+  if(catalogo && catalogo[planId]) return true;
+  return !!(await codigoListo) && listaDe('MXN') != null;
+}
+function pintaInvitado(){
+  soloPaso(payStep);
+  document.getElementById('paySub').textContent = 'Primero pagas. Tu cuenta la creas después, en un minuto.';
+  document.getElementById('payFoot').style.display = 'none';
+  document.getElementById('guestFoot').style.display = '';
+  pintaReoferta();
+}
+function pintaConCuenta(session){
+  document.getElementById('paySub').innerHTML = 'Sesión iniciada como <strong id="payEmail"></strong>';
+  document.getElementById('payEmail').textContent = session.user.email;
+  document.getElementById('payFoot').style.display = '';
+  document.getElementById('guestFoot').style.display = 'none';
+  document.getElementById('guestMailGroup').style.display = 'none';
+}
+function pintaToggle(){
+  document.getElementById('authToggle').textContent = authMode === 'signup' ? '¿Ya tienes cuenta? Inicia sesión'
+    : (_invitadoOk && !_reclamo.activo ? '¿No tienes cuenta? Paga primero, la creas después' : '¿No tienes cuenta? Crea una');
+  document.getElementById('forgotLink').style.display = authMode === 'signup' ? 'none' : '';
+}
+/* El pago ya está hecho: crear la cuenta (nueva) o entrar a la que ya
+   tenía ese correo (existente). */
+function abreReclamo(datos, inv){
+  _reclamo.activo = true; _reclamo.datos = datos; _reclamo.email = inv.email;
+  if(inv.estado === 'existente'){
+    soloPaso(authStep);
+    userBar.style.display = 'none'; authForm.style.display = 'block';
+    setAuthMode('login');
+    document.getElementById('email').value = inv.email;
+    document.getElementById('authToggle').style.display = 'none';
+    document.getElementById('guestOut').style.display = 'none';
+    const b = document.getElementById('authSubmit'); b.disabled = false;
+    showMsg(authMsg, 'ok', 'Tu pago ya quedó en la cuenta de este correo. Inicia sesión para entrar.');
+    return;
+  }
+  document.getElementById('claimEmail').textContent = inv.email;
+  soloPaso(claimStep);
+}
+function esperaFallida(){
+  document.getElementById('waitDot').style.display = 'none';
+  document.getElementById('waitTitle').textContent = 'Tu pago fue recibido';
+  document.getElementById('waitSub').textContent = 'La activación está tardando. Recarga esta página en un minuto para crear tu cuenta.';
+  const b = document.getElementById('waitRetry'); b.style.display = ''; b.onclick = () => location.reload();
+  soloPaso(waitStep);
+}
+
 function setAuthMode(mode){
   authMode = mode;
   const isSignup = mode === 'signup';
   document.getElementById('stepTitle').textContent = isSignup ? 'Crea tu cuenta' : 'Inicia sesión';
   document.getElementById('authBtnText').textContent = isSignup ? 'Crear cuenta' : 'Entrar';
-  document.getElementById('authToggle').textContent = isSignup ? '¿Ya tienes cuenta? Inicia sesión' : '¿No tienes cuenta? Crea una';
+  pintaToggle();
   document.getElementById('telGroup').style.display = isSignup ? '' : 'none';
   clearMsg(authMsg);
 }
@@ -1274,7 +1395,11 @@ function setAuthMode(mode){
 document.getElementById('telPais').innerHTML = DattipTel.options('MX');
 document.getElementById('telPais').addEventListener('change', e => { document.getElementById('tel').placeholder = DattipTel.placeholder(e.target.value); });
 
-document.getElementById('authToggle').addEventListener('click', () => { setAuthMode(authMode==='signup'?'login':'signup'); });
+document.getElementById('authToggle').addEventListener('click', () => {
+  /* comprando un plan: quien no tiene cuenta paga primero y la crea después */
+  if(authMode === 'login' && _invitadoOk && !_reclamo.activo){ _quiereEntrar = false; renderSession(_currentSession); return; }
+  setAuthMode(authMode==='signup'?'login':'signup');
+});
 
 document.getElementById('authSubmit').addEventListener('click', async () => {
   if(!sb && !initSb()){ showMsg(authMsg,'bad','Cargando, intenta de nuevo en un momento.'); return; }
@@ -1295,8 +1420,12 @@ document.getElementById('authSubmit').addEventListener('click', async () => {
       /* Correo ya registrado: Supabase no da error (no filtra qué
          correos existen) pero manda identities vacío. */
       if(data && data.user && Array.isArray(data.user.identities) && data.user.identities.length===0){
-        setAuthMode('login');
-        throw new Error('Ese correo ya tiene cuenta. Escribe tu contraseña para entrar.');
+        const r = await fetch('/api/crear-cuenta', { method: 'POST', headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ via: 'alta', email, password: pass, telefono }) }).catch(() => null);
+        if(!(r && r.ok)){
+          setAuthMode('login');
+          throw new Error('Ese correo ya tiene cuenta. Escribe tu contraseña para entrar.');
+        }
       }
       /* El alta normalmente ya deja sesión; si no, entramos con la
          contraseña recién creada. Nunca pedimos un código. */
@@ -1305,6 +1434,7 @@ document.getElementById('authSubmit').addEventListener('click', async () => {
         if(e2) throw e2;
       }
     } else {
+      if(_reclamo.activo && _reclamo.email && !mismoCorreo(email, _reclamo.email)) throw new Error('Tu compra quedó en la cuenta de ' + _reclamo.email + '. Entra con ese correo.');
       const {data,error} = await sb.auth.signInWithPassword({email,password:pass});
       if(error) throw error;
     }
@@ -1378,11 +1508,26 @@ async function checkEntitlement(){
 async function renderSession(session){
   /* modo entrar: con sesión no hay nada que comprar aquí → de regreso */
   if(ENTRAR && session){ location.replace(NEXT); return; }
-  if(!session){
-    authStep.style.display='block'; payStep.style.display='none'; entitledStep.style.display='none';
-    userBar.style.display='none'; authForm.style.display='block';
+  const turno = ++_turno;
+  /* Regreso de un pago sin cuenta: su pantalla manda. En cuanto entra
+     con la cuenta de la compra, a su modelo. */
+  if(_reclamo.activo){
+    if(session && _reclamo.dest && mismoCorreo(session.user.email, _reclamo.email)) window.location.href = _reclamo.dest;
     return;
   }
+  if(!session){
+    /* Sin sesión: se paga primero y la cuenta se crea después. El
+       formulario de entrar queda para "ya tengo cuenta", el modo
+       entrar y los planes que no se venden sin cuenta. */
+    _invitadoOk = await puedeInvitado();
+    if(turno !== _turno || _currentSession || _reclamo.activo) return;
+    if(_invitadoOk && !_quiereEntrar){ pintaInvitado(); return; }
+    soloPaso(authStep);
+    userBar.style.display='none'; authForm.style.display='block';
+    pintaToggle();
+    return;
+  }
+  waitStep.style.display='none'; claimStep.style.display='none';
   /* admin: acceso gratuito automático */
   if(ADMIN_EMAILS.includes(session.user.email)){
     authStep.style.display='none'; payStep.style.display='none'; entitledStep.style.display='block';
@@ -1462,7 +1607,7 @@ async function renderSession(session){
     return;
   }
   authStep.style.display='none'; payStep.style.display='block'; entitledStep.style.display='none';
-  document.getElementById('payEmail').textContent = session.user.email;
+  pintaConCuenta(session);
   pintaReoferta();
 
   if(cubiertos.length && cubiertos.length < want.length){
@@ -1559,12 +1704,12 @@ document.getElementById('redeemBtn').addEventListener('click', async () => {
   const btn   = document.getElementById('redeemBtn');
   const code  = input.value.trim().toUpperCase();
   if (!code) { msg.textContent = 'Escribe un código.'; msg.className = 'msg bad'; return; }
-  if (!_currentSession) { msg.textContent = 'Inicia sesión primero.'; msg.className = 'msg bad'; return; }
   btn.disabled = true; btn.textContent = 'Validando…';
   try {
     const res = await fetch('/api/redeem', {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + _currentSession.access_token },
+      /* un código de descuento se valida sin cuenta; uno de acceso gratis pide iniciar sesión (lo dice el servidor) */
+      headers: { 'Content-Type': 'application/json', ...(_currentSession ? { 'Authorization': 'Bearer ' + _currentSession.access_token } : {}) },
       body: JSON.stringify({ code })
     });
     const data = await res.json();
@@ -1627,6 +1772,19 @@ document.getElementById('payBtn').addEventListener('click', async () => {
 document.getElementById('mpBtn').addEventListener('click', async () => {
   if(needsChoice()){ showMsg(payMsg,'bad', 'Elige exactamente ' + CHOOSE_N + ' modelos.'); return; }
   const mpBtn = document.getElementById('mpBtn');
+  /* Sin cuenta: Mercado Pago necesita un correo para cobrar. Primer
+     toque: aparece el campo. Segundo: se abre el pago con ese correo. */
+  let correo;
+  if(!_currentSession){
+    const grupo = document.getElementById('guestMailGroup'), campo = document.getElementById('guestMail');
+    if(grupo.style.display === 'none'){
+      grupo.style.display = ''; campo.focus();
+      const t = document.getElementById('mpBtnText'); if(t) t.textContent = 'Continuar a Mercado Pago';
+      return;
+    }
+    correo = campo.value.trim().toLowerCase();
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(correo)){ showMsg(payMsg, 'bad', 'Escribe tu correo para pagar con Mercado Pago.'); campo.focus(); return; }
+  }
   mpBtn.disabled = true;
   mpBtn.innerHTML = `<span class="spinner-inline" style="border-color:rgba(255,255,255,0.4);border-top-color:#fff"></span> <span>Abriendo Mercado Pago…</span>`;
   try {
@@ -1635,9 +1793,15 @@ document.getElementById('mpBtn').addEventListener('click', async () => {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', ...(tok ? { Authorization: `Bearer ${tok}` } : {}) },
       /* sin `moneda`: Mercado Pago México solo procesa pesos */
-      body: JSON.stringify({ plan: planId, regreso: REGRESO ? 1 : undefined, discount_code: _activeDiscount ? _activeDiscount.code : undefined, models: CHOOSE_N ? chosen : undefined }),
+      body: JSON.stringify({ plan: planId, regreso: REGRESO ? 1 : undefined, discount_code: _activeDiscount ? _activeDiscount.code : undefined, models: CHOOSE_N ? chosen : undefined, guest: correo ? 1 : undefined, email: correo }),
     });
     const data = await res.json();
+    /* ese correo ya tiene cuenta: que entre (sus precios y su acceso viven ahí) */
+    if (data.login) {
+      _quiereEntrar = true; setAuthMode('login'); await renderSession(_currentSession);
+      document.getElementById('email').value = correo || '';
+      showMsg(authMsg, 'info', data.error);
+    }
     if (!res.ok || !data.checkout_url) {
       showMsg(payMsg, 'bad', data.error || 'No se pudo abrir Mercado Pago. Intenta de nuevo.');
       mpBtn.disabled = false;
@@ -1658,11 +1822,12 @@ document.getElementById('stripeBtn').addEventListener('click', async () => {
   stripeBtn.disabled = true;
   stripeBtn.innerHTML = `<span class="spinner-inline"></span> <span>Abriendo pago…</span>`;
   try {
-    const token = (await sb.auth.getSession()).data.session?.access_token;
+    /* sin cuenta: se cobra como invitado; el correo lo pide Stripe */
+    const token = _currentSession && sb ? (await sb.auth.getSession()).data.session?.access_token : null;
     const res = await fetch('/api/stripe-create', {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
-      body: JSON.stringify({ plan: planId, moneda: MONEDA, regreso: REGRESO ? 1 : undefined, discount_code: _activeDiscount ? _activeDiscount.code : undefined, models: CHOOSE_N ? chosen : undefined }),
+      headers: { 'Content-Type': 'application/json', ...(token ? { Authorization: `Bearer ${token}` } : {}) },
+      body: JSON.stringify({ plan: planId, moneda: MONEDA, regreso: REGRESO ? 1 : undefined, discount_code: _activeDiscount ? _activeDiscount.code : undefined, models: CHOOSE_N ? chosen : undefined, guest: _currentSession ? undefined : 1 }),
     });
     const out = await res.json();
     if (!res.ok || !out.url) {
@@ -1679,18 +1844,75 @@ document.getElementById('stripeBtn').addEventListener('click', async () => {
   }
 });
 
-/* Capturar pago Stripe al regresar del redirect */
+/* ---- crear la cuenta después de pagar ---- */
+document.getElementById('claimPais').innerHTML = DattipTel.options('MX');
+document.getElementById('claimPais').addEventListener('change', e => { document.getElementById('claimTel').placeholder = DattipTel.placeholder(e.target.value); });
+document.getElementById('claimSubmit').addEventListener('click', async () => {
+  const btn = document.getElementById('claimSubmit'), txt = document.getElementById('claimBtnText');
+  const pass = document.getElementById('claimPass').value;
+  const pais = document.getElementById('claimPais').value;
+  const telefono = DattipTel.norm(pais, document.getElementById('claimTel').value);
+  if(pass.length < 6){ showMsg(claimMsg, 'bad', 'Tu contraseña debe tener al menos 6 caracteres.'); return; }
+  if(!telefono){ showMsg(claimMsg, 'bad', DattipTel.mensaje(pais)); return; }
+  btn.disabled = true; txt.textContent = 'Un momento…'; clearMsg(claimMsg);
+  try{
+    const r = await fetch('/api/crear-cuenta', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ ..._reclamo.datos, password: pass, telefono }),
+    });
+    const out = await r.json().catch(() => ({}));
+    if(!r.ok || !out.ok){
+      /* alguien ya le puso contraseña a esta cuenta: que inicie sesión */
+      if(out.existente){ abreReclamo(_reclamo.datos, { email: out.email || _reclamo.email, estado: 'existente' }); return; }
+      throw new Error(out.error || 'No se pudo crear tu cuenta. Intenta de nuevo.');
+    }
+    let entro = false;
+    if(sb || initSb()){
+      const { error } = await sb.auth.signInWithPassword({ email: out.email, password: pass });
+      entro = !error;
+    }
+    if(!entro){
+      abreReclamo(_reclamo.datos, { email: out.email, estado: 'existente' });
+      showMsg(authMsg, 'ok', 'Tu cuenta quedó lista. Inicia sesión con tu correo y tu contraseña.');
+      return;
+    }
+    window.location.href = _reclamo.dest;
+  }catch(e){
+    showMsg(claimMsg, 'bad', (e && e.message) || 'No se pudo crear tu cuenta. Intenta de nuevo.');
+    btn.disabled = false; txt.textContent = 'Crear cuenta y entrar';
+  }
+});
+document.getElementById('claimPass').addEventListener('keydown', e => { if(e.key === 'Enter') document.getElementById('claimTel').focus(); });
+document.getElementById('claimTel').addEventListener('keydown', e => { if(e.key === 'Enter') document.getElementById('claimSubmit').click(); });
+
+/* invitado → "ya tengo cuenta" */
+document.getElementById('guestLogin').addEventListener('click', () => {
+  _quiereEntrar = true; setAuthMode('login'); renderSession(_currentSession);
+});
+document.getElementById('guestMail').addEventListener('keydown', e => { if(e.key === 'Enter') document.getElementById('mpBtn').click(); });
+
+/* "¿Olvidaste tu contraseña?" (solo al iniciar sesión) */
+document.getElementById('forgotLink').addEventListener('click', async () => {
+  if(!sb && !initSb()) return;
+  const email = document.getElementById('email').value.trim();
+  if(!email){ showMsg(authMsg, 'bad', 'Escribe tu correo primero.'); return; }
+  const { error } = await sb.auth.resetPasswordForEmail(email, { redirectTo: location.origin + '/reset.html' });
+  if(error){ showMsg(authMsg, 'bad', authErrMsg(error)); return; }
+  showMsg(authMsg, 'ok', 'Te mandamos un correo para poner una contraseña nueva.');
+});
+
+/* Capturar pago Stripe al regresar del redirect.
+   Con cuenta: se otorga y va a su modelo. Sin cuenta (compra de
+   invitado): el servidor deja lista la cuenta del correo que dio en
+   Stripe y aquí se le pide crear su contraseña —o iniciar sesión, si
+   ese correo ya tenía cuenta— antes de mandarlo a su modelo. */
 (async function checkStripeReturn() {
   const params = new URLSearchParams(window.location.search);
   const via = params.get('via');
   const session_id = params.get('session_id');
   if (via !== 'stripe' || !session_id) return;
-  const waitSession = () => new Promise(resolve => {
-    const iv = setInterval(() => { if (_currentSession) { clearInterval(iv); resolve(); } }, 100);
-    setTimeout(() => { clearInterval(iv); resolve(); }, 5000);
-  });
-  await waitSession();
-  if (!_currentSession) return;
+  _reclamo.activo = true; soloPaso(waitStep);
+  await Promise.race([authLista, espera(5000)]);
   /* El pago YA se hizo: si el capture falla (red, error interno),
      reintentamos varias veces y avisamos al cliente en vez de dejarlo
      en silencio — el webhook de Stripe termina otorgando el acceso
@@ -1698,8 +1920,8 @@ document.getElementById('stripeBtn').addEventListener('click', async () => {
   const banner = document.getElementById('errorBanner');
   for (let intento = 1; intento <= 4; intento++) {
     try {
-      const res = await fetch(`/api/stripe-capture?session_id=${session_id}`, {
-        headers: { Authorization: `Bearer ${_currentSession.access_token}` },
+      const res = await fetch(`/api/stripe-capture?session_id=${encodeURIComponent(session_id)}`, {
+        headers: _currentSession ? { Authorization: `Bearer ${_currentSession.access_token}` } : {},
       });
       const out = await res.json();
       if (out.ok) {
@@ -1709,22 +1931,73 @@ document.getElementById('stripeBtn').addEventListener('click', async () => {
           + (out.value > 0 ? '&val=' + out.value : '')
           + (out.currency === 'USD' ? '&cur=USD' : '')
           + '&tx=' + encodeURIComponent(session_id));
+        const inv = out.invitado;
+        if (inv && !(_currentSession && mismoCorreo(_currentSession.user.email, inv.email))) {
+          if (banner) banner.classList.remove('show');
+          _reclamo.dest = dest;
+          abreReclamo({ via: 'stripe', session_id }, inv);
+          return;
+        }
         history.replaceState(null, '', dest);
         window.location.href = dest;
         return;
       }
-      if (res.status === 402) return; // pago no completado: no insistir
+      if (res.status === 402) { _reclamo.activo = false; renderSession(_currentSession); return; } // pago no completado: no insistir
     } catch (e) { console.error('stripe capture error', e); }
     if (banner) {
       banner.textContent = 'Tu pago fue recibido — estamos activando tu acceso… (intento ' + intento + ' de 4)';
       banner.classList.add('show');
     }
-    await new Promise(r => setTimeout(r, 2500));
+    await espera(2500);
   }
-  if (banner) {
-    banner.textContent = 'Tu pago fue recibido, pero la activación está tardando. Tu acceso se activará solo en unos minutos; si no, escríbenos y lo resolvemos de inmediato.';
-    banner.classList.add('show');
+  if (_currentSession) {
+    if (banner) {
+      banner.textContent = 'Tu pago fue recibido, pero la activación está tardando. Tu acceso se activará solo en unos minutos; si no, escríbenos y lo resolvemos de inmediato.';
+      banner.classList.add('show');
+    }
+    _reclamo.activo = false; renderSession(_currentSession);
+  } else {
+    if (banner) banner.classList.remove('show');
+    esperaFallida();
   }
+})();
+
+/* Regreso de Mercado Pago de una compra sin cuenta: el servidor mandó
+   de vuelta aquí con el enlace de reclamo (`u` + `k`). El acceso ya lo
+   otorga el aviso de Mercado Pago; aquí solo se confirma el cobro y se
+   crea la cuenta. */
+(async function checkMpReturn() {
+  const u = params.get('u'), k = params.get('k');
+  if (params.get('via') !== 'mp' || !u || !k) return;
+  _reclamo.activo = true; soloPaso(waitStep);
+  const pid = params.get('payment_id') || params.get('collection_id') || '';
+  const datos = { via: 'mp', u, k, preapproval_id: params.get('preapproval_id') || undefined, payment_id: /^\d+$/.test(pid) ? pid : undefined };
+  const val = parseFloat(params.get('val'));
+  /* los mismos parámetros con los que Mercado Pago lo habría dejado en su modelo */
+  _reclamo.dest = conQuery(modelUrl(planId), 'pago=ok'
+    + (val > 0 ? '&plan=' + encodeURIComponent(planId) + '&val=' + val : '')
+    + (datos.payment_id ? '&payment_id=' + datos.payment_id : ''));
+  await Promise.race([authLista, espera(5000)]);
+  const pendiente = params.get('pago') === 'pendiente';
+  for (let intento = 1; intento <= (pendiente ? 2 : 8); intento++) {
+    try {
+      const res = await fetch('/api/crear-cuenta', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(datos),
+      });
+      const out = await res.json().catch(() => ({}));
+      if (res.ok && out.ok) {
+        if (_currentSession && mismoCorreo(_currentSession.user.email, out.email)) { window.location.href = _reclamo.dest; return; }
+        if (out.estado === 'existente') { abreReclamo(datos, out); return; }
+        if (out.pagado) { abreReclamo(datos, { email: out.email, estado: 'nueva' }); return; }
+      } else if (res.status === 400) break; // enlace inválido: no insistir
+    } catch (e) { console.error('mp return error', e); }
+    await espera(2500);
+  }
+  /* no se confirmó el pago: de vuelta a la pantalla de pago */
+  _reclamo.activo = false; _reclamo.dest = null;
+  const banner = document.getElementById('errorBanner');
+  if (banner) { banner.textContent = pendiente ? 'Tu pago está pendiente. Cuando se apruebe, vuelve a este enlace para crear tu cuenta.' : 'Todavía no vemos tu pago. Si ya pagaste, recarga esta página en un minuto para crear tu cuenta.'; banner.classList.add('show'); }
+  renderSession(_currentSession);
 })();
 
 /* inicio — onAuthStateChange nos da la sesión directamente, sin llamar getSession() */
@@ -1732,10 +2005,13 @@ function boot(){
   if(!sb && !initSb()){ setTimeout(boot, 200); return; }
   sb.auth.onAuthStateChange((_event, session) => {
     _currentSession = session;
+    _authLista();
     renderSession(session);
   });
 }
 boot();
+/* Si la librería de cuentas no cargara, pagar sin cuenta sigue en pie. */
+setTimeout(() => { _authLista(); if(!_turno) renderSession(null); }, 4000);
 
 window.addEventListener('pageshow', (e) => { if(e.persisted) window.location.reload(); });
 </script>

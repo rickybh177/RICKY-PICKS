@@ -1,5 +1,11 @@
 /* POST /api/stripe-create  { plan }
-   Crea una sesión de Stripe Checkout y devuelve la URL de pago. */
+   Crea una sesión de Stripe Checkout y devuelve la URL de pago.
+
+   COMPRA SIN CUENTA (24-dic-2026): con `guest: 1` y sin sesión, el
+   cobro se crea sin usuario —el correo lo pide Stripe— y la cuenta se
+   resuelve al volver del pago (lib/invitado.js → duenoDeSesion). Un
+   invitado paga precio de lista: fundador, upgrade, regreso y el
+   candado de "ya lo tienes" necesitan saber quién es, o sea sesión. */
 const Stripe = require('stripe');
 const { getUserFromToken, getEntitlement, getEntitlements, productsForPlan } = require('../lib/supabaseAdmin');
 const { discountFor, priceWith, labelWith } = require('../lib/discounts');
@@ -107,7 +113,10 @@ module.exports = async function handler(req, res) {
     const discount = discountFor(discountCode, plan);
 
     const user = await getUserFromToken(bearer(req));
-    if (!user) return res.status(401).json({ error: 'Inicia sesión primero.' });
+    /* Sin sesión solo se cobra si el checkout lo pidió como invitado:
+       una sesión vencida NO debe caer aquí en silencio y perder su
+       precio de cliente. */
+    if (!user && !(body && body.guest)) return res.status(401).json({ error: 'Inicia sesión primero.' });
 
     /* Plan "a elegir" (tres_mensual): la elección llega del checkout
        y se valida aquí (exactamente 3 modelos válidos). Viaja en la
@@ -117,12 +126,13 @@ module.exports = async function handler(req, res) {
     if (isChoosePlan(plan)) {
       models = validChoice(plan, body && body.models);
       if (!models) return res.status(400).json({ error: `Elige exactamente ${chooseCount(plan)} modelos.` });
-      try { await saveChoice(user.id, plan, models); } catch (e) { console.error('stripe-create: elección no respaldada', e.message); }
+      /* invitado: la elección viaja solo en la metadata (el respaldo va por usuario) */
+      if (user) { try { await saveChoice(user.id, plan, models); } catch (e) { console.error('stripe-create: elección no respaldada', e.message); } }
     }
     /* Accesos actuales de ESTE usuario (filas expandidas por producto):
        deciden la excepción de los retirados, el candado de "ya lo
        tienes" y los precios especiales. Nunca lo que diga el navegador. */
-    const ents = await getEntitlements(user.id, user.email);
+    const ents = user ? await getEntitlements(user.id, user.email) : [];
 
     /* Un plan retirado no se vende — salvo ofertas prometidas
        vigentes: el upgrade de $199 de los mensuales fundador a su
@@ -178,7 +188,7 @@ module.exports = async function handler(req, res) {
       return res.status(400).json({ error: 'Ese plan no está disponible en esa moneda. Intenta de nuevo o paga con Mercado Pago.' });
     }
     /* quien canceló alguna vez ya no tiene precio de fundador */
-    const sinFundador = await perdioFundador(user.id).catch(() => false);
+    const sinFundador = user ? await perdioFundador(user.id).catch(() => false) : false;
     const oferta = precioDe(plan, ents, MONEDA, { sinFundador });
     const precioBase = oferta ? oferta.price : lista;
     const p = {
@@ -188,7 +198,10 @@ module.exports = async function handler(req, res) {
     };
     /* metadata que leen stripe-capture (alta) y stripe-webhook
        (renovaciones): user_id, plan y, en "a elegir", los modelos. */
-    const META = models ? { user_id: user.id, plan, models: models.join(',') } : { user_id: user.id, plan };
+    const QUIEN = user ? { user_id: user.id } : { guest: '1' };
+    const META = models ? { ...QUIEN, plan, models: models.join(',') } : { ...QUIEN, plan };
+    /* con cuenta, Stripe ya trae su correo; el invitado lo escribe allá */
+    const CORREO = user ? { customer_email: user.email } : {};
     /* Quien compra desde /en/ regresa a /en/checkout.html. */
     const SITE_URL = siteUrl(req) + require('../lib/en').prefijo(req);
 
@@ -202,7 +215,7 @@ module.exports = async function handler(req, res) {
       /* Oferta de regreso (lib/retencion): mismo plan que se le ofrece →
          su precio de lista como base y un cupón `once` por el descuento, que Stripe
          aplica a UN cobro y después cobra normal. */
-      const regreso = body && body.regreso
+      const regreso = user && body && body.regreso
         ? await regresoPara(user.id, ents, MONEDA).catch(e => { console.error('stripe-create regreso:', e.message); return null; })
         : null;
       const conRegreso = regreso && regreso.plan === plan ? regreso : null;
@@ -228,7 +241,7 @@ module.exports = async function handler(req, res) {
         success_url: `${SITE_URL}/checkout.html?plan=${plan}&via=stripe&session_id={CHECKOUT_SESSION_ID}`,
         cancel_url: `${SITE_URL}/checkout.html?plan=${plan}`,
         metadata: META,
-        customer_email: user.email,
+        ...CORREO,
       };
       if (conRegreso) {
         /* monto fijo (no porcentaje): así Stripe cobra EXACTO el precio
@@ -253,7 +266,7 @@ module.exports = async function handler(req, res) {
         /* Rollover: lo pagado por el Pase (24 h) o la Semana (48 h)
            se descuenta del primer mes del plan mensual con MLB. */
         const includesMlb = plan === 'mlb_fundador' || plan === 'combo_total';
-        const ent = includesMlb ? await getEntitlement(user.id, user.email, 'mlb') : null;
+        const ent = includesMlb && user ? await getEntitlement(user.id, user.email, 'mlb') : null;
         const credit = upgradeCreditFor(ent, MONEDA); // en la moneda del cobro, o 0
         if (credit > 0) {
           const coupon = await stripe.coupons.create({
@@ -298,7 +311,7 @@ module.exports = async function handler(req, res) {
     /* Crédito de la Semana MLB (48 h) hacia los pases completos:
        antes apuntaba a los mensuales (retirados 27-jul). No se
        encima con los precios especiales de arriba. */
-    if (!permDisc && !upgrade && (plan === 'mlb_temporada' || plan === 'combo_2026')) {
+    if (user && !permDisc && !upgrade && (plan === 'mlb_temporada' || plan === 'combo_2026')) {
       const ent = await getEntitlement(user.id, user.email, 'mlb');
       const credit = upgradeCreditFor(ent, MONEDA); // en la moneda del cobro, o 0
       if (credit > 0) {
@@ -320,8 +333,8 @@ module.exports = async function handler(req, res) {
       mode: 'payment',
       success_url: `${SITE_URL}/checkout.html?plan=${plan}&via=stripe&session_id={CHECKOUT_SESSION_ID}`,
       cancel_url: `${SITE_URL}/checkout.html?plan=${plan}`,
-      metadata: { user_id: user.id, plan },
-      customer_email: user.email,
+      metadata: META,
+      ...CORREO,
     });
 
     return res.status(200).json({ url: session.url });

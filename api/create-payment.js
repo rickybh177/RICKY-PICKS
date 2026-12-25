@@ -3,6 +3,14 @@
    Crea una preferencia de pago en Mercado Pago y devuelve la URL
    del checkout. El precio se toma del servidor, nunca del cliente.
    El acceso se concede en /api/mp-webhook cuando el pago se aprueba.
+
+   COMPRA SIN CUENTA (24-dic-2026, lib/invitado.js): Mercado Pago exige
+   un correo para la suscripción, así que el invitado manda SOLO su
+   correo (`guest: 1, email`). Con él se crea la cuenta pendiente y el
+   resto corre igual que siempre. Al volver del pago aterriza en el
+   checkout con su enlace de reclamo (`u` + `k`) y ahí le pone
+   contraseña (api/crear-cuenta.js). Si el correo ya tenía cuenta de
+   verdad, se le pide iniciar sesión: sus precios y su acceso viven ahí.
    ============================================================ */
 const { PLANS, isSubscription, isUpcoming, isChoosePlan, chooseCount, validChoice, comboPermanentDiscount, monthlyUpgradeFor, precioDe, productsAlreadyCovered, FULL_PASS_PLANS } = require('../lib/plans');
 const { saveChoice, reasonWith } = require('../lib/choices');
@@ -10,6 +18,7 @@ const { getUserFromToken, getEntitlements, productsForPlan } = require('../lib/s
 const { regresoPara, marcaOfertaUsada, anotaRestauracionMP } = require('../lib/retencion');
 const { perdioFundador } = require('../lib/cancelaciones');
 const { discountFor, priceWith, labelWith } = require('../lib/discounts');
+const { cuentaPorCorreo, esPendiente, nuevaLlave, guardaClaim } = require('../lib/invitado');
 
 function bearer(req) {
   const h = req.headers.authorization || '';
@@ -72,14 +81,29 @@ module.exports = async function handler(req, res) {
     return res.status(500).json({ error: 'El cobro no está configurado todavía.' });
   }
 
-  // Requiere sesión: el acceso se asocia a la cuenta del comprador.
-  const user = await getUserFromToken(bearer(req));
+  let body = req.body;
+  if (typeof body === 'string') { try { body = JSON.parse(body); } catch { body = {}; } }
+
+  // El acceso se asocia a la cuenta del comprador: la de su sesión o,
+  // si compra sin cuenta, la pendiente de su correo.
+  let user = await getUserFromToken(bearer(req));
+  let llave = null; // solo invitados: su enlace de reclamo
+  if (!user && body && body.guest) {
+    let c;
+    try { c = await cuentaPorCorreo(body.email); }
+    catch (e) {
+      if (!e.publico) console.error('create-payment invitado:', e);
+      return res.status(e.publico ? 400 : 502).json({ error: e.publico || 'No se pudo abrir el pago. Intenta de nuevo.' });
+    }
+    if (!esPendiente(c.user)) {
+      return res.status(409).json({ error: 'Ese correo ya tiene cuenta. Inicia sesión para comprar.', login: true });
+    }
+    user = c.user;
+    llave = nuevaLlave();
+  }
   if (!user) {
     return res.status(401).json({ error: 'Inicia sesión para comprar.' });
   }
-
-  let body = req.body;
-  if (typeof body === 'string') { try { body = JSON.parse(body); } catch { body = {}; } }
   const planId = body && body.plan;
   const plan = PLANS[planId];
   /* price > 0 también excluye los planes permanentes (price 0): esos
@@ -170,6 +194,10 @@ module.exports = async function handler(req, res) {
   }
 
   const base = siteUrl(req);
+  /* Invitado: vuelve al checkout a crear su cuenta, no al modelo (sin
+     sesión no vería nada). `cola` son los mismos parámetros de pago que
+     llevaría al modelo; el checkout se los pasa al entrar. */
+  const reclamo = cola => `${base}${EN ? '/en' : ''}/checkout.html?plan=${planId}&via=mp&u=${user.id}&k=${llave}&${cola}`;
 
   /* ---- Mensuales (MLB, Liga MX, Combo): SUSCRIPCIÓN de Mercado
      Pago (preapproval). Cargo automático cada mes; el alta y las
@@ -219,7 +247,7 @@ module.exports = async function handler(req, res) {
             transaction_amount: montoMensual,
             currency_id: MONEDA,
           },
-          back_url: `${base}/${subDest}${sep(subDest)}pago=ok`,
+          back_url: llave ? reclamo('pago=ok') : `${base}/${subDest}${sep(subDest)}pago=ok`,
           status: 'pending',
         }),
       });
@@ -227,6 +255,12 @@ module.exports = async function handler(req, res) {
       if (!mpRes.ok || !data.init_point) {
         console.error('Mercado Pago preapproval error:', data);
         return res.status(502).json({ error: 'No se pudo abrir la suscripción. Intenta con tarjeta.' });
+      }
+      if (llave) {
+        /* Sin el enlace guardado el invitado pagaría y no podría crear
+           su cuenta: mejor no abrir el pago. */
+        try { await guardaClaim(user, llave, { pre: data.id, plan: planId }); }
+        catch (e) { console.error('create-payment: reclamo no guardado', e.message); return res.status(502).json({ error: 'No se pudo abrir la suscripción. Intenta con tarjeta.' }); }
       }
       if (conRegreso) {
         /* Lo que el webhook necesita para regresar el precio tras el
@@ -262,8 +296,8 @@ module.exports = async function handler(req, res) {
     back_urls: {
       // `plan` viaja de vuelta para que el Pixel de Meta pueda
       // reportar la compra (public/meta-purchase.js).
-      success: `${base}/${dest}${q}pago=ok&plan=${plan.id}&val=${finalPrice}`,
-      pending: `${base}/${dest}${q}pago=pendiente`,
+      success: llave ? reclamo(`pago=ok&val=${finalPrice}`) : `${base}/${dest}${q}pago=ok&plan=${plan.id}&val=${finalPrice}`,
+      pending: llave ? reclamo('pago=pendiente') : `${base}/${dest}${q}pago=pendiente`,
       failure: `${base}${EN ? '/en' : ''}/checkout.html?plan=${plan.id}&pago=error`,
     },
     // auto_return solo funciona con URLs HTTPS públicas (no localhost)
@@ -292,6 +326,10 @@ module.exports = async function handler(req, res) {
     const checkout_url = data.init_point || data.sandbox_init_point;
     if (!checkout_url) {
       return res.status(502).json({ error: 'No se pudo abrir el pago. Intenta de nuevo.' });
+    }
+    if (llave) {
+      try { await guardaClaim(user, llave, { pre: null, plan: planId }); }
+      catch (e) { console.error('create-payment: reclamo no guardado', e.message); return res.status(502).json({ error: 'No se pudo abrir el pago. Intenta de nuevo.' }); }
     }
     return res.status(200).json({ checkout_url });
   } catch (e) {

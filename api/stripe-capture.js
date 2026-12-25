@@ -1,9 +1,15 @@
-/* GET /api/stripe-capture?session_id=XXX&user_id=XXX&plan=XXX
-   Verifica la sesión de Stripe y otorga el plan al usuario. */
+/* GET /api/stripe-capture?session_id=XXX
+   Verifica la sesión de Stripe y otorga el plan al usuario.
+
+   Compra sin cuenta (lib/invitado.js): el dueño es la cuenta del correo
+   que el cliente dio en Stripe. La respuesta trae `invitado: { email,
+   estado }` para que el checkout le pida crear su contraseña ('nueva')
+   o iniciar sesión ('existente'). */
 const Stripe = require('stripe');
 const { grantEntitlement } = require('../lib/supabaseAdmin');
 const { cancelOtherRecurring, cancelCoveredRecurring } = require('../lib/cancel-recurring');
 const { FULL_PASS_PLANS, isSubscription } = require('../lib/plans');
+const { duenoDeSesion } = require('../lib/invitado');
 
 const stripe = Stripe(process.env.STRIPE_SECRET_KEY);
 
@@ -21,8 +27,8 @@ module.exports = async function handler(req, res) {
       return res.status(402).json({ error: 'Pago no completado.' });
     }
 
-    const userId = session.metadata && session.metadata.user_id;
     const plan   = session.metadata && session.metadata.plan;
+    const { userId, invitado } = await duenoDeSesion(stripe, session);
     if (!userId || !plan) return res.status(400).json({ error: 'Metadatos inválidos.' });
 
     // "a elegir": los modelos vienen en la metadata (models: "a,b,c")
@@ -52,7 +58,7 @@ module.exports = async function handler(req, res) {
        el Pixel de Meta para reportar la compra. */
     const value = Number.isFinite(session.amount_total) ? session.amount_total / 100 : null;
     const currency = (session.currency || 'mxn').toUpperCase();
-    return res.status(200).json({ ok: true, plan, value, currency });
+    return res.status(200).json({ ok: true, plan, value, currency, ...(invitado ? { invitado } : {}) });
   } catch (e) {
     console.error('stripe-capture:', e);
     return res.status(500).json({ error: 'Error interno: ' + e.message });
