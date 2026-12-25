@@ -1231,7 +1231,7 @@ if(plan){
    de pago, que en celular es lo primero que se ve).
    No sale si hay un precio especial (código, regreso, upgrade): el "por
    tanto más" se calcula contra el precio de lista y ahí mentiría. */
-var reofertaCerrada = false, reofertaElige = false;
+var resumenElegido = false, reofertaElige = false;
 /* Prende o apaga un modelo del plan "a elegir". Lo usan el selector de
    la tarjeta azul y el del paso de pago: una sola regla para los dos. */
 function alternaModelo(m){
@@ -1247,8 +1247,9 @@ function alternaModelo(m){
 }
 /* El cuadro de resumen como opción (24-dic-2026, lo pidió el dueño):
    mientras hay oferta de subir de plan, tocar el resumen es elegir el
-   plan que ya trae. Hace lo mismo que "No, seguir...": cierra la oferta
-   y deja el resumen marcado como el elegido. */
+   plan que ya trae. Hace lo mismo que "No, seguir...": deja el resumen
+   marcado como el elegido. La oferta NO se cierra (el dueño pidió que
+   siga a la vista): se puede subir de plan hasta el último momento. */
 function resumenOpcion(elige){
   const sum = document.getElementById('summaryBox');
   if(!sum) return;
@@ -1288,7 +1289,7 @@ function pintaReoferta(){
   const hoy = listaDe(MONEDA);
   const px = dest ? (MONEDA === 'USD' ? dest.price_usd : dest.price) : null;
   const n = dest ? (dest.choose || (dest.products || []).length) : 0;
-  if(!dest || reofertaCerrada || _descuento || _oferta || hoy == null || px == null || !n || px <= hoy){ box.style.display = 'none'; resumenOpcion(null); return; }
+  if(!dest || _descuento || _oferta || hoy == null || px == null || !n || px <= hoy){ box.style.display = 'none'; resumenOpcion(null); return; }
   const dif = px - hoy;
   const cada = MONEDA === 'USD' ? money(Math.round(px / n * 100) / 100) : money(Math.round(px / n));
   /* Lo que ya trae elegido (su modelo, o los del plan a elegir) viaja
@@ -1303,16 +1304,15 @@ function pintaReoferta(){
     '<button type="button" class="su-no" id="suNo">' + (solo ? 'No, keep just ' + MODEL_NAME[solo] : 'No, keep ' + CHOOSE_N + ' models') + '</button></div>';
   box.style.display = 'block';
   /* Un clic en cualquier parte del recuadro cambia de plan (lo pidió el
-     dueño el 24-dic-2026); solo el "No, seguir..." lo cierra. */
+     dueño el 24-dic-2026); el "No, seguir..." elige el plan que ya trae. */
   box.classList.add('su-clic');
-  const meQuedo = () => {
-    reofertaCerrada = true;
-    box.style.display = 'none';
-    resumenOpcion(null);
+  const marca = () => {
     document.getElementById('summaryBox').classList.add('sum-ok');
     document.getElementById('summaryLbl').textContent = '✓ Your plan';
   };
-  resumenOpcion(meQuedo);
+  const meQuedo = () => { resumenElegido = true; resumenOpcion(null); marca(); };
+  if(resumenElegido) marca();
+  resumenOpcion(resumenElegido ? null : meQuedo);
   box.onclick = e => {
     if(e.target.closest('#suNo')){ meQuedo(); return; }
     const mods = dest.choose ? ALL_MODELS.filter(m => ya.includes(m)) : [];
