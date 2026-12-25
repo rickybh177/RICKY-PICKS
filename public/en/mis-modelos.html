@@ -202,26 +202,6 @@ src="https://www.facebook.com/tr?id=1031713479672830&ev=PageView&noscript=1"
     <div class="fin-aviso" id="finAviso" hidden></div>
 
     <div class="models">
-      <!-- MLB fuera de temporada (2-nov-2026): escondida hasta marzo -->
-      <div class="model-card" hidden>
-        <div class="mc-top">
-          <span class="mc-ico">⚾</span>
-          <span class="mc-chip" id="chipMlb">No access</span>
-        </div>
-        <h2>MLB Model</h2>
-        <p>Every game simulated 10,000 times, at-bat by at-bat. PICK / MAYBE / SKIP calls every day.</p>
-        <a class="mc-cta" id="ctaMlb" href="/mlb.html">Open model →</a>
-      </div>
-
-      <div class="model-card">
-        <div class="mc-top">
-          <span class="mc-ico">⚽</span>
-          <span class="mc-chip" id="chipMx">No access</span>
-        </div>
-        <h2>Liga MX Model</h2>
-        <p>Works out the exact probability of every possible score and adjusts for the stadium's real altitude. Apertura 2026.</p>
-        <a class="mc-cta" id="ctaMx" href="/en/mx.html">Open model →</a>
-      </div>
 
       <div class="model-card">
         <div class="mc-top">
@@ -243,6 +223,33 @@ src="https://www.facebook.com/tr?id=1031713479672830&ev=PageView&noscript=1"
         <p>Every game worked out possession by possession: moneyline, spread, total, 1st half and player props, with the day's injuries priced in. 2026-27 season.</p>
         <a class="mc-cta" id="ctaNba" href="/en/nba.html">Open model →</a>
       </div>
+      <div class="model-card" id="cardNhl">
+        <div class="mc-top">
+          <span class="mc-ico">🏒</span>
+          <span class="mc-chip" id="chipNhl">No access</span>
+        </div>
+        <h2>NHL Model</h2>
+        <p>Every NHL game: moneyline, puck line and total, with a clear verdict against the real odds. 2026-27 season.</p>
+        <a class="mc-cta" id="ctaNhl" href="/en/nhl.html">Open model →</a>
+      </div>
+      <div class="model-card" id="cardMls">
+        <div class="mc-top">
+          <span class="mc-ico">🇺🇸</span>
+          <span class="mc-chip" id="chipMls">No access</span>
+        </div>
+        <h2>MLS Model</h2>
+        <p>MLS regular season and playoffs, every match worked out score by score, with a clear verdict against the real odds.</p>
+        <a class="mc-cta" id="ctaMls" href="/en/europa.html?liga=mls">Open model →</a>
+      </div>
+      <div class="model-card">
+        <div class="mc-top">
+          <span class="mc-ico">🏆</span>
+          <span class="mc-chip" id="chipUcl">No access</span>
+        </div>
+        <h2>Champions League Model</h2>
+        <p>From the league phase to the final: every match worked out score by score, with all 36 clubs rated on the same scale and a clear verdict against the real odds. 2026-27 season.</p>
+        <a class="mc-cta" id="ctaUcl" href="/en/europa.html?liga=ucl">Open model →</a>
+      </div>
 
       <!-- Ligas europeas: cuatro modelos, cuatro tarjetas (cada liga
            tiene su propio acceso: epl / laliga / bundesliga / ucl). -->
@@ -254,6 +261,16 @@ src="https://www.facebook.com/tr?id=1031713479672830&ev=PageView&noscript=1"
         <h2>Premier League Model</h2>
         <p>All 38 Premier League matchdays, every match worked out score by score, with a clear verdict against the real odds. 2026-27 season.</p>
         <a class="mc-cta" id="ctaEpl" href="/en/europa.html?liga=epl">Open model →</a>
+      </div>
+
+      <div class="model-card">
+        <div class="mc-top">
+          <span class="mc-ico">⚽</span>
+          <span class="mc-chip" id="chipMx">No access</span>
+        </div>
+        <h2>Liga MX Model</h2>
+        <p>Works out the exact probability of every possible score and adjusts for the stadium's real altitude. Apertura 2026.</p>
+        <a class="mc-cta" id="ctaMx" href="/en/mx.html">Open model →</a>
       </div>
       <div class="model-card">
         <div class="mc-top">
@@ -273,16 +290,6 @@ src="https://www.facebook.com/tr?id=1031713479672830&ev=PageView&noscript=1"
         <p>All 34 Bundesliga matchdays, every match worked out score by score, with a clear verdict against the real odds. 2026-27 season.</p>
         <a class="mc-cta" id="ctaBundesliga" href="/en/europa.html?liga=bundesliga">Open model →</a>
       </div>
-      <div class="model-card">
-        <div class="mc-top">
-          <span class="mc-ico">🏆</span>
-          <span class="mc-chip" id="chipUcl">No access</span>
-        </div>
-        <h2>Champions League Model</h2>
-        <p>From the league phase to the final: every match worked out score by score, with all 36 clubs rated on the same scale and a clear verdict against the real odds. 2026-27 season.</p>
-        <a class="mc-cta" id="ctaUcl" href="/en/europa.html?liga=ucl">Open model →</a>
-      </div>
-      <!-- 11-nov-2026: seis modelos más -->
       <div class="model-card" id="cardSeriea">
         <div class="mc-top">
           <span class="mc-ico">🇮🇹</span>
@@ -319,23 +326,15 @@ src="https://www.facebook.com/tr?id=1031713479672830&ev=PageView&noscript=1"
         <p>From the league phase to the final: all 36 clubs rated on the same scale, every match worked out score by score. 2026-27 season.</p>
         <a class="mc-cta" id="ctaUecl" href="/en/europa.html?liga=uecl">Open model →</a>
       </div>
-      <div class="model-card" id="cardMls">
+      <!-- MLB fuera de temporada (2-nov-2026): escondida hasta marzo -->
+      <div class="model-card" hidden>
         <div class="mc-top">
-          <span class="mc-ico">🇺🇸</span>
-          <span class="mc-chip" id="chipMls">No access</span>
+          <span class="mc-ico">⚾</span>
+          <span class="mc-chip" id="chipMlb">No access</span>
         </div>
-        <h2>MLS Model</h2>
-        <p>MLS regular season and playoffs, every match worked out score by score, with a clear verdict against the real odds.</p>
-        <a class="mc-cta" id="ctaMls" href="/en/europa.html?liga=mls">Open model →</a>
-      </div>
-      <div class="model-card" id="cardNhl">
-        <div class="mc-top">
-          <span class="mc-ico">🏒</span>
-          <span class="mc-chip" id="chipNhl">No access</span>
-        </div>
-        <h2>NHL Model</h2>
-        <p>Every NHL game: moneyline, puck line and total, with a clear verdict against the real odds. 2026-27 season.</p>
-        <a class="mc-cta" id="ctaNhl" href="/en/nhl.html">Open model →</a>
+        <h2>MLB Model</h2>
+        <p>Every game simulated 10,000 times, at-bat by at-bat. PICK / MAYBE / SKIP calls every day.</p>
+        <a class="mc-cta" id="ctaMlb" href="/mlb.html">Open model →</a>
       </div>
     </div>
 
@@ -572,7 +571,7 @@ async function boot(){
    El servidor (api/swap-model.js) decide todo; aquí solo se ofrece
    quitar uno de los tres y meter otro. */
 const NOMBRE = { mlb:'MLB', mx:'Liga MX', nfl:'NFL', epl:'Premier League', laliga:'LaLiga', bundesliga:'Bundesliga', ucl:'Champions League', nba:'NBA', seriea:'Serie A', ligue1:'Ligue 1', uel:'Europa League', uecl:'Conference League', mls:'MLS', nhl:'NHL' };
-const TODOS = ['mx','nfl','epl','laliga','bundesliga','ucl','nba','nhl','seriea','ligue1','uel','uecl','mls'];   // sin MLB: fuera de temporada
+const TODOS = ['nfl','nba','nhl','mls','ucl','epl','mx','laliga','bundesliga','seriea','ligue1','uel','uecl'];   // sin MLB: fuera de temporada
 const fechaMX = iso => { try { return new Date(iso).toLocaleDateString('en-US', { day:'numeric', month:'long' }); } catch(e){ return ''; } };
 const selModelo = (id, opts) => '<select id="' + id + '" style="font:inherit;font-size:0.85rem;padding:9px 12px;border-radius:10px;border:1px solid var(--line);background:#fff;color:var(--ink)">' +
   opts.map(p => '<option value="' + p + '">' + NOMBRE[p] + '</option>').join('') + '</select>';
@@ -785,7 +784,6 @@ document.getElementById('signOutBtn').addEventListener('click', async () => {
 window.addEventListener('pageshow', (e) => { if(e.persisted) boot(); });
 boot();
 </script>
-<!-- aviso de lanzamiento NBA (27-oct-2026): a todos, 3 veces por cuenta (o por navegador sin sesión); quitar cuando ya no haga falta -->
 <script src="/en/telefono.js"></script>
 <script src="/en/telefono-aviso.js" defer></script>
 <script src="/huella.js" defer></script>

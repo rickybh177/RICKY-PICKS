@@ -408,19 +408,19 @@ src="https://www.facebook.com/tr?id=1031713479672830&ev=PageView&noscript=1"
 <main>
   <div class="wrap">
     <div class="model-toggle" role="tablist" aria-label="Switch model">
-      <a href="/en/producto.html?m=mx"  data-m="mx"  role="tab">⚽ Liga MX</a>
       <a href="/en/producto.html?m=nfl" data-m="nfl" role="tab">🏈 NFL</a>
-      <a href="/en/producto.html?m=epl" data-m="epl" role="tab">🏴󠁧󠁢󠁥󠁮󠁧󠁿 Premier</a>
-      <a href="/en/producto.html?m=laliga" data-m="laliga" role="tab">🇪🇸 LaLiga</a>
-      <a href="/en/producto.html?m=bundesliga" data-m="bundesliga" role="tab">🇩🇪 Bundesliga</a>
-      <a href="/en/producto.html?m=ucl" data-m="ucl" role="tab">🏆 Champions</a>
       <a href="/en/producto.html?m=nba" data-m="nba" role="tab">🏀 NBA</a>
       <a href="/en/producto.html?m=nhl" data-m="nhl" role="tab">🏒 NHL</a>
+      <a href="/en/producto.html?m=mls" data-m="mls" role="tab">🇺🇸 MLS</a>
+      <a href="/en/producto.html?m=ucl" data-m="ucl" role="tab">🏆 Champions</a>
+      <a href="/en/producto.html?m=epl" data-m="epl" role="tab">🏴󠁧󠁢󠁥󠁮󠁧󠁿 Premier</a>
+      <a href="/en/producto.html?m=mx"  data-m="mx"  role="tab">⚽ Liga MX</a>
+      <a href="/en/producto.html?m=laliga" data-m="laliga" role="tab">🇪🇸 LaLiga</a>
+      <a href="/en/producto.html?m=bundesliga" data-m="bundesliga" role="tab">🇩🇪 Bundesliga</a>
       <a href="/en/producto.html?m=seriea" data-m="seriea" role="tab">🇮🇹 Serie A</a>
       <a href="/en/producto.html?m=ligue1" data-m="ligue1" role="tab">🇫🇷 Ligue 1</a>
       <a href="/en/producto.html?m=uel" data-m="uel" role="tab">🏆 Europa League</a>
       <a href="/en/producto.html?m=uecl" data-m="uecl" role="tab">🏆 Conference</a>
-      <a href="/en/producto.html?m=mls" data-m="mls" role="tab">🇺🇸 MLS</a>
     </div>
 
     <div class="cols">
@@ -664,7 +664,7 @@ async function sincronizaOfertas() {
 }
 
 /* Los modelos que se pueden elegir (orden canónico de lib/plans.js; MLB fuera de temporada) */
-const TODOS = ['mx','nfl','epl','laliga','bundesliga','ucl','nba','nhl','seriea','ligue1','uel','uecl','mls'];
+const TODOS = ['nfl','nba','nhl','mls','ucl','epl','mx','laliga','bundesliga','seriea','ligue1','uel','uecl'];
 const NOMBRE = { mlb:'MLB', mx:'Liga MX', nfl:'NFL', epl:'Premier League', laliga:'LaLiga', bundesliga:'Bundesliga', ucl:'Champions League', nba:'NBA', seriea:'Serie A', ligue1:'Ligue 1', uel:'Europa League', uecl:'Conference League', mls:'MLS', nhl:'NHL' };
 const ICONO = { mlb:'⚾', mx:'⚽', nfl:'🏈', epl:'🏴󠁧󠁢󠁥󠁮󠁧󠁿', laliga:'🇪🇸', bundesliga:'🇩🇪', ucl:'🏆', nba:'🏀', seriea:'🇮🇹', ligue1:'🇫🇷', uel:'🏆', uecl:'🏆', mls:'🇺🇸', nhl:'🏒' };
 /* elección de los planes "a elegir" (tres y cinco la comparten; el tope

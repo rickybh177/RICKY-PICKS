@@ -829,7 +829,7 @@ const NEXT = (() => { const n = params.get('next') || ''; return /^\/[a-z0-9\-._
    aquí mismo (chips en la tarjeta). El servidor exige exactamente 3
    válidos; aquí solo se refleja. */
 /* MLB fuera de temporada (2-nov-2026): no se puede elegir en el plan de tres hasta marzo */
-const ALL_MODELS = ['mx','nfl','epl','laliga','bundesliga','ucl','nba','seriea','ligue1','uel','uecl','mls','nhl'];
+const ALL_MODELS = ['nfl','nba','nhl','mls','mx','ucl','epl','laliga','bundesliga','seriea','ligue1','uel','uecl'];
 const MODEL_NAME = { mlb:'MLB', mx:'Liga MX', nfl:'NFL', epl:'Premier League', laliga:'LaLiga', bundesliga:'Bundesliga', ucl:'Champions League', nba:'NBA', seriea:'Serie A', ligue1:'Ligue 1', uel:'Europa League', uecl:'Conference League', mls:'MLS', nhl:'NHL' };
 const MODEL_ICO = { mlb:'⚾', mx:'⚽', nfl:'🏈', epl:'🏴󠁧󠁢󠁥󠁮󠁧󠁿', laliga:'🇪🇸', bundesliga:'🇩🇪', ucl:'🏆', nba:'🏀', seriea:'🇮🇹', ligue1:'🇫🇷', uel:'🏆', uecl:'🏆', mls:'🇺🇸', nhl:'🏒' };
 const CHOOSE_N = (PLANS[planId] && PLANS[planId].choose) || 0;

@@ -201,26 +201,6 @@ src="https://www.facebook.com/tr?id=1031713479672830&ev=PageView&noscript=1"
     <div class="fin-aviso" id="finAviso" hidden></div>
 
     <div class="models">
-      <!-- MLB fuera de temporada (2-nov-2026): escondida hasta marzo -->
-      <div class="model-card" hidden>
-        <div class="mc-top">
-          <span class="mc-ico">⚾</span>
-          <span class="mc-chip" id="chipMlb">Sin acceso</span>
-        </div>
-        <h2>Modelo MLB</h2>
-        <p>Cada juego simulado 10,000 veces, turno al bate por turno al bate. Picks PICK / MAYBE / SKIP todos los días.</p>
-        <a class="mc-cta" id="ctaMlb" href="/mlb.html">Abrir modelo →</a>
-      </div>
-
-      <div class="model-card">
-        <div class="mc-top">
-          <span class="mc-ico">⚽</span>
-          <span class="mc-chip" id="chipMx">Sin acceso</span>
-        </div>
-        <h2>Modelo Liga MX</h2>
-        <p>Calcula la probabilidad exacta de cada marcador posible y corrige por la altitud real de la sede. Apertura 2026.</p>
-        <a class="mc-cta" id="ctaMx" href="/mx.html">Abrir modelo →</a>
-      </div>
 
       <div class="model-card">
         <div class="mc-top">
@@ -241,6 +221,43 @@ src="https://www.facebook.com/tr?id=1031713479672830&ev=PageView&noscript=1"
         <h2>Modelo NBA</h2>
         <p>Cada juego calculado posesión por posesión: ganador, hándicap, total, 1ª mitad y props de jugador, con las bajas del día descontadas. Temporada 2026-27.</p>
         <a class="mc-cta" id="ctaNba" href="/nba.html">Abrir modelo →</a>
+      </div>
+      <div class="model-card" id="cardNhl">
+        <div class="mc-top">
+          <span class="mc-ico">🏒</span>
+          <span class="mc-chip" id="chipNhl">Sin acceso</span>
+        </div>
+        <h2>Modelo NHL</h2>
+        <p>Cada juego de la NHL: ganador, línea de gol y total, con veredicto claro contra los momios reales. Temporada 2026-27.</p>
+        <a class="mc-cta" id="ctaNhl" href="/nhl.html">Abrir modelo →</a>
+      </div>
+      <div class="model-card" id="cardMls">
+        <div class="mc-top">
+          <span class="mc-ico">🇺🇸</span>
+          <span class="mc-chip" id="chipMls">Sin acceso</span>
+        </div>
+        <h2>Modelo MLS</h2>
+        <p>Temporada regular y playoffs de la MLS, cada partido resuelto marcador por marcador, con veredicto claro contra los momios reales.</p>
+        <a class="mc-cta" id="ctaMls" href="/europa.html?liga=mls">Abrir modelo →</a>
+      </div>
+
+      <div class="model-card">
+        <div class="mc-top">
+          <span class="mc-ico">⚽</span>
+          <span class="mc-chip" id="chipMx">Sin acceso</span>
+        </div>
+        <h2>Modelo Liga MX</h2>
+        <p>Calcula la probabilidad exacta de cada marcador posible y corrige por la altitud real de la sede. Apertura 2026.</p>
+        <a class="mc-cta" id="ctaMx" href="/mx.html">Abrir modelo →</a>
+      </div>
+      <div class="model-card">
+        <div class="mc-top">
+          <span class="mc-ico">🏆</span>
+          <span class="mc-chip" id="chipUcl">Sin acceso</span>
+        </div>
+        <h2>Modelo Champions League</h2>
+        <p>De la fase de liga a la final: cada partido resuelto marcador por marcador, con los 36 clubes puestos en la misma escala y veredicto claro contra los momios reales. Temporada 2026-27.</p>
+        <a class="mc-cta" id="ctaUcl" href="/europa.html?liga=ucl">Abrir modelo →</a>
       </div>
 
       <!-- Ligas europeas: cuatro modelos, cuatro tarjetas (cada liga
@@ -272,16 +289,6 @@ src="https://www.facebook.com/tr?id=1031713479672830&ev=PageView&noscript=1"
         <p>Las 34 jornadas de Bundesliga, cada partido resuelto marcador por marcador, con veredicto claro contra los momios reales. Temporada 2026-27.</p>
         <a class="mc-cta" id="ctaBundesliga" href="/europa.html?liga=bundesliga">Abrir modelo →</a>
       </div>
-      <div class="model-card">
-        <div class="mc-top">
-          <span class="mc-ico">🏆</span>
-          <span class="mc-chip" id="chipUcl">Sin acceso</span>
-        </div>
-        <h2>Modelo Champions League</h2>
-        <p>De la fase de liga a la final: cada partido resuelto marcador por marcador, con los 36 clubes puestos en la misma escala y veredicto claro contra los momios reales. Temporada 2026-27.</p>
-        <a class="mc-cta" id="ctaUcl" href="/europa.html?liga=ucl">Abrir modelo →</a>
-      </div>
-      <!-- 11-nov-2026: seis modelos más -->
       <div class="model-card" id="cardSeriea">
         <div class="mc-top">
           <span class="mc-ico">🇮🇹</span>
@@ -318,23 +325,15 @@ src="https://www.facebook.com/tr?id=1031713479672830&ev=PageView&noscript=1"
         <p>De la fase de liga a la final: los 36 clubes puestos en la misma escala, cada partido resuelto marcador por marcador. Temporada 2026-27.</p>
         <a class="mc-cta" id="ctaUecl" href="/europa.html?liga=uecl">Abrir modelo →</a>
       </div>
-      <div class="model-card" id="cardMls">
+      <!-- MLB fuera de temporada (2-nov-2026): escondida hasta marzo -->
+      <div class="model-card" hidden>
         <div class="mc-top">
-          <span class="mc-ico">🇺🇸</span>
-          <span class="mc-chip" id="chipMls">Sin acceso</span>
+          <span class="mc-ico">⚾</span>
+          <span class="mc-chip" id="chipMlb">Sin acceso</span>
         </div>
-        <h2>Modelo MLS</h2>
-        <p>Temporada regular y playoffs de la MLS, cada partido resuelto marcador por marcador, con veredicto claro contra los momios reales.</p>
-        <a class="mc-cta" id="ctaMls" href="/europa.html?liga=mls">Abrir modelo →</a>
-      </div>
-      <div class="model-card" id="cardNhl">
-        <div class="mc-top">
-          <span class="mc-ico">🏒</span>
-          <span class="mc-chip" id="chipNhl">Sin acceso</span>
-        </div>
-        <h2>Modelo NHL</h2>
-        <p>Cada juego de la NHL: ganador, línea de gol y total, con veredicto claro contra los momios reales. Temporada 2026-27.</p>
-        <a class="mc-cta" id="ctaNhl" href="/nhl.html">Abrir modelo →</a>
+        <h2>Modelo MLB</h2>
+        <p>Cada juego simulado 10,000 veces, turno al bate por turno al bate. Picks PICK / MAYBE / SKIP todos los días.</p>
+        <a class="mc-cta" id="ctaMlb" href="/mlb.html">Abrir modelo →</a>
       </div>
     </div>
 
@@ -560,7 +559,7 @@ async function boot(){
    El servidor (api/swap-model.js) decide todo; aquí solo se ofrece
    quitar uno de los tres y meter otro. */
 const NOMBRE = { mlb:'MLB', mx:'Liga MX', nfl:'NFL', epl:'Premier League', laliga:'LaLiga', bundesliga:'Bundesliga', ucl:'Champions League', nba:'NBA', seriea:'Serie A', ligue1:'Ligue 1', uel:'Europa League', uecl:'Conference League', mls:'MLS', nhl:'NHL' };
-const TODOS = ['mx','nfl','epl','laliga','bundesliga','ucl','nba','nhl','seriea','ligue1','uel','uecl','mls'];   // sin MLB: fuera de temporada
+const TODOS = ['nfl','nba','nhl','mls','mx','ucl','epl','laliga','bundesliga','seriea','ligue1','uel','uecl'];   // sin MLB: fuera de temporada
 const fechaMX = iso => { try { return new Date(iso).toLocaleDateString('es-MX', { day:'numeric', month:'long' }); } catch(e){ return ''; } };
 const selModelo = (id, opts) => '<select id="' + id + '" style="font:inherit;font-size:0.85rem;padding:9px 12px;border-radius:10px;border:1px solid var(--line);background:#fff;color:var(--ink)">' +
   opts.map(p => '<option value="' + p + '">' + NOMBRE[p] + '</option>').join('') + '</select>';
@@ -770,7 +769,6 @@ document.getElementById('signOutBtn').addEventListener('click', async () => {
 window.addEventListener('pageshow', (e) => { if(e.persisted) boot(); });
 boot();
 </script>
-<!-- aviso de lanzamiento NBA (27-oct-2026): a todos, 3 veces por cuenta (o por navegador sin sesión); quitar cuando ya no haga falta -->
 <script src="/telefono.js"></script>
 <script src="/telefono-aviso.js" defer></script>
 <script src="/huella.js" defer></script>

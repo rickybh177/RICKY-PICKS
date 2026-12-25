@@ -431,17 +431,17 @@ src="https://www.facebook.com/tr?id=1031713479672830&ev=PageView&noscript=1"
     <div class="model-toggle" role="tablist" aria-label="Switch league" id="ligaTabs">
       <button type="button" role="tab" data-m="nfl" aria-selected="false">🏈 NFL</button>
       <button type="button" role="tab" data-m="nba" aria-selected="false">🏀 NBA</button>
-      <button type="button" role="tab" data-m="mx" aria-selected="false">⚽ Liga MX</button>
+      <button type="button" role="tab" data-m="nhl" aria-selected="false">🏒 NHL</button>
+      <button type="button" role="tab" data-m="mls" aria-selected="false">🇺🇸 MLS</button>
       <button type="button" role="tab" data-m="ucl" aria-selected="false">🏆 Champions</button>
       <button type="button" role="tab" data-m="epl" aria-selected="false">🏴󠁧󠁢󠁥󠁮󠁧󠁿 Premier</button>
+      <button type="button" role="tab" data-m="mx" aria-selected="false">⚽ Liga MX</button>
       <button type="button" role="tab" data-m="laliga" aria-selected="false">🇪🇸 LaLiga</button>
       <button type="button" role="tab" data-m="bundesliga" aria-selected="false">🇩🇪 Bundesliga</button>
-      <button type="button" role="tab" data-m="nhl" aria-selected="false">🏒 NHL</button>
       <button type="button" role="tab" data-m="seriea" aria-selected="false">🇮🇹 Serie A</button>
       <button type="button" role="tab" data-m="ligue1" aria-selected="false">🇫🇷 Ligue 1</button>
       <button type="button" role="tab" data-m="uel" aria-selected="false">🏆 Europa League</button>
       <button type="button" role="tab" data-m="uecl" aria-selected="false">🏆 Conference</button>
-      <button type="button" role="tab" data-m="mls" aria-selected="false">🇺🇸 MLS</button>
     </div>
 
     <div class="live-head">
@@ -541,18 +541,18 @@ src="https://www.facebook.com/tr?id=1031713479672830&ev=PageView&noscript=1"
       <div class="li"><span class="n">01</span><div><b>Pick your league</b><span>Every league has its own model.</span>
         <div class="ligas">
           <a class="liga" href="/en/producto.html?m=nfl">NFL</a>
-          <a class="liga" href="/en/producto.html?m=mx">Liga MX</a>
-          <a class="liga" href="/en/producto.html?m=ucl">Champions</a>
-          <a class="liga" href="/en/producto.html?m=epl">Premier</a>
-          <a class="liga" href="/en/producto.html?m=laliga">LaLiga</a>
-          <a class="liga" href="/en/producto.html?m=bundesliga">Bundesliga</a>
           <a class="liga" href="/en/producto.html?m=nba">NBA</a>
           <a class="liga" href="/en/producto.html?m=nhl">NHL</a>
+          <a class="liga" href="/en/producto.html?m=mls">MLS</a>
+          <a class="liga" href="/en/producto.html?m=ucl">Champions</a>
+          <a class="liga" href="/en/producto.html?m=epl">Premier</a>
+          <a class="liga" href="/en/producto.html?m=mx">Liga MX</a>
+          <a class="liga" href="/en/producto.html?m=laliga">LaLiga</a>
+          <a class="liga" href="/en/producto.html?m=bundesliga">Bundesliga</a>
           <a class="liga" href="/en/producto.html?m=seriea">Serie A</a>
           <a class="liga" href="/en/producto.html?m=ligue1">Ligue 1</a>
           <a class="liga" href="/en/producto.html?m=uel">Europa League</a>
           <a class="liga" href="/en/producto.html?m=uecl">Conference</a>
-          <a class="liga" href="/en/producto.html?m=mls">MLS</a>
         </div>
       </div></div>
       <div class="li"><span class="n">02</span><div><b>The computer plays every game 10,000 times</b><span>Using each team’s form, injuries and schedule. Not what somebody said on social.</span></div></div>
@@ -720,18 +720,17 @@ document.documentElement.classList.add('js');
 const LIGAS = [
   { m: 'nfl',        nombre: 'NFL',            api: '/api/nfl-picks?as=guest&lang=en' },
   { m: 'nba',        nombre: 'NBA',            api: '/api/nba-free?lang=en' },
-  { m: 'mx',         nombre: 'Liga MX',        api: '/api/mx-free?lang=en' },
+  { m: 'nhl',        nombre: 'NHL',            api: '/api/nhl-free?lang=en' },
+  { m: 'mls',        nombre: 'MLS',            api: '/api/euro-free?liga=mls&lang=en', euro: true },
   { m: 'ucl',        nombre: 'Champions',      api: '/api/euro-free?liga=ucl&lang=en', euro: true },
   { m: 'epl',        nombre: 'Premier League', api: '/api/euro-free?liga=epl&lang=en', euro: true },
+  { m: 'mx',         nombre: 'Liga MX',        api: '/api/mx-free?lang=en' },
   { m: 'laliga',     nombre: 'LaLiga',         api: '/api/euro-free?liga=laliga&lang=en', euro: true },
   { m: 'bundesliga', nombre: 'Bundesliga',     api: '/api/euro-free?liga=bundesliga&lang=en', euro: true },
-  /* 11-nov-2026 */
-  { m: 'nhl',        nombre: 'NHL',            api: '/api/nhl-free?lang=en' },
   { m: 'seriea',     nombre: 'Serie A',        api: '/api/euro-free?liga=seriea&lang=en', euro: true },
   { m: 'ligue1',     nombre: 'Ligue 1',        api: '/api/euro-free?liga=ligue1&lang=en', euro: true },
   { m: 'uel',        nombre: 'Europa League',  api: '/api/euro-free?liga=uel&lang=en', euro: true },
   { m: 'uecl',       nombre: 'Conference',     api: '/api/euro-free?liga=uecl&lang=en', euro: true },
-  { m: 'mls',        nombre: 'MLS',            api: '/api/euro-free?liga=mls&lang=en', euro: true },
 ];
 /* La página de cada modelo. El botón "See <liga>" lleva directo ahí
    (24-dic-2026): el invitado ve el pick gratis y los demás bloqueados. */
@@ -1173,7 +1172,6 @@ authBtn.addEventListener('click', async () => {
 
 window.addEventListener('pageshow', (e) => { if(e.persisted) window.location.reload(); });
 </script>
-<!-- aviso de lanzamiento NBA (27-oct-2026): a todos, 3 veces por cuenta (o por navegador sin sesión); quitar cuando ya no haga falta -->
 <script src="/en/telefono-aviso.js" defer></script>
 <script src="/lang.js" defer></script>
 <script src="/huella.js" defer></script>
