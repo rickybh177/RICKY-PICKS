@@ -35,7 +35,7 @@ src="https://www.facebook.com/tr?id=1031713479672830&ev=PageView&noscript=1"
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://dattip.com/og-dattip.png">
 <title>Planes y precios — Dattip</title>
-<meta name="description" content="Elige tu plan: una semana de prueba, la temporada completa o el combo con los tres modelos.">
+<meta name="description" content="Elige tu plan: un modelo, tres o cinco a elegir, o todos. Sin contrato, cancelas cuando quieras.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -77,7 +77,11 @@ src="https://www.facebook.com/tr?id=1031713479672830&ev=PageView&noscript=1"
 
   /* ---- SELECTOR DE MODELO ---- */
   .model-toggle { display: inline-flex; background: var(--g2); border: 1px solid var(--line);
-    border-radius: 980px; padding: 4px; gap: 2px; margin-bottom: 26px; }
+    border-radius: 980px; padding: 4px; gap: 2px; margin-bottom: 26px;
+    /* 13 ligas no caben ni en computadora: la barra se desliza dentro
+       de su recuadro en vez de ensanchar toda la página. */
+    max-width: 100%; overflow-x: auto; overflow-y: hidden; scrollbar-width: none; }
+  .model-toggle::-webkit-scrollbar { display: none; }
   .model-toggle a, .model-toggle span { display: flex; align-items: center; justify-content: center; gap: 7px;
     font-size: 0.86rem; font-weight: 600; color: var(--muted); padding: 9px 20px; border-radius: 980px;
     text-decoration: none; transition: color .15s, background .15s; white-space: nowrap; }
@@ -221,98 +225,60 @@ src="https://www.facebook.com/tr?id=1031713479672830&ev=PageView&noscript=1"
   .buy-head .lede { color: #3d4759; font-size: 0.98rem; font-weight: 500; margin-top: 12px; max-width: 46ch; }
 
   .opts { margin-top: 24px; }
-  .sep { display: flex; align-items: center; gap: 12px; margin: 12px 0;
-    font-family: 'JetBrains Mono', monospace; font-size: 0.6rem; font-weight: 700;
-    letter-spacing: 0.18em; color: var(--faint); }
-  .sep::before, .sep::after { content: ''; flex: 1; height: 1px; background: var(--line); }
 
-  /* Tarjeta de plan: solo la SELECCIONADA despliega sus bullets
-     (mismo patrón que la referencia de AG1). */
-  .opt { display: block; width: 100%; text-align: left; border: 1.5px solid var(--line-2);
-    border-radius: 16px; background: var(--g0); overflow: hidden; cursor: pointer;
-    transition: border-color .15s ease, box-shadow .15s ease; }
-  .opt:hover { border-color: rgba(47,123,255,0.5); }
-  .opt.on { border-color: var(--blue); box-shadow: 0 14px 34px -18px rgba(47,123,255,0.55); }
-  .opt-row { display: grid; grid-template-columns: 22px 1fr auto; gap: 13px; align-items: center; padding: 17px 18px; }
-  .radio { width: 20px; height: 20px; border-radius: 50%; border: 2px solid var(--line-2);
-    position: relative; transition: border-color .15s; }
-  .opt.on .radio { border-color: var(--blue); }
-  .opt.on .radio::after { content: ''; position: absolute; inset: 3px; border-radius: 50%; background: var(--blue); }
-  .opt-name { font-weight: 700; font-size: 1.02rem; letter-spacing: -0.015em; }
-  .opt-name small { display: block; font-weight: 450; font-size: 0.8rem; color: var(--muted); margin-top: 1px; }
-  .opt-price { text-align: right; font-weight: 800; font-size: 1.3rem; letter-spacing: -0.02em;
-    color: var(--ink); font-variant-numeric: tabular-nums; white-space: nowrap; }
-  .opt-price s { color: var(--faint); font-weight: 600; font-size: 0.82rem; margin-right: 7px; }
-  .opt-price small { display: block; font-weight: 500; font-size: 0.72rem; color: var(--muted);
-    letter-spacing: 0; margin-top: 1px; }
-  /* La alternativa en dólares: dato de apoyo, no el precio. Se parte en
-     varias líneas para no ensanchar la columna del precio y dejar sin
-     aire al nombre del plan. */
-  .opt-price small.mxn { font-size: 0.66rem; color: var(--faint); white-space: normal;
-    max-width: 150px; margin-left: auto; line-height: 1.25; }
-  .opt-body { display: none; padding: 0 18px 17px 53px; background: var(--g1); border-top: 1px solid var(--line); }
+  /* ---- PLANES (24-dic-2026): el mismo lenguaje de la tarjeta nueva de
+     los modelos. Cada plan dice de un vistazo cuántos modelos trae (la
+     barra de tramos), cuánto cuesta y a cuánto sale cada modelo. Solo el
+     plan elegido abre su detalle. La temporada de pago único ya no se
+     ofrece aquí (decisión del dueño, mismo día). */
+  .opt { display: block; width: 100%; text-align: left; border: 1px solid var(--line-2);
+    border-radius: 20px; background: var(--g0); padding: 17px 18px; cursor: pointer; margin-bottom: 10px;
+    transition: border-color .15s ease, background .15s ease, box-shadow .15s ease; }
+  .opt:hover { border-color: rgba(29,78,216,0.45); }
+  .opt.on { border-color: var(--blue-deep); background: #f5f8ff; box-shadow: 0 0 0 1px var(--blue-deep); }
+  .opt-top { display: grid; grid-template-columns: 22px minmax(0, 1fr) auto; gap: 12px; align-items: center; }
+  .radio { width: 22px; height: 22px; border-radius: 50%; border: 2px solid var(--line-2);
+    position: relative; background: #fff; transition: border-color .15s; }
+  .opt.on .radio { border-color: var(--blue-deep); }
+  .opt.on .radio::after { content: ''; position: absolute; inset: 4px; border-radius: 50%; background: var(--blue-deep); }
+  .opt-name { font-weight: 800; font-size: 1.16rem; letter-spacing: -0.025em; color: var(--ink); line-height: 1.15; }
+  .opt-name small { display: block; font-weight: 500; font-size: 0.82rem; letter-spacing: 0; color: var(--muted); margin-top: 3px; }
+  .opt-price { text-align: right; font-weight: 800; font-size: 1.55rem; letter-spacing: -0.03em;
+    color: var(--ink); line-height: 1.05; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .opt-price s { display: block; color: var(--faint); font-weight: 600; font-size: 0.8rem; letter-spacing: 0; margin-bottom: 3px; }
+  .opt-price small { display: block; font-weight: 500; font-size: 0.76rem; color: var(--muted); letter-spacing: 0; margin-top: 4px; }
+  /* La barra: un tramo por modelo; los llenos son los que trae el plan. */
+  .opt-bar { display: flex; align-items: center; gap: 10px; margin-top: 15px; }
+  .opt-bar .segs { flex: 1; display: flex; gap: 3px; min-width: 0; }
+  .opt-bar .segs i { flex: 1; height: 8px; border-radius: 4px; background: #e3e8f0; }
+  .opt-bar .segs i.on { background: var(--ink); }
+  .opt.on .opt-bar .segs i { background: #d6e1fa; }
+  .opt.on .opt-bar .segs i.on { background: var(--blue-deep); }
+  .opt-bar b { font-family: 'JetBrains Mono', monospace; font-size: 0.66rem; font-weight: 700;
+    letter-spacing: 0.04em; color: var(--muted); white-space: nowrap; }
+  .opt-facts { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 12px; }
+  .opt-facts i { font-style: normal; font-size: 0.78rem; font-weight: 600; color: #3d4759;
+    background: var(--g2); border-radius: 980px; padding: 5px 11px; white-space: nowrap; }
+  .opt.on .opt-facts i { background: #e3ebfc; }
+  .opt-facts i.ok, .opt.on .opt-facts i.ok { background: #dcfce7; color: #166534; }
+  .flag { font-family: 'JetBrains Mono', monospace; font-size: 0.6rem; font-weight: 700;
+    letter-spacing: 0.1em; text-transform: uppercase; background: var(--blue-deep); color: #fff;
+    border-radius: 980px; padding: 6px 11px; white-space: nowrap; }
+  .flag.ok { background: #15803d; }
+  .opt-body { display: none; margin-top: 15px; border-top: 1px solid rgba(29,78,216,0.16); }
   .opt.on .opt-body { display: block; }
-  .opt-body ul { list-style: none; padding-top: 14px; }
-  .opt-body li { position: relative; padding-left: 22px; font-size: 0.88rem; color: #3d4759;
-    font-weight: 450; margin-bottom: 7px; }
-  .opt-body li::before { content: '✓'; position: absolute; left: 0; color: var(--bet); font-weight: 700; }
-  /* "Un modelo" + su temporada de pago único como menú escondido a la
-     derecha: una pestaña angosta que se despliega, llamativa, cuando el
-     cliente elige el mensual (y se pliega al elegir tres/todos). */
-  .pair { display: grid; grid-template-columns: minmax(0, 1fr) 54px; gap: 10px; align-items: stretch;
-    transition: grid-template-columns .28s cubic-bezier(.2,.8,.2,1); }
-  /* plegada: la pestaña mide lo que mide la tarjeta (nunca la estira) */
-  .pair:not(.open) .side { position: relative; }
-  .pair:not(.open) .side-tab { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; }
-  /* con la temporada elegida, la tarjeta del mensual mantiene sus bullets para no quedar vacía */
-  .pair.sideon .opt .opt-body { display: block; }
-  .pair.open { grid-template-columns: minmax(0, 1fr) 236px; }
-  .side { position: relative; display: flex; align-items: center; justify-content: center; text-align: left;
-    border: 1.5px dashed rgba(47,123,255,0.65); border-radius: 16px; background: linear-gradient(180deg, rgba(47,123,255,0.12), rgba(47,123,255,0.04)); cursor: pointer;
-    padding: 0; overflow: hidden; min-height: 100%; transition: border-color .15s, background .15s, box-shadow .15s; }
-  /* plegada: que se note que hay algo escondido — latido suave + chevron que empuja */
-  .pair:not(.open) .side { animation: side-pulse 2.4s ease-in-out infinite; }
-  .pair:not(.open) .side:hover { background: rgba(47,123,255,0.16); animation: none; }
-  @keyframes side-pulse { 0%, 100% { box-shadow: 0 0 0 0 rgba(47,123,255,0); } 50% { box-shadow: 0 0 0 5px rgba(47,123,255,0.16); border-color: var(--blue); } }
-  .side-dot { position: absolute; top: 7px; right: 7px; width: 9px; height: 9px; border-radius: 50%; background: var(--bet); box-shadow: 0 0 0 2px #fff; }
-  .pair.open .side-dot { display: none; }
-  .side-tab { writing-mode: vertical-rl; transform: rotate(180deg); font-family: 'JetBrains Mono', monospace;
-    font-size: 0.6rem; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: var(--blue-deep); white-space: nowrap; }
-  .side-tab i { font-style: normal; }
-  .side-tab b { font-family: 'Inter', sans-serif; font-weight: 800; font-size: 0.78rem; letter-spacing: -0.01em; margin-left: 5px; }
-  .side-tab::before { content: '‹'; font-size: 1rem; margin-bottom: 5px; color: var(--blue); animation: side-nudge 1.6s ease-in-out infinite; display: inline-block; }
-  @keyframes side-nudge { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(3px); } }
-  .side-body { display: none; padding: 16px 16px 14px; width: 100%; }
-  .pair.open .side { border-style: solid; border-color: var(--blue); background: linear-gradient(160deg, rgba(47,123,255,0.10), rgba(47,123,255,0.02));
-    box-shadow: 0 18px 40px -22px rgba(47,123,255,0.7); animation: side-pop .45s cubic-bezier(.2,.9,.3,1.3); }
-  .pair.open .side-tab { display: none; }
-  .pair.open .side-body { display: block; animation: side-in .35s ease .08s both; }
-  .side.on { border-color: var(--blue); box-shadow: 0 14px 34px -18px rgba(47,123,255,0.55); background: var(--g0); }
-  .side .s-eyebrow { font-family: 'JetBrains Mono', monospace; font-size: 0.58rem; font-weight: 700; letter-spacing: 0.16em;
-    text-transform: uppercase; color: var(--blue-deep); display: flex; align-items: center; gap: 6px; }
-  .side .s-eyebrow i { width: 7px; height: 7px; border-radius: 50%; background: var(--blue); animation: blink 1.4s infinite; }
-  .side .s-name { font-weight: 800; letter-spacing: -0.02em; font-size: 1.02rem; color: var(--ink); margin-top: 6px; }
-  .side .s-price { font-weight: 800; font-size: 1.55rem; letter-spacing: -0.03em; color: var(--ink); margin-top: 4px; }
-  .side .s-price s { color: var(--faint); font-weight: 600; font-size: 0.8rem; margin-right: 6px; }
-  .side .s-price small { display: block; font-weight: 500; font-size: 0.72rem; color: var(--muted); letter-spacing: 0; }
-  .side .s-txt { font-size: 0.8rem; color: #3d4759; margin-top: 8px; line-height: 1.4; }
-  .side .s-cta { display: inline-block; margin-top: 12px; font-weight: 700; font-size: 0.84rem; color: #fff; background: var(--blue-deep);
-    padding: 9px 14px; border-radius: 980px; }
-  .side.on .s-cta { background: var(--bet); }
-  @keyframes side-pop { 0% { transform: scale(.96); opacity: .4; } 60% { transform: scale(1.02); } 100% { transform: none; opacity: 1; } }
-  @keyframes side-in { from { opacity: 0; transform: translateX(8px); } to { opacity: 1; transform: none; } }
-  @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: .25; } }
-  /* selector de modelos del plan "tres a elegir" */
-  .pick-lbl { font-family: 'JetBrains Mono', monospace; font-size: 0.6rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted); margin-top: 14px; margin-bottom: 8px; }
+  .opt-body ul { list-style: none; padding-top: 13px; }
+  .opt-body li { position: relative; padding-left: 24px; font-size: 0.9rem; color: #2c3545;
+    font-weight: 500; margin-bottom: 6px; line-height: 1.4; }
+  .opt-body li::before { content: '✓'; position: absolute; left: 2px; color: #15803d; font-weight: 800; }
+  .opt-usd { font-size: 0.76rem; color: var(--faint); margin-top: 8px; }
+  /* selector de modelos de los planes "a elegir" */
+  .pick-lbl { font-weight: 700; font-size: 0.88rem; letter-spacing: -0.01em; color: var(--ink); margin: 13px 0 9px; }
   .picks { display: flex; flex-wrap: wrap; gap: 7px; }
-  .pick { font: inherit; font-size: 0.82rem; font-weight: 600; padding: 7px 12px; border-radius: 980px; border: 1.5px solid var(--line-2); background: #fff; color: var(--ink); cursor: pointer; transition: border-color .15s, background .15s, color .15s; }
-  .pick:hover { border-color: rgba(47,123,255,0.5); }
-  .pick.on { background: var(--blue); border-color: var(--blue); color: #fff; }
+  .pick { font: inherit; font-size: 0.82rem; font-weight: 600; padding: 8px 13px; border-radius: 980px; border: 1px solid var(--line-2); background: #fff; color: var(--ink); cursor: pointer; transition: border-color .15s, background .15s, color .15s; }
+  .pick:hover { border-color: rgba(29,78,216,0.5); }
+  .pick.on { background: var(--blue-deep); border-color: var(--blue-deep); color: #fff; }
   .go.off, .sticky a.off { opacity: 0.55; cursor: not-allowed; transform: none; }
-  .flag { display: inline-block; font-family: 'JetBrains Mono', monospace; font-size: 0.56rem;
-    font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; background: var(--blue-tint);
-    color: var(--blue-deep); border: 1px solid rgba(47,123,255,0.3); border-radius: 6px;
-    padding: 3px 7px; margin-left: 8px; vertical-align: 2px; }
 
   /* "Próximamente": el modelo existe (corre en beta privada) pero sus
      planes aún no están a la venta. Ocupa el lugar de las tarjetas para
@@ -380,20 +346,10 @@ src="https://www.facebook.com/tr?id=1031713479672830&ev=PageView&noscript=1"
       -webkit-overflow-scrolling: touch; scroll-snap-type: x proximity; scrollbar-width: none; scroll-padding: 0 12px; }
     .model-toggle::-webkit-scrollbar { display: none; }
     .model-toggle a, .model-toggle span { flex: 0 0 auto; padding: 10px 14px; font-size: 0.82rem; scroll-snap-align: center; }
-    .opt-row { grid-template-columns: 20px minmax(0, 1fr) minmax(88px, 40%); gap: 10px; padding: 15px 14px; }
-    .opt-body { padding-left: 44px; }
-    /* en vertical el menú escondido va debajo: tira angosta que crece */
-    .pair, .pair.open { grid-template-columns: 1fr; }
-    .side { min-height: 40px; }
-    .pair:not(.open) .side-tab { position: static; writing-mode: horizontal-tb; transform: none; padding: 12px 14px; display: flex; align-items: center; justify-content: center; gap: 8px; }
-    .side-tab::before { content: 'Temporada completa · un solo pago'; font: inherit; color: inherit; margin: 0; animation: none; font-size: 0.62rem; }
-    .side-tab i { display: none; }
-    .side-tab b { margin: 0; font-size: 0.86rem; }
-    .side-tab::after { content: '›'; font-size: 1rem; color: var(--blue); }
-    .side-dot { top: 50%; right: 12px; transform: translateY(-50%); }
-    .opt-price { font-size: 1.15rem; }
-    .opt-price small { white-space: normal; line-height: 1.3; }
-    .opt-name { font-size: 0.96rem; }
+    .opt { padding: 15px 14px; border-radius: 18px; }
+    .opt-top { gap: 10px; }
+    .opt-name { font-size: 1.08rem; }
+    .opt-price { font-size: 1.4rem; }
 
     /* En vertical todo va un punto más compacto: con los tamaños de
        escritorio la card se comía la pantalla. */
@@ -499,7 +455,7 @@ src="https://www.facebook.com/tr?id=1031713479672830&ev=PageView&noscript=1"
         <div class="trust">
           <span>Pago seguro con tarjeta o Mercado Pago</span>
           <span>Acceso inmediato</span>
-          <span>Cancela cuando quieras</span>
+          <span>Se renueva cada mes · cancela cuando quieras</span>
         </div>
       </section>
     </div>
@@ -538,11 +494,11 @@ const MODELOS = {
   mx:  { nombre: 'Liga MX', pagina: '/mx.html',  api: '/api/mx-free',
          titulo: 'El Apertura completo, jornada por jornada',
          lede: 'Cada partido resuelto marcador por marcador: 1X2, doble oportunidad, goles y ambos anotan — con veredicto claro y medido contra los momios reales.',
-         mensual: 'mx_mensual', temporada: 'mx_apertura' },
+         mensual: 'mx_mensual' },
   nfl: { nombre: 'NFL', pagina: '/nfl.html', api: '/api/nfl-picks?as=guest',
          titulo: 'La temporada 26-27 completa',
          lede: 'Los 16 juegos de cada jornada: spread, total, moneyline, 1ª mitad y props del QB. Hasta el Super Bowl.',
-         mensual: 'nfl_mensual', temporada: 'nfl_temporada' },
+         mensual: 'nfl_mensual' },
   /* MLB fuera de temporada desde el 2-nov-2026 (vuelve en marzo): sin
      pestaña ni planes. Para regresarla: su entrada aquí, su pestaña,
      'mlb' en TODOS y quitar `upcoming` de sus planes en lib/plans.js. */
@@ -553,43 +509,43 @@ const MODELOS = {
   epl: { nombre: 'Premier League', pagina: '/europa.html?liga=epl', api: '/api/euro-free?liga=epl', euro: true,
          titulo: 'La Premier League completa, jornada por jornada',
          lede: 'Las 38 jornadas de Premier League, partido por partido: 1X2, doble oportunidad, goles, ambos anotan y córners — con veredicto claro y medido contra los momios reales.',
-         mensual: 'epl_mensual', temporada: 'epl_temporada' },
+         mensual: 'epl_mensual' },
   laliga: { nombre: 'LaLiga', pagina: '/europa.html?liga=laliga', api: '/api/euro-free?liga=laliga', euro: true,
          titulo: 'LaLiga completa, jornada por jornada',
          lede: 'Las 38 jornadas de LaLiga, partido por partido: 1X2, doble oportunidad, goles, ambos anotan y córners — con veredicto claro y medido contra los momios reales.',
-         mensual: 'laliga_mensual', temporada: 'laliga_temporada' },
+         mensual: 'laliga_mensual' },
   bundesliga: { nombre: 'Bundesliga', pagina: '/europa.html?liga=bundesliga', api: '/api/euro-free?liga=bundesliga', euro: true,
          titulo: 'La Bundesliga completa, jornada por jornada',
          lede: 'Las 34 jornadas de Bundesliga, partido por partido: 1X2, doble oportunidad, goles, ambos anotan y córners — con veredicto claro y medido contra los momios reales.',
-         mensual: 'bundesliga_mensual', temporada: 'bundesliga_temporada' },
+         mensual: 'bundesliga_mensual' },
   /* NBA: abierta al público el 27-oct-2026. `euro: true` = su "todos"
      es todo_mensual y, si sus planes volvieran a `upcoming`, pintaría
      "próximamente" solo. */
   nba: { nombre: 'NBA', pagina: '/nba.html', api: '/api/nba-free', euro: true,
          titulo: 'La temporada 2026-27 completa, noche por noche',
          lede: 'Cada juego calculado posesión por posesión: ganador, hándicap, total, 1ª mitad y props de jugador, con las bajas del día descontadas y veredicto contra los momios reales.',
-         mensual: 'nba_mensual', temporada: 'nba_temporada' },
+         mensual: 'nba_mensual' },
   ucl: { nombre: 'Champions League', pagina: '/europa.html?liga=ucl', api: '/api/euro-free?liga=ucl', euro: true,
          titulo: 'La Champions completa, de la fase de liga a la final',
          lede: 'Cada partido de la Champions League resuelto marcador por marcador: 1X2, doble oportunidad, goles y ambos anotan — con veredicto claro y medido contra los momios reales.',
-         mensual: 'ucl_mensual', temporada: 'ucl_temporada' },
+         mensual: 'ucl_mensual' },
   /* 11-nov-2026: seis modelos más. `copa` cambia el texto de la temporada. */
   seriea: { nombre: 'Serie A', pagina: '/europa.html?liga=seriea', api: '/api/euro-free?liga=seriea', euro: true,
          titulo: 'La Serie A completa, jornada por jornada',
          lede: 'Las 38 jornadas de la Serie A, partido por partido: 1X2, doble oportunidad, goles, ambos anotan y córners — con veredicto claro y medido contra los momios reales.',
-         mensual: 'seriea_mensual', temporada: 'seriea_temporada' },
+         mensual: 'seriea_mensual' },
   ligue1: { nombre: 'Ligue 1', pagina: '/europa.html?liga=ligue1', api: '/api/euro-free?liga=ligue1', euro: true,
          titulo: 'La Ligue 1 completa, jornada por jornada',
          lede: 'Las 34 jornadas de la Ligue 1, partido por partido: 1X2, doble oportunidad, goles, ambos anotan y córners — con veredicto claro y medido contra los momios reales.',
-         mensual: 'ligue1_mensual', temporada: 'ligue1_temporada' },
+         mensual: 'ligue1_mensual' },
   uel: { nombre: 'Europa League', pagina: '/europa.html?liga=uel', api: '/api/euro-free?liga=uel', euro: true, copa: true,
          titulo: 'La Europa League completa, de la fase de liga a la final',
          lede: 'Cada partido de la Europa League resuelto marcador por marcador: 1X2, doble oportunidad y goles — con veredicto claro y medido contra los momios reales.',
-         mensual: 'uel_mensual', temporada: 'uel_temporada' },
+         mensual: 'uel_mensual' },
   uecl: { nombre: 'Conference League', pagina: '/europa.html?liga=uecl', api: '/api/euro-free?liga=uecl', euro: true, copa: true,
          titulo: 'La Conference League completa, de la fase de liga a la final',
          lede: 'Cada partido de la Conference League resuelto marcador por marcador: 1X2, doble oportunidad, goles y ambos anotan — con veredicto claro y medido contra los momios reales.',
-         mensual: 'uecl_mensual', temporada: 'uecl_temporada' },
+         mensual: 'uecl_mensual' },
   mls: { nombre: 'MLS', pagina: '/europa.html?liga=mls', api: '/api/euro-free?liga=mls', euro: true,
          titulo: 'La MLS, de la temporada regular a la MLS Cup',
          lede: 'Temporada regular y playoffs de la MLS, partido por partido: 1X2, doble oportunidad, goles, ambos anotan y córners — con veredicto claro y medido contra los momios reales.',
@@ -597,7 +553,7 @@ const MODELOS = {
   nhl: { nombre: 'NHL', pagina: '/nhl.html', api: '/api/nhl-free', euro: true, copa: true,
          titulo: 'La temporada 2026-27 completa, noche por noche',
          lede: 'Cada juego calculado con goles, tiros a puerta, portero y descanso: ganador, línea de gol, total y resultado a 60 minutos, con veredicto contra los momios reales.',
-         mensual: 'nhl_mensual', temporada: 'nhl_temporada' },
+         mensual: 'nhl_mensual' },
 };
 const param = new URLSearchParams(location.search).get('m');
 const M = MODELOS[param] ? param : 'nfl';
@@ -626,54 +582,10 @@ document.querySelectorAll('.model-toggle a').forEach(a => {
    Escribirlos aquí fue el bug de los banners (anunciaban $999 y un
    plan retirado de $599 MXN). */
 const BULLETS = {
-  mensual: m => {
-    if (m === 'nhl') return ['Todos los juegos de cada noche', 'Ganador, línea de gol, total y 60 minutos con veredicto', 'Se renueva solo cada mes · cancela cuando quieras'];
-    if (MODELOS[m].euro) return BULLETS.liga(MODELOS[m].nombre);
-    const base = [
-      'Todos los partidos y todos los mercados del modelo',
-      'Veredicto PICK / MAYBE / SKIP con momios reales',
-      'Se renueva solo cada mes · cancela cuando quieras',
-    ];
-    if (m === 'nfl') base.splice(2, 0, 'Extra por entrar ahora: la pretemporada gratis');
-    return base;
-  },
-  combo: () => ([
-    'Los tres modelos completos: Liga MX, NFL y MLB',
-    'Beisbol a diario, Liga MX cada semana, NFL cada jornada',
-    'Se renueva solo cada mes · cancela cuando quieras',
-  ]),
-  temporada: m => {
-    const base = [
-      'Todo el modelo, hasta el final de la temporada',
-      'Un solo pago: sin renovaciones ni cargos mensuales',
-    ];
-    if (m === 'nfl') base.splice(1, 0, 'Playoffs y Super Bowl incluidos, más la pretemporada de regalo');
-    if (m === 'mx')  base.splice(1, 0, 'Las 17 jornadas más la liguilla completa');
-    if (MODELOS[m].euro) base.splice(1, 0, m === 'nhl' ? 'Playoffs y final de la Stanley Cup incluidos' : (m === 'ucl' || MODELOS[m].copa) ? 'De la fase de liga a la final, partido por partido' : 'De agosto a la última jornada de la 2026-27');
-    return base;
-  },
-  /* ---- ligas europeas ---- */
-  liga: nombre => ([
-    'Todos los partidos de ' + nombre + ', jornada por jornada',
-    '1X2, doble oportunidad, goles, ambos anotan y córners con veredicto',
-    'Se renueva solo cada mes · cancela cuando quieras',
-  ]),
-  tres: () => ([
-    'Tres modelos completos, los que tú elijas — sale a $200 por modelo',
-    'Cambia uno de tus tres modelos cada mes desde Mis modelos',
-    'Se renueva solo cada mes · cancela cuando quieras',
-  ]),
-  cinco: () => ([
-    'Cinco modelos completos, los que tú elijas — sale a $140 por modelo',
-    'Cambia uno de tus cinco modelos cada mes desde Mis modelos',
-    '¿Ya tienes el de tres? Súbete desde Mis modelos sin perder tus modelos',
-    'Se renueva solo cada mes · cancela cuando quieras',
-  ]),
-  todo: () => ([
-    'Todos los modelos: Liga MX, NFL, NBA, Premier League, LaLiga, Bundesliga y Champions',
-    'NBA cada noche, fútbol cada fin de semana, NFL cada jornada',
-    'Se renueva solo cada mes · cancela cuando quieras',
-  ]),
+  mensual: m => ['Todos los partidos de ' + MODELOS[m].nombre, 'Cada apuesta marcada: PICK, MAYBE o SKIP'],
+  elegir: n => ['Los ' + n + ' modelos completos', 'Cambia uno cada mes desde Mis modelos']
+    .concat(n === 5 ? ['¿Ya tienes el de 3? Súbete desde Mis modelos'] : []),
+  todo: n => ['Los ' + n + ' modelos completos', 'Sin elegir: entras a todas las ligas'],
 };
 
 let planes = null, elegido = null, ofertas = {};
@@ -749,18 +661,24 @@ let elegidos = [M];
 const topeDe = id => (planes && planes[id] && planes[id].choose) || 0;
 
 /* div (no button): adentro va el selector de modelos, y un botón no
-   puede contener otros botones. */
-function tarjeta(id, nombre, sub, precio, nota, bullets, flag, ancla, extra, usd) {
-  return '<div class="opt" role="button" tabindex="0" data-plan="' + esc(id) + '" aria-pressed="false">' +
-    '<div class="opt-row">' +
+   puede contener otros botones. `n` = cuántos modelos trae el plan: llena
+   esa cantidad de tramos de la barra. */
+function tarjeta(o) {
+  const N = TODOS.length;
+  const segs = Array.from({ length: N }, (_, k) => '<i' + (k < o.n ? ' class="on"' : '') + '></i>').join('');
+  return '<div class="opt" role="button" tabindex="0" data-plan="' + esc(o.id) + '" aria-pressed="false">' +
+    '<div class="opt-top">' +
       '<span class="radio"></span>' +
-      '<span class="opt-name">' + esc(nombre) + (flag ? '<span class="flag">' + esc(flag) + '</span>' : '') +
-        '<small>' + esc(sub) + '</small></span>' +
-      '<span class="opt-price">' + (ancla ? '<s>' + esc(ancla) + '</s>' : '') + esc(precio) +
-        (nota ? '<small>' + esc(nota) + '</small>' : '') +
-        (usd ? '<small class="mxn">o ' + esc(dolares(usd)) + ' con tarjeta</small>' : '') + '</span>' +
+      '<span class="opt-name">' + esc(o.nombre) + '<small>' + esc(o.sub) + '</small></span>' +
+      '<span class="opt-price">' + (o.ancla ? '<s>' + esc(o.ancla) + '</s>' : '') + esc(o.precio) + '<small>al mes</small></span>' +
     '</div>' +
-    '<div class="opt-body"><ul>' + bullets.map(b => '<li>' + esc(b) + '</li>').join('') + '</ul>' + (extra || '') + '</div>' +
+    '<div class="opt-bar" aria-hidden="true"><span class="segs">' + segs + '</span><b>' + o.n + ' de ' + N + '</b></div>' +
+    '<div class="opt-facts">' +
+      (o.flag ? '<span class="flag' + (o.flagOk ? ' ok' : '') + '">' + esc(o.flag) + '</span>' : '') +
+      (o.facts || []).map(f => '<i' + (f.ok ? ' class="ok"' : '') + '>' + esc(f.t) + '</i>').join('') +
+    '</div>' +
+    '<div class="opt-body"><ul>' + o.bullets.map(b => '<li>' + esc(b) + '</li>').join('') + '</ul>' + (o.extra || '') +
+      (o.usd ? '<p class="opt-usd">o ' + esc(dolares(o.usd)) + ' con tarjeta</p>' : '') + '</div>' +
   '</div>';
 }
 
@@ -802,73 +720,36 @@ function pintaProximamente() {
 }
 
 function pintaOpciones(p) {
-  /* Pricing por suscripción (28-ago-2026): mensual del modelo, mensual
-     de todos (el más elegido) y — cuando queda temporada por delante —
-     el pago único de la temporada completa. Ligas europeas: mientras su
-     mensual lleve `upcoming` en lib/plans.js no viene en el catálogo y
-     se pinta "próximamente"; su "todos" es todo_mensual (los 7). */
-  /* Tres tiers, todo suscripción (8-sep-2026): Un modelo (el de esta
-     página) · Tres modelos a elegir · Todos los modelos. Las
-     temporadas de pago único ya no se venden (upcoming en lib/plans.js
-     → no vienen en el catálogo). */
+  /* Cuatro planes, todos por suscripción: el modelo de esta página, tres
+     a elegir (viene preseleccionado), cinco a elegir y todos. Mientras el
+     mensual de un modelo lleve `upcoming` en lib/plans.js no viene en el
+     catálogo y se pinta "próximamente". La temporada de pago único se
+     quitó de esta página el 24-dic-2026. */
   const men = p[cfg.mensual];
   const tres = p.tres_mensual || null;
   const cinco = p.cinco_mensual || null;
   const todo = p.todo_mensual || null;
   if (!men && cfg.euro) { pintaProximamente(); return; }
   if (!men) { $('opts').innerHTML = '<p class="lede">No pudimos cargar los planes. Recarga la página.</p>'; return; }
-  const tem = cfg.temporada ? p[cfg.temporada] : null;
-  let html = '';
-  /* "Un modelo" con su temporada de pago único como menú escondido a la
-     derecha (se despliega al elegir el mensual). */
-  html += '<div class="pair" id="pair">' +
-    tarjeta(men.id, 'Un modelo · Solo ' + cfg.nombre, 'Cancela cuando quieras', money(men.price),
-      'al mes', BULLETS.mensual(M), null, null, null, men.price_usd);
-  if (tem) {
-    const ahorro = tem.anchor ? tem.anchor - tem.price : 0;
-    html += '<button type="button" class="side" id="side" data-plan="' + esc(tem.id) + '" aria-expanded="false">' +
-      '<span class="side-dot"></span>' +
-      '<span class="side-tab"><i>Pago único</i><b>' + esc(money(tem.price)) + '</b></span>' +
-      '<span class="side-body">' +
-        '<span class="s-eyebrow"><i></i>Pago único · sin renovaciones</span>' +
-        '<span class="s-name">Temporada completa de ' + esc(cfg.nombre) + '</span>' +
-        '<span class="s-price">' + (tem.anchor ? '<s>' + esc(money(tem.anchor)) + '</s>' : '') + esc(money(tem.price)) +
-          '<small>una sola vez' + (ahorro > 0 ? ' · ahorras ' + esc(money(ahorro)) : '') +
-          (tem.price_usd ? '<br>o ' + esc(dolares(tem.price_usd)) + ' con tarjeta' : '') + '</small></span>' +
-        '<span class="s-txt">' + esc(BULLETS.temporada(M)[0]) + '. Pagas una vez y te olvidas de la mensualidad.</span>' +
-        '<span class="s-cta" id="sideCta">Mejor la temporada →</span>' +
-      '</span>' +
-    '</button>';
-  }
-  html += '</div>';
-  if (tres) {
-    /* Si al cliente le toca precio especial, se pinta ESE y se tacha el
-       de lista. El cobro lo vuelve a decidir el servidor. */
-    const oTres = ofertaDe(tres.id);
-    const pTres = oTres ? oTres.price : tres.price;
-    html += '<div class="sep">O bien</div>';
-    html += tarjeta(tres.id, 'Tres modelos a elegir', 'Los 3 que tú escojas · cambia uno cada mes',
-      money(pTres), 'al mes · ' + money(Math.round(pTres / 3)) + ' por modelo',
-      BULLETS.tres().concat(oTres ? ['Tu precio por ser cliente — se queda mientras no canceles'] : []),
-      oTres ? 'Tu precio' : 'El más elegido',
-      oTres ? money(tres.price) : null,
-      '<div class="picker" data-plan="' + esc(tres.id) + '"></div>', oTres ? oTres.usd : tres.price_usd);
-  }
-  if (cinco) {
-    const oCinco = ofertaDe(cinco.id);
-    const pCinco = oCinco ? oCinco.price : cinco.price;
-    html += '<div class="sep">O bien</div>';
-    html += tarjeta(cinco.id, 'Cinco modelos a elegir', 'Los 5 que tú escojas · cambia uno cada mes',
-      money(pCinco), 'al mes · ' + money(Math.round(pCinco / 5)) + ' por modelo',
-      BULLETS.cinco().concat(oCinco ? ['Tu precio por ser cliente — se queda mientras no canceles'] : []),
-      oCinco ? 'Tu precio' : 'Nuevo',
-      oCinco ? money(cinco.price) : null,
-      '<div class="picker" data-plan="' + esc(cinco.id) + '"></div>', oCinco ? oCinco.usd : cinco.price_usd);
-  }
+  const porModelo = (precio, n) => ({ t: money(Math.round(precio / n)) + ' por modelo' });
+  let html = tarjeta({ id: men.id, n: 1, nombre: 'Solo ' + cfg.nombre, sub: 'Un modelo', precio: money(men.price),
+    facts: [porModelo(men.price, 1)], bullets: BULLETS.mensual(M), usd: men.price_usd });
+  /* Tres y cinco: si al cliente le toca precio especial, se pinta ESE y
+     se tacha el de lista. El cobro lo vuelve a decidir el servidor. */
+  [[tres, 3, 'Más elegido'], [cinco, 5, null]].forEach(([plan, k, flag]) => {
+    if (!plan) return;
+    const n = plan.choose || k;
+    const o = ofertaDe(plan.id);
+    const precio = o ? o.price : plan.price;
+    html += tarjeta({ id: plan.id, n, nombre: n + ' modelos', sub: 'Tú eliges cuáles', precio: money(precio),
+      ancla: o ? money(plan.price) : null, flag: o ? 'Tu precio' : flag, flagOk: !!o,
+      facts: [porModelo(precio, n)], bullets: BULLETS.elegir(n).concat(o ? ['Tu precio por ser cliente: se queda mientras no canceles'] : []),
+      extra: '<div class="picker" data-plan="' + esc(plan.id) + '"></div>', usd: o ? o.usd : plan.price_usd });
+  });
   if (todo) {
-    const n = (todo.products || []).filter(p => TODOS.includes(p)).length || 7;
+    const n = (todo.products || []).filter(x => TODOS.includes(x)).length || TODOS.length;
     /* Precio especial (fundador o "ya tienes un modelo"): sustituye al de
-       lista y tacha los $899, no el ancla de "por separado". */
+       lista y tacha ese, no el ancla de "por separado". */
     const oTodo = ofertaDe(todo.id);
     const precio = oTodo ? oTodo.price : todo.price;
     const ahorro = todo.anchor ? todo.anchor - precio : 0;
@@ -878,28 +759,18 @@ function pintaOpciones(p) {
       : 'Tu precio';
     const nota = !oTodo ? null
       : oTodo.motivo === 'fundador' ? 'Tu precio de fundador se queda mientras no canceles'
-      : oTodo.motivo === 'tres_modelos'
-        ? 'Solo ' + money(oTodo.sube) + ' más al mes de lo que ya pagas · tu plan actual se cancela solo'
-        : 'Tu precio por ser cliente — se queda mientras no canceles';
+      : oTodo.motivo === 'tres_modelos' ? 'Solo ' + money(oTodo.sube) + ' más al mes de lo que ya pagas · tu plan actual se cancela solo'
+      : 'Tu precio por ser cliente: se queda mientras no canceles';
     /* Tachar "$899 → $898" se ve ridículo: el tachado solo si el ahorro
        de verdad se nota. */
     const tachado = oTodo && oTodo.ahorro >= 50 ? money(todo.price) : null;
-    const bullets = BULLETS.todo()
-      .concat(nota ? [nota] : [])
-      .concat(ahorro > 0 ? ['Por separado saldrían en ' + money(todo.anchor) + ' — ahorras ' + money(ahorro) + ' al mes'] : []);
-    html += '<div class="sep">O bien</div>';
-    html += tarjeta(todo.id, 'Todos los modelos', 'Liga MX + NFL + NBA + Premier + LaLiga + Bundesliga + Champions',
-      money(precio), 'al mes · ' + money(Math.round(precio / n)) + ' por modelo',
-      bullets, etiqueta,
-      tachado || (oTodo ? null : (todo.anchor ? money(todo.anchor) : null)),
-      null, oTodo ? oTodo.usd : todo.price_usd);
+    html += tarjeta({ id: todo.id, n, nombre: 'Todos los modelos', sub: 'Los ' + n + ', sin elegir', precio: money(precio),
+      ancla: tachado || (oTodo ? null : (todo.anchor ? money(todo.anchor) : null)),
+      flag: etiqueta, flagOk: true,
+      facts: [porModelo(precio, n)].concat(ahorro > 0 ? [{ t: 'Ahorras ' + money(ahorro) + ' al mes', ok: true }] : []),
+      bullets: BULLETS.todo(n).concat(nota ? [nota] : []), usd: oTodo ? oTodo.usd : todo.price_usd });
   }
   $('opts').innerHTML = html;
-  const side = document.getElementById('side');
-  if (side) {
-    side.addEventListener('click', () => elegir(side.dataset.plan));
-    side.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); elegir(side.dataset.plan); } });
-  }
   document.querySelectorAll('.opt').forEach(b => {
     b.addEventListener('click', () => elegir(b.dataset.plan));
     b.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); elegir(b.dataset.plan); } });
@@ -914,19 +785,6 @@ function elegir(id) {
     b.classList.toggle('on', on);
     b.setAttribute('aria-pressed', on ? 'true' : 'false');
   });
-  /* menú escondido de la temporada: abierto con el mensual o con la
-     propia temporada; plegado con tres/todos */
-  const pair = document.getElementById('pair'), side = document.getElementById('side');
-  if (pair && side) {
-    const esTem = id === side.dataset.plan;
-    const abierto = esTem || id === cfg.mensual;
-    pair.classList.toggle('open', abierto);
-    pair.classList.toggle('sideon', esTem);
-    side.classList.toggle('on', esTem);
-    side.setAttribute('aria-expanded', abierto ? 'true' : 'false');
-    const cta = document.getElementById('sideCta');
-    if (cta) cta.textContent = esTem ? '✓ Temporada elegida' : 'Mejor la temporada →';
-  }
   const p = planes && planes[id];
   const esTres = !!(p && p.choose);
   /* de cinco a tres: se quedan los primeros tres que eligió */
@@ -939,7 +797,7 @@ function elegir(id) {
     a.classList.toggle('off', !listo);
     a.textContent = listo ? 'Continuar' : 'Elige ' + ((p && p.choose) || 3) + ' modelos';
   });
-  if (p) $('sTxt').innerHTML = esc(esTres ? (p.choose === 5 ? 'Cinco' : 'Tres') + ' modelos a elegir' : (!p.recurring ? 'Temporada completa · ' + cfg.nombre : p.title.split('—').pop().trim())) +
+  if (p) $('sTxt').innerHTML = esc(esTres ? p.choose + ' modelos' : id === cfg.mensual ? 'Solo ' + cfg.nombre : 'Todos los modelos') +
     '<small>' + money(p.price) + ' ' + esc(p.currency) + (p.recurring ? ' al mes' : ' · pago único') + '</small>' +
     (esTres && elegidos.length ? '<small>' + esc(elegidos.map(m => NOMBRE[m]).join(' + ')) + '</small>' : '');
 }

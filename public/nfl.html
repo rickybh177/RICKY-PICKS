@@ -472,7 +472,7 @@ src="https://www.facebook.com/tr?id=1031713479672830&ev=PageView&noscript=1"
   <div class="wrap">
     <div class="txt">¿Vienes solo por el pick gratis o a ganar en serio?<small>Un modelo, tres a elegir o todos. Cancela cuando quieras.</small></div>
     <div class="acts">
-      <a class="founder" href="/producto.html?m=nfl">NFL<span data-precio="desde"></span></a>
+      <a class="founder" href="/producto.html?m=nfl">NFL<span data-precio="solo"></span></a>
     </div>
   </div>
 </div>
@@ -640,10 +640,10 @@ const T = {
   td: 'Anota touchdown', q: 'Questionable', newTeam: 'Nuevo equipo', analysis: 'Qué ve el modelo',
   lockT: 'Los picks de este partido están en tu plan', unlock: 'Desbloquear NFL',
   price: (p, d) => {
-    if (d && d.moneda === 'USD' && p.price_usd != null) return { largo: '$' + p.price_usd + ' USD al mes', corto: '$' + p.price_usd + ' USD/mes', desde: 'desde $' + p.price_usd + ' USD' };
+    if (d && d.moneda === 'USD' && p.price_usd != null) return { largo: '$' + p.price_usd + ' USD al mes', corto: '$' + p.price_usd + ' USD/mes', solo: '$' + p.price_usd + ' USD' };
     if (p.price == null) return null;
     const n = '$' + Number(p.price).toLocaleString('es-MX');
-    return { largo: n + ' al mes', corto: n + '/mes', desde: 'desde ' + n };
+    return { largo: n + ' al mes', corto: n + '/mes', solo: n };
   },
   moreH: 'Más partidos de la semana',
   moreP: (n, arriba) => (arriba ? 'Tu pick gratis está arriba. ' : '') + (n === 1 ? 'Este se abre con tu plan.' : 'Estos ' + n + ' se abren con tu plan.'),
