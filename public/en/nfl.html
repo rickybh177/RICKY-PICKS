@@ -190,12 +190,11 @@ src="https://www.facebook.com/tr?id=1031713479672830&ev=PageView&noscript=1"
   .plans-banner .txt small a { color: inherit; text-decoration: underline; }
   .plans-banner .acts { display: flex; gap: 8px; white-space: nowrap; }
   .plans-banner .acts a { display: inline-block; text-decoration: none; font-weight: 700; font-size: 0.82rem; padding: 11px 16px; border-radius: 10px; }
-  .plans-banner a.day { background: var(--g2); color: var(--text); border: 1px solid var(--line-2); }
   .plans-banner a.founder { background: var(--beta); color: #fff; }
   @media (max-width: 620px) {
     .plans-banner .wrap { flex-direction: column; align-items: stretch; gap: 9px; }
     .plans-banner .txt { font-size: 0.82rem; text-align: center; }
-    .plans-banner .acts { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .plans-banner .acts { display: grid; grid-template-columns: 1fr; gap: 8px; }
     .plans-banner .acts a { text-align: center; padding: 12px 8px; }
   }
 
@@ -237,7 +236,7 @@ src="https://www.facebook.com/tr?id=1031713479672830&ev=PageView&noscript=1"
     .plans-banner .wrap { flex-direction: column; align-items: stretch; gap: 8px; }
     .plans-banner .txt { font-size: 0.84rem; text-align: center; }
     .plans-banner .txt small { display: none; }
-    .plans-banner .acts { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; white-space: normal; }
+    .plans-banner .acts { display: grid; grid-template-columns: 1fr; gap: 8px; white-space: normal; }
     .plans-banner .acts a { display: flex; align-items: center; justify-content: center; text-align: center; padding: 10px 8px; font-size: 0.8rem; line-height: 1.25; }
     .plans-banner a.founder { background: var(--blue-deep); }
   }
@@ -472,10 +471,9 @@ src="https://www.facebook.com/tr?id=1031713479672830&ev=PageView&noscript=1"
 
 <div class="plans-banner" id="plansBanner">
   <div class="wrap">
-    <div class="txt">Here for the free pick or the full week?<small>One model, any three, or all of them. Cancel anytime.</small></div>
+    <div class="txt">Here just for the free pick, or to win for real?<small>One model, any three, or all of them. Cancel anytime.</small></div>
     <div class="acts">
-      <a class="day" href="/en/checkout.html?plan=nfl_mensual">NFL only<span data-precio="corto"></span></a>
-      <a class="founder" href="/en/producto.html?m=nfl">See plans</a>
+      <a class="founder" href="/en/producto.html?m=nfl">NFL<span data-precio="desde"></span></a>
     </div>
   </div>
 </div>
@@ -638,12 +636,12 @@ const T = {
   also: 'Also worth it', worth: 'Worth it', maybeH: 'Priced about right. Your call',
   skipN: n => n + ' not worth it',
   noLineH: 'No line at your book yet', noLine: 'No line posted yet.', expects: 'Model projects',
-  all: 'See all picks', less: 'See less', players: 'Player picks',
+  all: 'See player props', less: 'See less', players: 'Player picks',
   loadingP: 'Loading player picks…', noConn: 'No connection.', propsErr: 'Couldn\'t run the player picks.',
   propsLock: 'This game\'s player picks come with your plan.', noPlayers: 'No players with enough history.',
   td: 'Scores a touchdown', q: 'Questionable', newTeam: 'New team', analysis: 'What the model sees',
   lockT: 'This game\'s picks come with your plan', unlock: 'Unlock NFL',
-  price: p => (p.price_usd == null ? null : { largo: '$' + p.price_usd + '/mo', corto: '$' + p.price_usd + '/mo' }),
+  price: p => (p.price_usd == null ? null : { largo: '$' + p.price_usd + '/mo', corto: '$' + p.price_usd + '/mo', desde: 'from $' + p.price_usd }),
   moreH: 'More games this week',
   moreP: (n, arriba) => (arriba ? 'Your free pick is up top. ' : '') + (n === 1 ? 'This one opens with your plan.' : 'These ' + n + ' open with your plan.'),
   freeFlag: (pre, played) => 'Free pick of the ' + (pre ? 'preseason' : 'week') + (played ? ' · already played' : ''),
@@ -700,7 +698,7 @@ function precioNFL() {
 function hidratarPrecio() {
   precioNFL().then(px => {
     if (!px) return;
-    document.querySelectorAll('[data-precio]').forEach(e => { e.textContent = e.dataset.precio === 'corto' ? '\u00a0' + px.corto : '\u00a0· ' + px.largo; });
+    document.querySelectorAll('[data-precio]').forEach(e => { e.textContent = e.dataset.precio === 'largo' ? '\u00a0· ' + px.largo : '\u00a0' + px[e.dataset.precio]; });
   });
 }
 
@@ -1165,7 +1163,6 @@ load(null);
 })();
 </script>
 <!-- aviso de lanzamiento NBA (27-oct-2026): a todos, 3 veces por cuenta (o por navegador sin sesión); quitar cuando ya no haga falta -->
-<script src="/en/nba-aviso.js" defer></script>
 <script src="/en/telefono.js"></script>
 <script src="/en/telefono-aviso.js" defer></script>
 <script src="/huella.js" defer></script>

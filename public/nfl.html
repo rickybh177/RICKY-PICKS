@@ -190,12 +190,11 @@ src="https://www.facebook.com/tr?id=1031713479672830&ev=PageView&noscript=1"
   .plans-banner .txt small a { color: inherit; text-decoration: underline; }
   .plans-banner .acts { display: flex; gap: 8px; white-space: nowrap; }
   .plans-banner .acts a { display: inline-block; text-decoration: none; font-weight: 700; font-size: 0.82rem; padding: 11px 16px; border-radius: 10px; }
-  .plans-banner a.day { background: var(--g2); color: var(--text); border: 1px solid var(--line-2); }
   .plans-banner a.founder { background: var(--beta); color: #fff; }
   @media (max-width: 620px) {
     .plans-banner .wrap { flex-direction: column; align-items: stretch; gap: 9px; }
     .plans-banner .txt { font-size: 0.82rem; text-align: center; }
-    .plans-banner .acts { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .plans-banner .acts { display: grid; grid-template-columns: 1fr; gap: 8px; }
     .plans-banner .acts a { text-align: center; padding: 12px 8px; }
   }
 
@@ -237,7 +236,7 @@ src="https://www.facebook.com/tr?id=1031713479672830&ev=PageView&noscript=1"
     .plans-banner .wrap { flex-direction: column; align-items: stretch; gap: 8px; }
     .plans-banner .txt { font-size: 0.84rem; text-align: center; }
     .plans-banner .txt small { display: none; }
-    .plans-banner .acts { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; white-space: normal; }
+    .plans-banner .acts { display: grid; grid-template-columns: 1fr; gap: 8px; white-space: normal; }
     .plans-banner .acts a { display: flex; align-items: center; justify-content: center; text-align: center; padding: 10px 8px; font-size: 0.8rem; line-height: 1.25; }
     .plans-banner a.founder { background: var(--blue-deep); }
   }
@@ -471,10 +470,9 @@ src="https://www.facebook.com/tr?id=1031713479672830&ev=PageView&noscript=1"
 
 <div class="plans-banner" id="plansBanner">
   <div class="wrap">
-    <div class="txt">¿Vienes por el pick gratis o por la semana completa?<small>Un modelo, tres a elegir o todos. Cancela cuando quieras.</small></div>
+    <div class="txt">¿Vienes solo por el pick gratis o a ganar en serio?<small>Un modelo, tres a elegir o todos. Cancela cuando quieras.</small></div>
     <div class="acts">
-      <a class="day" href="/checkout.html?plan=nfl_mensual">Solo NFL<span data-precio="corto"></span></a>
-      <a class="founder" href="/producto.html?m=nfl">Ver los planes</a>
+      <a class="founder" href="/producto.html?m=nfl">NFL<span data-precio="desde"></span></a>
     </div>
   </div>
 </div>
@@ -636,16 +634,16 @@ const T = {
   also: 'También valen la pena', worth: 'Valen la pena', maybeH: 'Está parejo. Tú decides',
   skipN: n => n + (n === 1 ? ' que no vale la pena' : ' que no valen la pena'),
   noLineH: 'Sin línea de tu casa todavía', noLine: 'Las casas aún no ponen línea.', expects: 'El modelo espera',
-  all: 'Ver todos los picks', less: 'Ver menos', players: 'Picks de jugadores',
+  all: 'Ver props de jugador', less: 'Ver menos', players: 'Picks de jugadores',
   loadingP: 'Cargando picks de jugadores…', noConn: 'Sin conexión.', propsErr: 'No se pudieron calcular los picks de jugadores.',
   propsLock: 'Los picks de jugadores de este partido están en tu plan.', noPlayers: 'Sin jugadores con historial suficiente.',
   td: 'Anota touchdown', q: 'Questionable', newTeam: 'Nuevo equipo', analysis: 'Qué ve el modelo',
   lockT: 'Los picks de este partido están en tu plan', unlock: 'Desbloquear NFL',
   price: (p, d) => {
-    if (d && d.moneda === 'USD' && p.price_usd != null) return { largo: '$' + p.price_usd + ' USD al mes', corto: '$' + p.price_usd + ' USD/mes' };
+    if (d && d.moneda === 'USD' && p.price_usd != null) return { largo: '$' + p.price_usd + ' USD al mes', corto: '$' + p.price_usd + ' USD/mes', desde: 'desde $' + p.price_usd + ' USD' };
     if (p.price == null) return null;
     const n = '$' + Number(p.price).toLocaleString('es-MX');
-    return { largo: n + ' al mes', corto: n + '/mes' };
+    return { largo: n + ' al mes', corto: n + '/mes', desde: 'desde ' + n };
   },
   moreH: 'Más partidos de la semana',
   moreP: (n, arriba) => (arriba ? 'Tu pick gratis está arriba. ' : '') + (n === 1 ? 'Este se abre con tu plan.' : 'Estos ' + n + ' se abren con tu plan.'),
@@ -703,7 +701,7 @@ function precioNFL() {
 function hidratarPrecio() {
   precioNFL().then(px => {
     if (!px) return;
-    document.querySelectorAll('[data-precio]').forEach(e => { e.textContent = e.dataset.precio === 'corto' ? '\u00a0' + px.corto : '\u00a0· ' + px.largo; });
+    document.querySelectorAll('[data-precio]').forEach(e => { e.textContent = e.dataset.precio === 'largo' ? '\u00a0· ' + px.largo : '\u00a0' + px[e.dataset.precio]; });
   });
 }
 
@@ -1168,7 +1166,6 @@ load(null);
 })();
 </script>
 <!-- aviso de lanzamiento NBA (27-oct-2026): a todos, 3 veces por cuenta (o por navegador sin sesión); quitar cuando ya no haga falta -->
-<script src="/nba-aviso.js" defer></script>
 <script src="/telefono.js"></script>
 <script src="/telefono-aviso.js" defer></script>
 <script src="/huella.js" defer></script>
