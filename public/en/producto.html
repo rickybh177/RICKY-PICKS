@@ -319,8 +319,12 @@ src="https://www.facebook.com/tr?id=1031713479672830&ev=PageView&noscript=1"
   .trust span { font-size: 0.8rem; color: var(--muted); position: relative; padding-left: 20px; }
   .trust span::before { content: '✓'; position: absolute; left: 0; color: var(--bet); font-weight: 700; }
 
-  /* ---- BARRA FIJA (móvil) ---- */
-  .sticky { position: sticky; bottom: 0; z-index: 30; display: none;
+  /* ---- BARRA FIJA ----
+     En celular y en computadora (24-dic-2026, pedido del dueño): el botón
+     Continuar siempre a la vista, sin deslizar hasta el final. Por eso el
+     botón grande de la columna (.go) ya no se pinta. */
+  .go { display: none; }
+  .sticky { position: sticky; bottom: 0; z-index: 30; display: block;
     background: rgba(255,255,255,0.94); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
     border-top: 1px solid var(--line-2); padding: 11px 0 calc(11px + env(safe-area-inset-bottom)); }
   .sticky .wrap { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
@@ -329,13 +333,17 @@ src="https://www.facebook.com/tr?id=1031713479672830&ev=PageView&noscript=1"
   .sticky a { background: var(--blue-deep); color: #fff; font-weight: 700; font-size: 0.9rem;
     padding: 13px 22px; border-radius: 11px; text-decoration: none; white-space: nowrap; }
 
+  @media (min-width: 901px) {
+    .sticky { padding: 14px 0; }
+    .sticky .s-txt { font-size: 1rem; }
+    .sticky .s-txt small { display: inline; font-size: 0.86rem; margin-left: 10px; }
+    .sticky a { font-size: 1rem; padding: 15px 56px; border-radius: 12px; }
+  }
   @media (max-width: 900px) {
     /* En vertical: primero el título, luego la prueba (el pick real
        corriendo) y al final los precios, como la referencia de AG1. */
     .cols { grid-template-columns: 1fr; grid-template-areas: "head" "live" "buy"; row-gap: 28px; }
     .opts { margin-top: 0; }
-    .sticky { display: block; }
-    .go { display: none; } /* en vertical manda la barra fija */
     main { padding: 22px 0 30px; }
   }
   @media (max-width: 620px) {
