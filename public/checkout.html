@@ -89,7 +89,8 @@ src="https://www.facebook.com/tr?id=1031713479672830&ev=PageView&noscript=1"
   #seasonUpsell .su-chips { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 12px; }
   #seasonUpsell .su-ch { font: inherit; font-size: 0.82rem; font-weight: 600; padding: 7px 12px; border-radius: 980px; border: 1.5px solid var(--line); background: #fff; color: var(--ink); cursor: pointer; }
   #seasonUpsell .su-ch.on { background: var(--blue-deep); border-color: var(--blue-deep); color: #fff; }
-  #seasonUpsell .su-go:disabled { opacity: 0.45; cursor: default; }
+  #seasonUpsell.su-clic { cursor: pointer; }
+  #seasonUpsell.su-clic:hover { border-color: var(--blue-deep); box-shadow: 0 6px 22px rgba(47,123,255,0.16); }
   #seasonUpsell .su-txt { font-size: 0.86rem; color: var(--muted); margin-top: 6px; line-height: 1.45; }
   #seasonUpsell .su-acts { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin-top: 12px; }
   #seasonUpsell .su-go { font: inherit; font-weight: 700; font-size: 0.9rem; padding: 11px 18px; border-radius: 980px; border: none; background: var(--blue-deep); color: #fff; cursor: pointer; }
@@ -1209,16 +1210,48 @@ if(plan){
 /* Re-oferta al pagar: el SIGUIENTE plan de la escalera (24-dic-2026, lo
    pidió el dueño; la temporada de pago único ya no se ofrece).
        un modelo -> tres a elegir · tres -> cinco a elegir · cinco -> todos
-   Precios del catálogo público, nunca a mano. En tres y cinco los modelos
-   que faltan se eligen aquí mismo: mandar al cliente al otro checkout con
-   la elección incompleta lo dejaba con los botones de pago apagados y el
-   selector abajo, fuera de la vista en el celular.
+   Precios del catálogo público, nunca a mano. Un clic cambia de plan de
+   inmediato; en tres y cinco los modelos que faltan se eligen ya en el
+   checkout del plan nuevo, en este mismo recuadro (arriba de los botones
+   de pago, que en celular es lo primero que se ve).
    No sale si hay un precio especial (código, regreso, upgrade): el "por
    tanto más" se calcula contra el precio de lista y ahí mentiría. */
-var reofertaCerrada = false, reofertaAbierta = false, reofertaExtra = [];
+var reofertaCerrada = false, reofertaElige = false;
+/* Prende o apaga un modelo del plan "a elegir". Lo usan el selector de
+   la tarjeta azul y el del paso de pago: una sola regla para los dos. */
+function alternaModelo(m){
+  if(chosen.includes(m)) chosen = chosen.filter(x => x !== m);
+  else if(chosen.length >= CHOOSE_N) return;
+  else chosen = ALL_MODELS.filter(x => chosen.includes(x) || x === m);
+  const u = new URL(location.href);
+  u.searchParams.set('modelos', chosen.join(','));
+  history.replaceState(null, '', u);
+  pintaEleccion();
+  pintaReoferta();
+  if(_currentSession) renderSession(_currentSession);
+}
 function pintaReoferta(){
   const box = document.getElementById('seasonUpsell');
   if(!box) return;
+  /* Plan "a elegir" con la elección incompleta (llega así quien aceptó
+     la oferta de subir de plan): el recuadro es el selector, pegado
+     arriba de los botones de pago. Se queda así el resto de la visita:
+     ya aceptó una oferta, no se le empuja la siguiente. */
+  if(CHOOSE_N && (reofertaElige || needsChoice())){
+    reofertaElige = true;
+    const falta = CHOOSE_N - chosen.length;
+    box.classList.remove('su-clic');
+    box.onclick = null;
+    box.innerHTML = '<div class="su-eyebrow"><i></i>' + 'Tu plan de ' + CHOOSE_N + ' modelos' + '</div>' +
+      '<div class="su-row"><span class="su-name">' + (falta === CHOOSE_N ? 'Elige tus ' + CHOOSE_N + ' modelos' : falta > 0 ? 'Elige ' + falta + (falta === 1 ? ' modelo más' : ' modelos más') : falta < 0 ? 'Quita ' + (-falta) + (falta === -1 ? ' modelo' : ' modelos') : '✓ Tus ' + CHOOSE_N + ' modelos') + '</span></div>' +
+      '<div class="su-txt">' + (falta ? 'Toca los que quieres. Luego pagas.' : 'Listo. Puedes cambiarlos aquí antes de pagar.') + '</div>' +
+      '<div class="su-chips">' + ALL_MODELS.map(m =>
+        '<button type="button" class="su-ch' + (chosen.includes(m) ? ' on' : '') + '" data-m="' + m + '" aria-pressed="' + chosen.includes(m) + '">' +
+          MODEL_ICO[m] + ' ' + MODEL_NAME[m] + '</button>').join('') + '</div>';
+    box.style.display = 'block';
+    box.querySelectorAll('.su-ch').forEach(b => b.addEventListener('click', () => alternaModelo(b.dataset.m)));
+    return;
+  }
   const uno = /^([a-z0-9]+)_mensual$/.exec(planId || '');
   const solo = uno && ALL_MODELS.includes(uno[1]) ? uno[1] : null;
   const destId = solo ? 'tres_mensual' : ({ tres_mensual: 'cinco_mensual', cinco_mensual: 'todo_mensual' })[planId];
@@ -1229,41 +1262,26 @@ function pintaReoferta(){
   if(!dest || reofertaCerrada || _descuento || _oferta || hoy == null || px == null || !n || px <= hoy){ box.style.display = 'none'; return; }
   const dif = px - hoy;
   const cada = MONEDA === 'USD' ? money(Math.round(px / n * 100) / 100) : money(Math.round(px / n));
-  /* Lo que ya trae elegido (su modelo, o los del plan a elegir) y lo
-     que le falta para llenar el plan nuevo. "Todos" no pide elegir. */
+  /* Lo que ya trae elegido (su modelo, o los del plan a elegir) viaja
+     al plan nuevo; lo que falte lo elige allá. "Todos" no pide elegir. */
   const ya = solo ? [solo] : chosen.slice();
   const faltan = dest.choose ? dest.choose - ya.length : 0;
-  reofertaExtra = (reofertaExtra || []).filter(m => !ya.includes(m)).slice(0, Math.max(faltan, 0));
-  const resta = faltan - reofertaExtra.length;
-  const eligiendo = reofertaAbierta && faltan > 0;
-  const chips = eligiendo
-    ? '<div class="su-chips">' + ALL_MODELS.filter(m => !ya.includes(m)).map(m =>
-        '<button type="button" class="su-ch' + (reofertaExtra.includes(m) ? ' on' : '') + '" data-m="' + m + '" aria-pressed="' + reofertaExtra.includes(m) + '">' +
-          MODEL_ICO[m] + ' ' + MODEL_NAME[m] + '</button>').join('') + '</div>'
-    : '';
   box.innerHTML = '<div class="su-eyebrow"><i></i>Antes de pagar</div>' +
     '<div class="su-row"><span class="su-name">' + (dest.choose ? '¿Mejor ' + n + ' modelos?' : '¿Mejor todos los modelos?') + '</span>' +
     '<span class="su-price">' + money(px) + '<small>/mes</small></span></div>' +
-    '<div class="su-txt">' + (!dest.choose ? 'Por ' + money(dif) + ' más al mes te llevas los ' + n + ' modelos. Cada uno te sale en ' + cada + '.' : solo ? 'Por ' + money(dif) + ' más al mes te llevas ' + MODEL_NAME[solo] + ' y ' + faltan + ' modelos más. Cada uno te sale en ' + cada + '.' : 'Por ' + money(dif) + ' más al mes eliges ' + faltan + ' modelos más. Cada uno te sale en ' + cada + '.') + '</div>' + chips +
-    '<div class="su-acts"><button type="button" class="su-go" id="suGo"' + (eligiendo && resta > 0 ? ' disabled' : '') + '>' +
-      (!dest.choose ? 'Cambiar a todos →' : !eligiendo ? 'Cambiar a ' + n + ' modelos →' : resta > 0 ? 'Elige ' + resta + ' más' : 'Continuar con ' + n + ' modelos →') + '</button>' +
+    '<div class="su-txt">' + (!dest.choose ? 'Por ' + money(dif) + ' más al mes te llevas los ' + n + ' modelos. Cada uno te sale en ' + cada + '.' : solo ? 'Por ' + money(dif) + ' más al mes te llevas ' + MODEL_NAME[solo] + ' y ' + faltan + ' modelos más. Cada uno te sale en ' + cada + '.' : 'Por ' + money(dif) + ' más al mes eliges ' + faltan + ' modelos más. Cada uno te sale en ' + cada + '.') + '</div>' +
+    '<div class="su-acts"><button type="button" class="su-go" id="suGo">' + (dest.choose ? 'Cambiar a ' + n + ' modelos →' : 'Cambiar a todos →') + '</button>' +
     '<button type="button" class="su-no" id="suNo">' + (solo ? 'No, seguir solo con ' + MODEL_NAME[solo] : 'No, seguir con ' + CHOOSE_N + ' modelos') + '</button></div>';
   box.style.display = 'block';
-  box.querySelectorAll('.su-ch').forEach(b => b.addEventListener('click', () => {
-    const m = b.dataset.m;
-    if(reofertaExtra.includes(m)) reofertaExtra = reofertaExtra.filter(x => x !== m);
-    else if(reofertaExtra.length >= faltan) return;
-    else reofertaExtra = reofertaExtra.concat(m);
-    pintaReoferta();
-  }));
-  document.getElementById('suGo').addEventListener('click', () => {
-    if(faltan > 0 && !reofertaAbierta){ reofertaAbierta = true; pintaReoferta(); return; }
-    if(faltan > 0 && resta > 0) return;
-    const mods = dest.choose ? ALL_MODELS.filter(m => ya.includes(m) || reofertaExtra.includes(m)) : [];
+  /* Un clic en cualquier parte del recuadro cambia de plan (lo pidió el
+     dueño el 24-dic-2026); solo el "No, seguir..." lo cierra. */
+  box.classList.add('su-clic');
+  box.onclick = e => {
+    if(e.target.closest('#suNo')){ reofertaCerrada = true; box.style.display = 'none'; return; }
+    const mods = dest.choose ? ALL_MODELS.filter(m => ya.includes(m)) : [];
     location.href = '/checkout.html?plan=' + encodeURIComponent(dest.id) +
       (mods.length ? '&modelos=' + mods.join(',') : '') + (MONEDA !== MONEDA_DEF ? '&moneda=' + MONEDA : '');
-  });
-  document.getElementById('suNo').addEventListener('click', () => { reofertaCerrada = true; box.style.display = 'none'; });
+  };
 }
 
 /* Selector de modelos para el plan "a elegir": 7 chips, exactamente 3
@@ -1283,18 +1301,7 @@ function pintaEleccion(){
     '<div class="ch-chips">' + ALL_MODELS.map(m =>
       '<button type="button" class="ch' + (chosen.includes(m) ? ' on' : '') + '" data-m="' + m + '" aria-pressed="' + chosen.includes(m) + '">' +
         MODEL_ICO[m] + ' ' + MODEL_NAME[m] + '</button>').join('') + '</div>';
-  box.querySelectorAll('.ch').forEach(b => b.addEventListener('click', () => {
-    const m = b.dataset.m;
-    if(chosen.includes(m)) chosen = chosen.filter(x => x !== m);
-    else if(chosen.length >= CHOOSE_N) return;
-    else chosen = ALL_MODELS.filter(x => chosen.includes(x) || x === m);
-    const u = new URL(location.href);
-    u.searchParams.set('modelos', chosen.join(','));
-    history.replaceState(null, '', u);
-    pintaEleccion();
-    pintaReoferta();
-    if(_currentSession) renderSession(_currentSession);
-  }));
+  box.querySelectorAll('.ch').forEach(b => b.addEventListener('click', () => alternaModelo(b.dataset.m)));
   const lista = chosen.map(m => MODEL_NAME[m]).join(', ');
   document.getElementById('summaryName').textContent = plan.name + (lista ? ' (' + lista + ')' : '');
   ['stripeBtn','mpBtn','payBtn'].forEach(id => { const b = document.getElementById(id); if(b) b.disabled = !!needsChoice(); });
