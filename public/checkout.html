@@ -76,7 +76,7 @@ src="https://www.facebook.com/tr?id=1031713479672830&ev=PageView&noscript=1"
   #chooser .ch { font: inherit; font-size: 0.84rem; font-weight: 600; padding: 8px 13px; border-radius: 980px; border: 1.5px solid rgba(255,255,255,0.45); background: rgba(255,255,255,0.08); color: #fff; cursor: pointer; transition: background .15s, border-color .15s; }
   #chooser .ch:hover { background: rgba(255,255,255,0.18); }
   #chooser .ch.on { background: #fff; color: var(--blue-deep); border-color: #fff; }
-  /* re-oferta de la temporada completa en el paso de pago del mensual */
+  /* re-oferta del siguiente plan (1 -> 3 -> 5 -> todos) en el paso de pago */
   #seasonUpsell { position: relative; margin: 0 0 18px; padding: 16px 18px; border-radius: 16px; border: 1.5px solid var(--blue);
     background: linear-gradient(160deg, rgba(47,123,255,0.10), rgba(47,123,255,0.02)); animation: su-pop .45s cubic-bezier(.2,.9,.3,1.3); }
   #seasonUpsell .su-eyebrow { font-family: 'JetBrains Mono', monospace; font-size: 0.6rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--blue-deep); display: flex; align-items: center; gap: 6px; }
@@ -85,6 +85,11 @@ src="https://www.facebook.com/tr?id=1031713479672830&ev=PageView&noscript=1"
   #seasonUpsell .su-name { font-weight: 700; font-family: 'Space Grotesk', sans-serif; font-size: 1.02rem; }
   #seasonUpsell .su-price { font-family: 'JetBrains Mono', monospace; font-weight: 700; font-size: 1.15rem; white-space: nowrap; }
   #seasonUpsell .su-price s { color: var(--muted); font-weight: 500; font-size: 0.8rem; margin-right: 6px; }
+  #seasonUpsell .su-price small { font-size: 0.68rem; font-weight: 500; color: var(--muted); margin-left: 2px; }
+  #seasonUpsell .su-chips { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 12px; }
+  #seasonUpsell .su-ch { font: inherit; font-size: 0.82rem; font-weight: 600; padding: 7px 12px; border-radius: 980px; border: 1.5px solid var(--line); background: #fff; color: var(--ink); cursor: pointer; }
+  #seasonUpsell .su-ch.on { background: var(--blue-deep); border-color: var(--blue-deep); color: #fff; }
+  #seasonUpsell .su-go:disabled { opacity: 0.45; cursor: default; }
   #seasonUpsell .su-txt { font-size: 0.86rem; color: var(--muted); margin-top: 6px; line-height: 1.45; }
   #seasonUpsell .su-acts { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin-top: 12px; }
   #seasonUpsell .su-go { font: inherit; font-weight: 700; font-size: 0.9rem; padding: 11px 18px; border-radius: 980px; border: none; background: var(--blue-deep); color: #fff; cursor: pointer; }
@@ -245,7 +250,7 @@ src="https://www.facebook.com/tr?id=1031713479672830&ev=PageView&noscript=1"
             <span id="summaryPrice" style="font-family:'JetBrains Mono',monospace;font-weight:700;font-size:1.1rem"></span>
           </div>
         </div>
-        <!-- Re-oferta de la temporada completa cuando se va a pagar un mensual de un modelo (la llena JS) -->
+        <!-- Re-oferta del siguiente plan: un modelo -> tres, tres -> cinco, cinco -> todos (la llena JS) -->
         <div id="seasonUpsell" style="display:none"></div>
         <button style="display:none" id="payBtn"><span id="payBtnText"></span></button>
         <button class="btn-pay" id="stripeBtn">
@@ -1059,6 +1064,7 @@ function pintaPrecios(){
   if(msg && _descuento && msg.classList.contains('ok')){
     msg.textContent = '✓ Código ' + _descuento.code + ' aplicado: pagas ' + conMoneda(paga) + '.';
   }
+  pintaReoferta();
   return paga;
 }
 
@@ -1200,35 +1206,62 @@ if(plan){
   document.title = `Dattip — ${plan.name}`;
 }
 
-/* Re-oferta al pagar un mensual de UN modelo: su temporada completa de
-   pago único (precio y ancla del catálogo público, nunca a mano). Si
-   el cliente la ignoró en producto.html, aquí se le vuelve a ofrecer;
-   el botón cambia el checkout a la temporada. */
-const SEASON_OF = { mlb: 'mlb_temporada', mx: 'mx_apertura', nfl: 'nfl_temporada', epl: 'epl_temporada', laliga: 'laliga_temporada', bundesliga: 'bundesliga_temporada', ucl: 'ucl_temporada', seriea: 'seriea_temporada', ligue1: 'ligue1_temporada', uel: 'uel_temporada', uecl: 'uecl_temporada', nhl: 'nhl_temporada' };
-let reofertaCerrada = false;
+/* Re-oferta al pagar: el SIGUIENTE plan de la escalera (24-dic-2026, lo
+   pidió el dueño; la temporada de pago único ya no se ofrece).
+       un modelo -> tres a elegir · tres -> cinco a elegir · cinco -> todos
+   Precios del catálogo público, nunca a mano. En tres y cinco los modelos
+   que faltan se eligen aquí mismo: mandar al cliente al otro checkout con
+   la elección incompleta lo dejaba con los botones de pago apagados y el
+   selector abajo, fuera de la vista en el celular.
+   No sale si hay un precio especial (código, regreso, upgrade): el "por
+   tanto más" se calcula contra el precio de lista y ahí mentiría. */
+var reofertaCerrada = false, reofertaAbierta = false, reofertaExtra = [];
 function pintaReoferta(){
   const box = document.getElementById('seasonUpsell');
   if(!box) return;
-  const m = /^([a-z]+)_mensual$/.exec(planId || '');
-  const tem = m && SEASON_OF[m[1]] && catalogo && catalogo[SEASON_OF[m[1]]];
-  if(!tem || reofertaCerrada){ box.style.display = 'none'; return; }
-  /* En la moneda que el cliente esté viendo: el catálogo trae el peso
-     en `price` y el dólar en `price_usd`. Si la temporada no tuviera
-     precio en dólares se queda con el peso (y money lo etiqueta). */
-  const enUsd = MONEDA === 'USD' && tem.price_usd != null;
-  const M = enUsd ? 'USD' : 'MXN';
-  const px = enUsd ? tem.price_usd : tem.price;
-  const ancla = enUsd ? tem.anchor_usd : tem.anchor;
-  const ahorro = ancla ? ancla - px : 0;
-  box.innerHTML = '<div class="su-eyebrow"><i></i>Antes de pagar · pago único</div>' +
-    '<div class="su-row"><span class="su-name">¿Mejor la temporada completa de ' + MODEL_NAME[m[1]] + '?</span>' +
-    '<span class="su-price">' + (ancla ? '<s>' + money(ancla, M) + '</s>' : '') + money(px, M) + '</span></div>' +
-    '<div class="su-txt">Un solo pago, hasta el final de la temporada, sin renovaciones ni mensualidades.' + (ahorro > 0 ? ' Mes a mes te saldría en ' + money(ancla, M) + ': ahorras ' + money(ahorro, M) + '.' : '') + '</div>' +
-    '<div class="su-acts"><button type="button" class="su-go" id="suGo">Cambiar a la temporada completa →</button>' +
-    '<button type="button" class="su-no" id="suNo">No, seguir con el mensual de ' + (PLANS[planId] ? PLANS[planId].price : '$349') + '</button></div>';
+  const uno = /^([a-z0-9]+)_mensual$/.exec(planId || '');
+  const solo = uno && ALL_MODELS.includes(uno[1]) ? uno[1] : null;
+  const destId = solo ? 'tres_mensual' : ({ tres_mensual: 'cinco_mensual', cinco_mensual: 'todo_mensual' })[planId];
+  const dest = destId && catalogo && catalogo[destId];
+  const hoy = listaDe(MONEDA);
+  const px = dest ? (MONEDA === 'USD' ? dest.price_usd : dest.price) : null;
+  const n = dest ? (dest.choose || (dest.products || []).length) : 0;
+  if(!dest || reofertaCerrada || _descuento || _oferta || hoy == null || px == null || !n || px <= hoy){ box.style.display = 'none'; return; }
+  const dif = px - hoy;
+  const cada = MONEDA === 'USD' ? money(Math.round(px / n * 100) / 100) : money(Math.round(px / n));
+  /* Lo que ya trae elegido (su modelo, o los del plan a elegir) y lo
+     que le falta para llenar el plan nuevo. "Todos" no pide elegir. */
+  const ya = solo ? [solo] : chosen.slice();
+  const faltan = dest.choose ? dest.choose - ya.length : 0;
+  reofertaExtra = (reofertaExtra || []).filter(m => !ya.includes(m)).slice(0, Math.max(faltan, 0));
+  const resta = faltan - reofertaExtra.length;
+  const eligiendo = reofertaAbierta && faltan > 0;
+  const chips = eligiendo
+    ? '<div class="su-chips">' + ALL_MODELS.filter(m => !ya.includes(m)).map(m =>
+        '<button type="button" class="su-ch' + (reofertaExtra.includes(m) ? ' on' : '') + '" data-m="' + m + '" aria-pressed="' + reofertaExtra.includes(m) + '">' +
+          MODEL_ICO[m] + ' ' + MODEL_NAME[m] + '</button>').join('') + '</div>'
+    : '';
+  box.innerHTML = '<div class="su-eyebrow"><i></i>Antes de pagar</div>' +
+    '<div class="su-row"><span class="su-name">' + (dest.choose ? '¿Mejor ' + n + ' modelos?' : '¿Mejor todos los modelos?') + '</span>' +
+    '<span class="su-price">' + money(px) + '<small>/mes</small></span></div>' +
+    '<div class="su-txt">' + (!dest.choose ? 'Por ' + money(dif) + ' más al mes te llevas los ' + n + ' modelos. Cada uno te sale en ' + cada + '.' : solo ? 'Por ' + money(dif) + ' más al mes te llevas ' + MODEL_NAME[solo] + ' y ' + faltan + ' modelos más. Cada uno te sale en ' + cada + '.' : 'Por ' + money(dif) + ' más al mes eliges ' + faltan + ' modelos más. Cada uno te sale en ' + cada + '.') + '</div>' + chips +
+    '<div class="su-acts"><button type="button" class="su-go" id="suGo"' + (eligiendo && resta > 0 ? ' disabled' : '') + '>' +
+      (!dest.choose ? 'Cambiar a todos →' : !eligiendo ? 'Cambiar a ' + n + ' modelos →' : resta > 0 ? 'Elige ' + resta + ' más' : 'Continuar con ' + n + ' modelos →') + '</button>' +
+    '<button type="button" class="su-no" id="suNo">' + (solo ? 'No, seguir solo con ' + MODEL_NAME[solo] : 'No, seguir con ' + CHOOSE_N + ' modelos') + '</button></div>';
   box.style.display = 'block';
+  box.querySelectorAll('.su-ch').forEach(b => b.addEventListener('click', () => {
+    const m = b.dataset.m;
+    if(reofertaExtra.includes(m)) reofertaExtra = reofertaExtra.filter(x => x !== m);
+    else if(reofertaExtra.length >= faltan) return;
+    else reofertaExtra = reofertaExtra.concat(m);
+    pintaReoferta();
+  }));
   document.getElementById('suGo').addEventListener('click', () => {
-    location.href = '/checkout.html?plan=' + encodeURIComponent(tem.id) + (MONEDA === 'USD' ? '&moneda=USD' : '');
+    if(faltan > 0 && !reofertaAbierta){ reofertaAbierta = true; pintaReoferta(); return; }
+    if(faltan > 0 && resta > 0) return;
+    const mods = dest.choose ? ALL_MODELS.filter(m => ya.includes(m) || reofertaExtra.includes(m)) : [];
+    location.href = '/checkout.html?plan=' + encodeURIComponent(dest.id) +
+      (mods.length ? '&modelos=' + mods.join(',') : '') + (MONEDA !== MONEDA_DEF ? '&moneda=' + MONEDA : '');
   });
   document.getElementById('suNo').addEventListener('click', () => { reofertaCerrada = true; box.style.display = 'none'; });
 }
@@ -1259,6 +1292,7 @@ function pintaEleccion(){
     u.searchParams.set('modelos', chosen.join(','));
     history.replaceState(null, '', u);
     pintaEleccion();
+    pintaReoferta();
     if(_currentSession) renderSession(_currentSession);
   }));
   const lista = chosen.map(m => MODEL_NAME[m]).join(', ');
