@@ -90,6 +90,12 @@ src="https://www.facebook.com/tr?id=1031713479672830&ev=PageView&noscript=1"
   #seasonUpsell .su-ch { font: inherit; font-size: 0.82rem; font-weight: 600; padding: 7px 12px; border-radius: 980px; border: 1.5px solid var(--line); background: #fff; color: var(--ink); cursor: pointer; }
   #seasonUpsell .su-ch.on { background: var(--blue-deep); border-color: var(--blue-deep); color: #fff; }
   #seasonUpsell.su-clic { cursor: pointer; }
+  /* el resumen es la otra opción: tocarlo es quedarse con el plan que ya trae */
+  #summaryBox { transition: border-color .15s, box-shadow .15s; }
+  #summaryBox.sum-clic { cursor: pointer; }
+  #summaryBox.sum-clic:hover { border-color: var(--blue) !important; box-shadow: 0 6px 22px rgba(47,123,255,0.12); }
+  #summaryBox.sum-ok { border: 1.5px solid var(--blue-deep) !important; padding: 17.5px !important; }
+  #summaryBox.sum-ok #summaryLbl { color: var(--blue-deep) !important; font-weight: 700; }
   #seasonUpsell.su-clic:hover { border-color: var(--blue-deep); box-shadow: 0 6px 22px rgba(47,123,255,0.16); }
   #seasonUpsell .su-txt { font-size: 0.86rem; color: var(--muted); margin-top: 6px; line-height: 1.45; }
   #seasonUpsell .su-acts { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin-top: 12px; }
@@ -244,8 +250,8 @@ src="https://www.facebook.com/tr?id=1031713479672830&ev=PageView&noscript=1"
       <div id="payStep" style="display:none">
         <h2>Confirmar compra</h2>
         <p class="sub" id="paySub">Sesión iniciada como <strong id="payEmail"></strong></p>
-        <div style="margin:24px 0 20px;padding:18px;background:var(--paper);border-radius:12px;border:1px solid var(--line)">
-          <div style="font-family:'JetBrains Mono',monospace;font-size:0.7rem;text-transform:uppercase;letter-spacing:0.1em;color:var(--muted);margin-bottom:8px">Resumen</div>
+        <div id="summaryBox" style="margin:24px 0 20px;padding:18px;background:var(--paper);border-radius:12px;border:1px solid var(--line)">
+          <div id="summaryLbl" style="font-family:'JetBrains Mono',monospace;font-size:0.7rem;text-transform:uppercase;letter-spacing:0.1em;color:var(--muted);margin-bottom:8px">Resumen</div>
           <div style="display:flex;justify-content:space-between;align-items:center">
             <span id="summaryName" style="font-weight:600;font-family:'Space Grotesk',sans-serif"></span>
             <span id="summaryPrice" style="font-family:'JetBrains Mono',monospace;font-weight:700;font-size:1.1rem"></span>
@@ -1230,6 +1236,19 @@ function alternaModelo(m){
   pintaReoferta();
   if(_currentSession) renderSession(_currentSession);
 }
+/* El cuadro de resumen como opción (24-dic-2026, lo pidió el dueño):
+   mientras hay oferta de subir de plan, tocar el resumen es elegir el
+   plan que ya trae. Hace lo mismo que "No, seguir...": cierra la oferta
+   y deja el resumen marcado como el elegido. */
+function resumenOpcion(elige){
+  const sum = document.getElementById('summaryBox');
+  if(!sum) return;
+  sum.classList.toggle('sum-clic', !!elige);
+  sum.onclick = elige || null;
+  sum.onkeydown = elige ? e => { if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); elige(); } } : null;
+  if(elige){ sum.setAttribute('role', 'button'); sum.tabIndex = 0; }
+  else { sum.removeAttribute('role'); sum.removeAttribute('tabindex'); }
+}
 function pintaReoferta(){
   const box = document.getElementById('seasonUpsell');
   if(!box) return;
@@ -1242,6 +1261,7 @@ function pintaReoferta(){
     const falta = CHOOSE_N - chosen.length;
     box.classList.remove('su-clic');
     box.onclick = null;
+    resumenOpcion(null);
     box.innerHTML = '<div class="su-eyebrow"><i></i>' + 'Tu plan de ' + CHOOSE_N + ' modelos' + '</div>' +
       '<div class="su-row"><span class="su-name">' + (falta === CHOOSE_N ? 'Elige tus ' + CHOOSE_N + ' modelos' : falta > 0 ? 'Elige ' + falta + (falta === 1 ? ' modelo más' : ' modelos más') : falta < 0 ? 'Quita ' + (-falta) + (falta === -1 ? ' modelo' : ' modelos') : '✓ Tus ' + CHOOSE_N + ' modelos') + '</span></div>' +
       '<div class="su-txt">' + (falta ? 'Toca los que quieres. Luego pagas.' : 'Listo. Puedes cambiarlos aquí antes de pagar.') + '</div>' +
@@ -1259,7 +1279,7 @@ function pintaReoferta(){
   const hoy = listaDe(MONEDA);
   const px = dest ? (MONEDA === 'USD' ? dest.price_usd : dest.price) : null;
   const n = dest ? (dest.choose || (dest.products || []).length) : 0;
-  if(!dest || reofertaCerrada || _descuento || _oferta || hoy == null || px == null || !n || px <= hoy){ box.style.display = 'none'; return; }
+  if(!dest || reofertaCerrada || _descuento || _oferta || hoy == null || px == null || !n || px <= hoy){ box.style.display = 'none'; resumenOpcion(null); return; }
   const dif = px - hoy;
   const cada = MONEDA === 'USD' ? money(Math.round(px / n * 100) / 100) : money(Math.round(px / n));
   /* Lo que ya trae elegido (su modelo, o los del plan a elegir) viaja
@@ -1276,8 +1296,16 @@ function pintaReoferta(){
   /* Un clic en cualquier parte del recuadro cambia de plan (lo pidió el
      dueño el 24-dic-2026); solo el "No, seguir..." lo cierra. */
   box.classList.add('su-clic');
+  const meQuedo = () => {
+    reofertaCerrada = true;
+    box.style.display = 'none';
+    resumenOpcion(null);
+    document.getElementById('summaryBox').classList.add('sum-ok');
+    document.getElementById('summaryLbl').textContent = '✓ Tu plan';
+  };
+  resumenOpcion(meQuedo);
   box.onclick = e => {
-    if(e.target.closest('#suNo')){ reofertaCerrada = true; box.style.display = 'none'; return; }
+    if(e.target.closest('#suNo')){ meQuedo(); return; }
     const mods = dest.choose ? ALL_MODELS.filter(m => ya.includes(m)) : [];
     location.href = '/checkout.html?plan=' + encodeURIComponent(dest.id) +
       (mods.length ? '&modelos=' + mods.join(',') : '') + (MONEDA !== MONEDA_DEF ? '&moneda=' + MONEDA : '');
