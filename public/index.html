@@ -462,7 +462,7 @@ src="https://www.facebook.com/tr?id=1031713479672830&ev=PageView&noscript=1"
     </div>
 
 
-    <a class="cta" id="ctaHero" style="margin-top:22px" href="/producto.html?m=nfl">Ver NFL</a>
+    <a class="cta" id="ctaHero" style="margin-top:22px" href="/nfl.html">Ver NFL</a>
     <p class="under" id="underHero">Sin contrato · Cancelas cuando quieras</p>
   </div>
 </section>
@@ -644,7 +644,7 @@ src="https://www.facebook.com/tr?id=1031713479672830&ev=PageView&noscript=1"
   <div class="wrap">
     <h2 class="reveal">Hay uno así en cada partido.</h2>
     <p class="lede reveal" id="finalLede">El de hoy es gratis. Los de tu liga, con tu plan.</p>
-    <a class="cta reveal" href="/producto.html?m=nfl" data-cta>Ver NFL</a>
+    <a class="cta reveal" href="/nfl.html" data-cta>Ver NFL</a>
   </div>
 </section>
 
@@ -666,7 +666,7 @@ src="https://www.facebook.com/tr?id=1031713479672830&ev=PageView&noscript=1"
 
 <!-- Barra pegada abajo: el mismo botón del hero, cuando ese ya no se ve. -->
 <div class="sticky-cta" id="stickyCta">
-  <a class="cta" href="/producto.html?m=nfl" data-cta>Ver NFL</a>
+  <a class="cta" href="/nfl.html" data-cta>Ver NFL</a>
 </div>
 
 <!-- AUTH MODAL -->
@@ -733,6 +733,9 @@ const LIGAS = [
   { m: 'uecl',       nombre: 'Conference',     api: '/api/euro-free?liga=uecl', euro: true },
   { m: 'mls',        nombre: 'MLS',            api: '/api/euro-free?liga=mls', euro: true },
 ];
+/* La página de cada modelo. El botón "Ver <liga>" lleva directo ahí
+   (24-dic-2026): el invitado ve el pick gratis y los demás bloqueados. */
+const MODEL_PAGE = { mlb: '/mlb.html', mx: '/mx.html', nfl: '/nfl.html', nba: '/nba.html', epl: '/europa.html?liga=epl', laliga: '/europa.html?liga=laliga', bundesliga: '/europa.html?liga=bundesliga', ucl: '/europa.html?liga=ucl', nhl: '/nhl.html', seriea: '/europa.html?liga=seriea', ligue1: '/europa.html?liga=ligue1', uel: '/europa.html?liga=uel', uecl: '/europa.html?liga=uecl', mls: '/europa.html?liga=mls' };
 let ligaActual = 'nfl';
 
 (function () {
@@ -857,10 +860,10 @@ let ligaActual = 'nfl';
     slides.forEach((sl, k) => sl.setAttribute('aria-hidden', k === i ? 'false' : 'true'));
     tabs.forEach(b => b.setAttribute('aria-selected', b.dataset.m === m ? 'true' : 'false'));
     liveSub.textContent = subs[m] || '';
-    /* El botón único siempre lleva a los planes de la liga que se está
+    /* El botón único siempre lleva al modelo de la liga que se está
        viendo. Los atajos de cliente (más abajo) se recalculan. */
     document.querySelectorAll('#ctaHero, [data-cta]').forEach(a => {
-      a.href = '/producto.html?m=' + m;
+      a.href = MODEL_PAGE[m] || '/producto.html?m=' + m;
       a.textContent = 'Ver ' + LIGAS[i].nombre;
       delete a.dataset.plansHref; delete a.dataset.plansText;
     });
@@ -1122,7 +1125,6 @@ function refreshUI(){
    botones que llevan a los planes de ese modelo lo mandan directo a su
    modelo. Sin sesión, o sin ese modelo, todo sigue igual. Lo decide
    /api/my-access, nunca el navegador. */
-const MODEL_PAGE = { mlb: '/mlb.html', mx: '/mx.html', nfl: '/nfl.html', nba: '/nba.html', epl: '/europa.html?liga=epl', laliga: '/europa.html?liga=laliga', bundesliga: '/europa.html?liga=bundesliga', ucl: '/europa.html?liga=ucl', nhl: '/nhl.html', seriea: '/europa.html?liga=seriea', ligue1: '/europa.html?liga=ligue1', uel: '/europa.html?liga=uel', uecl: '/europa.html?liga=uecl', mls: '/europa.html?liga=mls' };
 const MODEL_NAME = { mlb: 'MLB', mx: 'Liga MX', nfl: 'NFL', nba: 'NBA', epl: 'Premier', laliga: 'LaLiga', bundesliga: 'Bundesliga', ucl: 'Champions', nhl: 'NHL', seriea: 'Serie A', ligue1: 'Ligue 1', uel: 'Europa League', uecl: 'Conference', mls: 'MLS' };
 let _acceso = null, _accesoDe = null;
 async function atajosDeCliente(){
