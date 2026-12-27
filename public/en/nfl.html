@@ -681,7 +681,7 @@ function lockedCard(g, i) {
       '<div class="lz-c">' +
         '<span class="lz-k" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">' + ICO.lock + '</svg></span>' +
         '<div class="lz-t">' + T.lockT + '</div>' +
-        '<a href="/en/checkout.html?plan=nfl_mensual">' + T.unlock + '<span data-precio="largo"></span></a>' +
+        '<a href="/en/producto.html?m=nfl">' + T.unlock + '<span data-precio="largo"></span></a>' +
       '</div>' +
     '</div>' +
   '</div>';
@@ -957,7 +957,7 @@ function gameCard(g, i, isFree) {
      completo, donde vive el resto de la semana */
   const playedNote = (isFree && g.state === 'post')
     ? '<div class="played"><div>' + T.playedT + '</div>' +
-      '<a href="/en/checkout.html?plan=nfl_mensual">' + T.unlock + '<span data-precio="largo"></span></a></div>'
+      '<a href="/en/producto.html?m=nfl">' + T.unlock + '<span data-precio="largo"></span></a></div>'
     : '';
   const zone = zoneHTML(g);
   return '<div class="card" id="g-' + esc(g.id) + '" style="--i:' + i + '">' +
