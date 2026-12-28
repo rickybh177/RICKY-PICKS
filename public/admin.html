@@ -246,7 +246,7 @@
             <th>Teléfono</th>
             <th>Plan vigente</th>
             <th>Vence</th>
-            <th>Última compra</th>
+            <th>Última compra o cobro</th>
             <th>Registro</th>
           </tr>
         </thead>
@@ -352,6 +352,7 @@ function prodOf(u){ return u.products || {}; }
 /* vigente = le abre el modelo HOY (misma regla que el candado del sitio) */
 function hasProduct(u, p){ const x = prodOf(u)[p]; return !!(x && x.vigente); }
 const esVigente = u => PRODUCT_ORDER.some(p => hasProduct(u, p));
+const ultimaCompra = u => Object.values(prodOf(u)).map(x => x.updated_at || '').sort().slice(-1)[0] || '';
 const compro = u => Object.keys(prodOf(u)).length > 0;
 /* lo que escribe el cliente (correo, teléfono) nunca entra como HTML */
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c]));
@@ -391,8 +392,7 @@ function renderTable(users){
     const fechas = base.map(p => prods[p].vence).filter(Boolean).sort();
     const vence = !base.length ? '—' : base.some(p => prods[p].vence === null) ? 'No vence' : fmtDia(fechas.slice(-1)[0]);
     // última compra = la fecha más reciente entre todo lo que ha comprado
-    const compras = Object.values(prods).map(x => x.updated_at).filter(Boolean).sort();
-    const lastBuy = compras.slice(-1)[0] || u.plan_updated;
+    const lastBuy = ultimaCompra(u) || u.plan_updated;
     return `<tr>
       <td class="email-cell">${esc(u.email) || '—'}${u.pendiente ? '<span class="prod-badge aviso">Falta crear contraseña</span>' : ''}</td>
       <td class="date-cell">${u.telefono ? `<a href="https://wa.me/${String(u.telefono).replace(/\D/g,'')}" target="_blank" rel="noopener" style="color:inherit">${esc(u.telefono)}</a>` : '—'}</td>
@@ -436,7 +436,10 @@ async function loadUsers(tok){
     const data = await res.json();
     if(!res.ok) throw new Error(data.error || 'Error al cargar.');
     allUsers = data.users || [];
-    allUsers.sort((a,b) => (b.created_at||'').localeCompare(a.created_at||''));
+    /* primero quien compró o renovó más reciente; los que nunca han comprado
+       van después, por fecha de registro. Antes todo iba por registro y un
+       cliente viejo que pagó ayer quedaba enterrado (28-dic-2026). */
+    allUsers.sort((a,b) => ultimaCompra(b).localeCompare(ultimaCompra(a)) || (b.created_at||'').localeCompare(a.created_at||''));
     updateStats(allUsers);
     applyFilters();
   }catch(e){
