@@ -16,7 +16,7 @@ const { buildWeek } = require('../lib/nfl/model');
 const { getUserFromToken, getEntitlement } = require('../lib/supabaseAdmin');
 const { entitlementGrants } = require('../lib/plans');
 const { kvGet, kvPut } = require('../lib/odds/theoddsapi');
-const { pickBest, pickDeCard, forzado } = require('../lib/nfl/featured');
+const { pickBest, pickDeCard, forzado, sinRegalo } = require('../lib/nfl/featured');
 
 const ADMIN_EMAILS = ['rickybh17@gmail.com'];
 const IS_DEV = !process.env.VERCEL && process.env.NODE_ENV !== 'production';
@@ -51,6 +51,12 @@ async function resolveFeatured(value) {
   if (!games.length) return null;
   const kvKey = `nfl-free-${value.season}-st${value.seasontype}-w${value.week}`;
   const saved = await kvGet(kvKey);
+  /* Semana sin pick gratis (el gratis ya es de la siguiente): se borra
+     el clavado para que /api/nfl-props tampoco le abra ese juego. */
+  if (sinRegalo(value)) {
+    if (saved && saved.id) await kvPut(kvKey, { id: null });
+    return null;
+  }
   const savedGame = saved && saved.id ? games.find(g => g.id === saved.id) : null;
   /* Un override manual manda por encima de todo, incluido el congelado
      de abajo: es una decisión explícita del dueño ("ponlo YA") y no
@@ -124,19 +130,24 @@ module.exports = async function handler(req, res) {
   // st: 1 pretemporada · 2 regular · vacío = fase actual del calendario
   const st = req.query && req.query.st ? Number(req.query.st) : null;
   const refresh = req.query && req.query.refresh === '1' && access === 'full';
-  const key = (st || 'auto') + ':' + (week || 'auto');
+
+  const semana = async (week, st) => {
+    const key = (st || 'auto') + ':' + (week || 'auto');
+    const hit = _cache.get(key);
+    if (!refresh && hit && Date.now() - hit.at < TTL) return hit.value;
+    const value = await buildWeek(week, st);
+    value.featured_id = await resolveFeatured(value);
+    _cache.set(key, { at: Date.now(), value });
+    if (key === 'auto:auto') _cache.set(value.seasontype + ':' + value.week, { at: Date.now(), value });
+    return value;
+  };
 
   try {
-    const hit = _cache.get(key);
-    let value;
-    if (!refresh && hit && Date.now() - hit.at < TTL) {
-      value = hit.value;
-    } else {
-      value = await buildWeek(week, st);
-      value.featured_id = await resolveFeatured(value);
-      _cache.set(key, { at: Date.now(), value });
-      if (key === 'auto:auto') _cache.set(value.seasontype + ':' + value.week, { at: Date.now(), value });
-    }
+    let value = await semana(week, st);
+    /* El invitado que llega sin pedir semana entra directo a la
+       siguiente, que es donde está el pick gratis. Quien tiene plan
+       sigue viendo la semana en curso con el juego que falta. */
+    if (!week && access === 'guest' && sinRegalo(value)) value = await semana(value.week + 1, value.seasontype);
     res.setHeader('Cache-Control', 'no-store');
     /* Veredicto que debe enseñar la card del destacado. Viaja resuelto
        desde aquí porque el front de NFL lo calculaba por su cuenta y
