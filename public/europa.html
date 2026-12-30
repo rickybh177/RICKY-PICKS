@@ -177,7 +177,16 @@ src="https://www.facebook.com/tr?id=1031713479672830&ev=PageView&noscript=1"
   .lockbox .alt-links a { font-size: 0.82rem; color: var(--muted); }
 
   /* toggle entre modelos (mismo patrón que mx.html / mlb.html) */
-  .model-toggle { display: inline-flex; flex-wrap: wrap; background: var(--g2); border: 1px solid var(--line); border-radius: 22px; padding: 4px; gap: 2px; margin: 14px 0 4px; }
+  /* Un solo piso en cualquier pantalla (30-dic-2026): 13 ligas ya no caben
+     en una fila, así que la barra se desliza de lado dentro de su recuadro.
+     El borde se desvanece del lado donde todavía hay ligas por ver. */
+  .model-toggle { display: inline-flex; flex-wrap: nowrap; max-width: 100%; overflow-x: auto; overflow-y: hidden; scrollbar-width: none; -webkit-overflow-scrolling: touch; background: var(--g2); border: 1px solid var(--line); border-radius: 980px; padding: 4px; gap: 2px; margin: 14px 0 4px; }
+  .model-toggle::-webkit-scrollbar { display: none; }
+  .model-toggle > * { flex: 0 0 auto; }
+  .model-toggle.mas-der { -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 56px), transparent); mask-image: linear-gradient(to right, #000 calc(100% - 56px), transparent); }
+  .model-toggle.mas-izq { -webkit-mask-image: linear-gradient(to left, #000 calc(100% - 56px), transparent); mask-image: linear-gradient(to left, #000 calc(100% - 56px), transparent); }
+  .model-toggle.mas-izq.mas-der { -webkit-mask-image: linear-gradient(to right, transparent, #000 56px, #000 calc(100% - 56px), transparent); mask-image: linear-gradient(to right, transparent, #000 56px, #000 calc(100% - 56px), transparent); }
+  .model-toggle.arrastra { cursor: grabbing; user-select: none; }
   .model-toggle .mt-opt { display: flex; align-items: center; justify-content: center; gap: 7px; font-size: 0.86rem; font-weight: 600; color: var(--muted); padding: 9px 20px; border-radius: 980px; text-decoration: none; cursor: pointer; transition: color .15s, background .15s; white-space: nowrap; }
   .model-toggle .mt-opt:hover { color: var(--text); }
   .model-toggle .mt-opt[hidden] { display: none !important; } /* pestañas de modelos en beta */
@@ -925,6 +934,53 @@ if (_params.get('pago') === 'ok') {
     bar.scrollLeft = Math.max(0, act.offsetLeft - (bar.clientWidth - act.offsetWidth) / 2);
   }
   centra(); window.addEventListener('load', centra); setTimeout(centra, 400); /* la barra puede pintarse por JS después */
+})();
+/* barra de un solo piso: desvanece el lado donde hay más ligas y, con
+   mouse, se puede arrastrar de lado (con el dedo ya se desliza sola) */
+(function () {
+  function prepara() {
+    document.querySelectorAll('.model-toggle').forEach(function (bar) {
+      function borde() {
+        var max = bar.scrollWidth - bar.clientWidth;
+        bar.classList.toggle('mas-izq', bar.scrollLeft > 4);
+        bar.classList.toggle('mas-der', max - bar.scrollLeft > 4);
+      }
+      /* la liga activa queda a la vista: una vez por liga, para no pelear
+         con quien ya deslizó la barra */
+      function activa() {
+        var act = bar.querySelector('.active') || bar.querySelector('[aria-selected="true"]');
+        if (!act || !bar.clientWidth || act === bar._act) return;
+        bar._act = act;
+        var x = act.getBoundingClientRect().left - bar.getBoundingClientRect().left + bar.scrollLeft;
+        bar.scrollLeft = Math.max(0, x - (bar.clientWidth - act.offsetWidth) / 2);
+      }
+      function mide() { activa(); borde(); }
+      if (bar._piso) { bar._piso(); return; }
+      bar._piso = mide;
+      bar.addEventListener('scroll', borde, { passive: true });
+      var x0 = null, s0 = 0, movio = false;
+      bar.addEventListener('mousedown', function (e) { if (e.button === 0) { x0 = e.clientX; s0 = bar.scrollLeft; movio = false; } });
+      window.addEventListener('mousemove', function (e) {
+        if (x0 === null) return;
+        var d = e.clientX - x0;
+        if (!movio && Math.abs(d) < 6) return;
+        movio = true; bar.classList.add('arrastra'); bar.scrollLeft = s0 - d;
+      });
+      window.addEventListener('mouseup', function () { x0 = null; bar.classList.remove('arrastra'); });
+      /* soltar después de arrastrar no cuenta como clic en una liga */
+      bar.addEventListener('click', function (e) { if (movio) { e.preventDefault(); e.stopPropagation(); movio = false; } }, true);
+      bar.addEventListener('dragstart', function (e) { e.preventDefault(); });
+      /* hay páginas que pintan las ligas por JS después: se vuelve a medir */
+      if (window.MutationObserver) new MutationObserver(function (ms) {
+        /* los cambios de clase de la propia barra (el desvanecido) no cuentan */
+        for (var i = 0; i < ms.length; i++) if (ms[i].type === 'childList' || ms[i].target !== bar) { mide(); return; }
+      }).observe(bar, { childList: true, subtree: true, attributes: true, attributeFilter: ['class', 'aria-selected'] });
+      /* la barra nace escondida mientras carga la página: se mide al aparecer */
+      if (window.ResizeObserver) new ResizeObserver(mide).observe(bar);
+      mide();
+    });
+  }
+  prepara(); window.addEventListener('load', prepara); window.addEventListener('resize', prepara); setTimeout(prepara, 450);
 })();
 </script>
 <script src="/telefono.js"></script>
