@@ -20,6 +20,7 @@ src="https://www.facebook.com/tr?id=1031713479672830&ev=PageView&noscript=1"
 <!-- End Meta Pixel Code -->
 <meta charset="UTF-8">
 <script src="/en/telefono.js"></script>
+<script src="/correo.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link rel="canonical" href="https://dattip.com/en/">
 <link rel="alternate" hreflang="es" href="https://dattip.com/">
@@ -1281,6 +1282,8 @@ authSubmit.addEventListener('click', async () => {
       const pais = document.getElementById('authTelPais').value;
       const telefono = DattipTel.norm(pais, document.getElementById('authTel').value);
       if(!telefono) throw new Error(DattipTel.mensaje(pais));
+      const rc = await DattipCorreo.revisa(email);
+      if(!rc.ok){ authSubmit.disabled=false; renderAuthMode(); DattipCorreo.avisa(authMsg, authEmail, rc, 'redeem-msg bad'); return; }
       const {data,error}=await sb.auth.signUp({email,password:pass,options:{data:{telefono}}});
       if(error) throw error;
       /* Correo ya registrado: Supabase no devuelve error (para no

@@ -19,6 +19,7 @@ const { regresoPara, marcaOfertaUsada, anotaRestauracionMP } = require('../lib/r
 const { perdioFundador } = require('../lib/cancelaciones');
 const { discountFor, priceWith, labelWith } = require('../lib/discounts');
 const { cuentaPorCorreo, esPendiente, nuevaLlave, guardaClaim } = require('../lib/invitado');
+const { rechazoDe } = require('../lib/correo');
 
 function bearer(req) {
   const h = req.headers.authorization || '';
@@ -89,6 +90,8 @@ module.exports = async function handler(req, res) {
   let user = await getUserFromToken(bearer(req));
   let llave = null; // solo invitados: su enlace de reclamo
   if (!user && body && body.guest) {
+    const mal = await rechazoDe(body.email);
+    if (mal) return res.status(400).json({ error: mal });
     let c;
     try { c = await cuentaPorCorreo(body.email); }
     catch (e) {

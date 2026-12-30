@@ -20,6 +20,7 @@ src="https://www.facebook.com/tr?id=1031713479672830&ev=PageView&noscript=1"
 <!-- End Meta Pixel Code -->
 <meta charset="UTF-8">
 <script src="/en/telefono.js"></script>
+<script src="/correo.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link rel="canonical" href="https://dattip.com/en/checkout.html">
 <meta name="robots" content="noindex, nofollow">
@@ -320,8 +321,9 @@ src="https://www.facebook.com/tr?id=1031713479672830&ev=PageView&noscript=1"
         <h2>Create your account</h2>
         <p class="sub">Last step. Use it to get to your picks from any device.</p>
         <div class="form-group">
-          <label class="form-label">Your email</label>
-          <div class="user-bar" style="margin-bottom:0"><span class="email" id="claimEmail"></span></div>
+          <label class="form-label" for="claimEmail">Your email</label>
+          <input class="form-input" type="email" id="claimEmail" autocomplete="email" inputmode="email">
+          <div class="hint">You’ll use it to log in. Check that it’s spelled right.</div>
         </div>
         <div class="form-group">
           <label class="form-label" for="claimPass">Create a password</label>
@@ -1503,8 +1505,12 @@ function abreReclamo(datos, inv){
     showMsg(authMsg, 'ok', 'Your payment is already on this email’s account. Log in to get in.');
     return;
   }
-  document.getElementById('claimEmail').textContent = inv.email;
+  /* Con tarjeta el correo se escribió en Stripe y aquí todavía se puede
+     corregir; el de Mercado Pago ya se revisó antes de pagar. */
+  const campo = document.getElementById('claimEmail');
+  campo.value = inv.email; campo.readOnly = datos.via !== 'stripe';
   soloPaso(claimStep);
+  if(datos.via === 'stripe') DattipCorreo.revisa(inv.email).then(r => { if(!r.ok && campo.value === inv.email) DattipCorreo.avisa(claimMsg, campo, r); });
 }
 function esperaFallida(){
   document.getElementById('waitDot').style.display = 'none';
@@ -1548,6 +1554,12 @@ document.getElementById('authSubmit').addEventListener('click', async () => {
       const pais = document.getElementById('telPais').value;
       const telefono = DattipTel.norm(pais, document.getElementById('tel').value);
       if(!telefono) throw new Error(DattipTel.mensaje(pais));
+      const rc = await DattipCorreo.revisa(email);
+      if(!rc.ok){
+        DattipCorreo.avisa(authMsg, document.getElementById('email'), rc);
+        btn.disabled = false; document.getElementById('authBtnText').textContent = 'Sign up';
+        return;
+      }
       const {data,error} = await sb.auth.signUp({email,password:pass,options:{data:{telefono}}});
       if(error) throw error;
       /* Correo ya registrado: Supabase no da error (no filtra qué
@@ -1919,6 +1931,11 @@ document.getElementById('mpBtn').addEventListener('click', async () => {
     }
     correo = campo.value.trim().toLowerCase();
     if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(correo)){ showMsg(payMsg, 'bad', 'Enter your email to pay with Mercado Pago.'); campo.focus(); return; }
+    mpBtn.disabled = true;
+    const rc = await DattipCorreo.revisa(correo);
+    mpBtn.disabled = false;
+    if(!rc.ok){ DattipCorreo.avisa(payMsg, campo, rc); return; }
+    clearMsg(payMsg);
   }
   mpBtn.disabled = true;
   mpBtn.innerHTML = `<span class="spinner-inline" style="border-color:rgba(255,255,255,0.4);border-top-color:#fff"></span> <span>Opening Mercado Pago…</span>`;
@@ -1989,11 +2006,17 @@ document.getElementById('claimSubmit').addEventListener('click', async () => {
   const telefono = DattipTel.norm(pais, document.getElementById('claimTel').value);
   if(pass.length < 6){ showMsg(claimMsg, 'bad', 'Your password must be at least 6 characters.'); return; }
   if(!telefono){ showMsg(claimMsg, 'bad', DattipTel.mensaje(pais)); return; }
+  const campo = document.getElementById('claimEmail'), correo = campo.value.trim().toLowerCase();
+  const antes = txt.textContent;
   btn.disabled = true; txt.textContent = 'One moment…'; clearMsg(claimMsg);
+  if(_reclamo.datos.via === 'stripe'){
+    const rc = await DattipCorreo.revisa(correo);
+    if(!rc.ok){ DattipCorreo.avisa(claimMsg, campo, rc); btn.disabled = false; txt.textContent = antes; return; }
+  }
   try{
     const r = await fetch('/api/crear-cuenta?lang=en', {
       method: 'POST', headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ ..._reclamo.datos, password: pass, telefono }),
+      body: JSON.stringify({ ..._reclamo.datos, password: pass, telefono, email: _reclamo.datos.via === 'stripe' ? correo : undefined }),
     });
     const out = await r.json().catch(() => ({}));
     if(!r.ok || !out.ok){

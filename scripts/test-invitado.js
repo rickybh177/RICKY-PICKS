@@ -12,6 +12,14 @@ process.env.SUPABASE_SERVICE_ROLE_KEY = 'service-simulada';
 process.env.MP_ACCESS_TOKEN = 'TEST-simulado';
 process.env.SITE_URL = 'https://dattip.com';
 
+/* DNS simulado: todo dominio recibe correo menos estos. */
+const dnsP = require('dns').promises;
+const NO_EXISTE = new Set(['gmail.comcom', 'no-existe-nada.mx']);
+const nx = () => Promise.reject(Object.assign(new Error('ENOTFOUND'), { code: 'ENOTFOUND' }));
+let dnsCaido = false;
+dnsP.resolveMx = async d => (dnsCaido ? Promise.reject(Object.assign(new Error('x'), { code: 'ESERVFAIL' })) : NO_EXISTE.has(d) ? nx() : [{ exchange: 'mx.' + d, priority: 1 }]);
+dnsP.resolve4 = dnsP.resolve6 = async d => (NO_EXISTE.has(d) ? nx() : ['1.1.1.1']);
+
 /* ---------- estado simulado ---------- */
 let users, entRows, sessions, subs, mp, grants, stripeCalls, tokens, nextId;
 function reset() {
@@ -30,6 +38,8 @@ const fakeAdmin = {
     async getUserById(id) { const u = users.find(x => x.id === id); return u ? { data: { user: u }, error: null } : { data: { user: null }, error: new Error('not found') }; },
     async updateUserById(id, a) {
       const u = users.find(x => x.id === id); if (!u) return { data: null, error: new Error('not found') };
+      if (a.email && users.some(x => x !== u && x.email === a.email)) return { data: null, error: Object.assign(new Error('A user with this email address has already been registered'), { code: 'email_exists' }) };
+      if (a.email) u.email = a.email;
       if (a.password) u._password = a.password;
       if (a.user_metadata) Object.assign(u.user_metadata, a.user_metadata);
       if (a.app_metadata) for (const [k, v] of Object.entries(a.app_metadata)) { if (v === null) delete u.app_metadata[k]; else u.app_metadata[k] = v; }
@@ -55,6 +65,7 @@ const stubs = {
       async retrieve(id) { return JSON.parse(JSON.stringify(subs[id])); },
     },
     coupons: { async create() { return { id: 'coupon_x' }; } },
+    customers: { async update(id, p) { stripeCalls.push(['customers.update', id, p]); if (stubs._cusFalla) throw new Error('stripe caído'); return { id, ...p }; } },
     events: { async retrieve(id) { return stubs._events[id]; } },
   }),
   _events: {},
@@ -218,6 +229,47 @@ const C = quiet(call);
   t('sesión que no existe → error, sin tocar nada', r.status >= 400, r);
   r = await C('crear-cuenta.js', { body: { via: 'stripe', session_id: "cs_test_1' OR 1" } });
   t('session_id raro → 400', r.status === 400, r);
+
+  /* ----- correo mal escrito en Stripe (30-dic-2026) ----- */
+  console.log('C2. Corregir el correo que se escribió mal en Stripe');
+  reset();
+  const TELOK = '+525512345678';
+  sessions.cs_test_mal = { id: 'cs_test_mal', payment_status: 'paid', status: 'complete', amount_total: 1999, currency: 'usd', subscription: 'sub_mal', customer: 'cus_mal', metadata: { guest: '1', plan: 'nba_mensual' }, customer_details: { email: 'ana@gmail.comcom' } };
+  subs.sub_mal = { id: 'sub_mal', metadata: { guest: '1', plan: 'nba_mensual' } };
+  r = await C('stripe-capture.js', { method: 'GET', query: { session_id: 'cs_test_mal' } });
+  t('correo malo: el pago NO se pierde, la cuenta y el acceso existen', r.body.ok && users.length === 1 && grants.length === 1, r);
+  const ana = users[0];
+  const pide = (email, extra) => C('crear-cuenta.js', { body: { via: 'stripe', session_id: 'cs_test_mal', password: 'secreta1', telefono: TELOK, email, ...extra } });
+  r = await pide('ana@gmail.comcom');
+  t('con el correo malo no deja crear la cuenta', r.status === 400 && ana.app_metadata.pendiente === true && !ana.user_metadata.telefono, r);
+  r = await pide(undefined);
+  t('sin mandar correo tampoco (es el malo)', r.status === 400 && ana.app_metadata.pendiente === true, r);
+  const ocupada = mkUser('ya@gmail.com', { _password: 'suya' });
+  r = await pide('ya@gmail.com');
+  t('a un correo que ya tiene cuenta → 409 y nada cambia', r.status === 409 && !r.body.existente && ana.email === 'ana@gmail.comcom' && ocupada._password === 'suya' && !stripeCalls.some(c => c[0] === 'customers.update'), r);
+  stubs._cusFalla = true;
+  r = await pide('ana@gmail.com');
+  t('si Stripe falla no se cambia la cuenta', r.status === 500 && ana.email === 'ana@gmail.comcom' && ana.app_metadata.pendiente === true, r);
+  stubs._cusFalla = false;
+  r = await pide(' Ana@Gmail.com ');
+  t('corregido: cuenta con el correo bueno y su contraseña', r.status === 200 && r.body.email === 'ana@gmail.com' && ana.email === 'ana@gmail.com' && ana._password === 'secreta1' && ana.app_metadata.pendiente === false, [r, ana]);
+  t('corregido: el cliente de Stripe también', stripeCalls.some(c => c[0] === 'customers.update' && c[1] === 'cus_mal' && c[2].email === 'ana@gmail.com'));
+  r = await C('stripe-capture.js', { method: 'GET', query: { session_id: 'cs_test_mal' } });
+  t('recargar la página: misma cuenta, no nace otra con el correo malo', users.length === 2 && r.body.invitado.estado === 'existente' && r.body.invitado.email === 'ana@gmail.com', r);
+  r = await pide('otro@gmail.com', { password: 'robada1' });
+  t('ya creada: no se puede volver a cambiar', r.status === 409 && ana.email === 'ana@gmail.com' && ana._password === 'secreta1', r);
+  dnsCaido = true;
+  r = await C('create-payment.js', { body: { plan: 'nfl_mensual', guest: 1, email: 'sin@dns-lento.mx' } });
+  t('si el DNS no contesta, la compra sigue', r.status === 200, r);
+  dnsCaido = false;
+  r = await C('create-payment.js', { body: { plan: 'nfl_mensual', guest: 1, email: 'x@no-existe-nada.mx' } });
+  t('Mercado Pago con dominio que no existe → 400 y no crea cuenta', r.status === 400 && !users.some(x => /no-existe/.test(x.email)), r);
+  stripeCalls = [];
+  r = await C('stripe-create.js', { body: { plan: 'nfl_mensual', guest: 1 } });
+  t('Stripe le recuerda revisar su correo', /correo/.test(stripeCalls[0][1].custom_text.submit.message));
+  stripeCalls = [];
+  r = await C('stripe-create.js', { body: { plan: 'nfl_temporada', guest: 1 }, query: { lang: 'en' } });
+  t('…y en inglés en el pago único', /email/.test(stripeCalls[0][1].custom_text.submit.message));
 
   /* ===== D. webhook de Stripe ===== */
   console.log('D. Aviso de Stripe (por si el cliente cierra la pestaña)');

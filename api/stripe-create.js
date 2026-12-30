@@ -219,7 +219,11 @@ module.exports = async function handler(req, res) {
     const QUIEN = user ? { user_id: user.id } : { guest: '1' };
     const META = models ? { ...QUIEN, plan, models: models.join(',') } : { ...QUIEN, plan };
     /* con cuenta, Stripe ya trae su correo; el invitado lo escribe allá */
-    const CORREO = user ? { customer_email: user.email } : {};
+    const CORREO = user ? { customer_email: user.email } : {
+      custom_text: { submit: { message: require('../lib/en').esIngles(req)
+        ? 'Check that your email is spelled right: you’ll use it to log in to your picks.'
+        : 'Revisa que tu correo esté bien escrito: con él entras a tus picks.' } },
+    };
     /* Quien compra desde /en/ regresa a /en/checkout.html. */
     const SITE_URL = siteUrl(req) + require('../lib/en').prefijo(req);
 

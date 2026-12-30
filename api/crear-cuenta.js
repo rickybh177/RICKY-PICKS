@@ -8,6 +8,10 @@
      { via: 'mp', u, k, preapproval_id?, payment_id? } regreso de Mercado Pago
      { via: 'alta', email }                            alta normal que chocó con
                                                        una cuenta pendiente
+   Con tarjeta, el correo se escribió en Stripe y pudo salir mal: aquí
+   se acepta `email` para corregirlo ANTES de fijar la cuenta (cambia
+   en la cuenta y en el cliente de Stripe; nunca a uno que ya tenga
+   cuenta).
    Sin `password` solo informa: { ok, email, estado, pagado }.
    Con `password` + `telefono` fija la cuenta y regresa { ok, email };
    el navegador inicia sesión enseguida con esa contraseña.
@@ -23,6 +27,7 @@
    ============================================================ */
 const Stripe = require('stripe');
 const { getAdmin } = require('../lib/supabaseAdmin');
+const { rechazoDe } = require('../lib/correo');
 const { limpia, esPendiente, buscaPorCorreo, usuarioPorId, fijaCuenta, claimDe } = require('../lib/invitado');
 
 const stripe = Stripe(process.env.STRIPE_SECRET_KEY);
@@ -72,11 +77,11 @@ module.exports = async function handler(req, res) {
     const via = String(body.via || '');
 
     /* ---- quién es y si su pago está hecho ---- */
-    let user = null, pagado = false;
+    let user = null, pagado = false, sesion = null;
     if (via === 'stripe') {
       const sid = String(body.session_id || '');
       if (!/^cs_[A-Za-z0-9_]+$/.test(sid)) return res.status(400).json({ error: 'Enlace inválido.' });
-      const session = await stripe.checkout.sessions.retrieve(sid);
+      const session = sesion = await stripe.checkout.sessions.retrieve(sid);
       const meta = session.metadata || {};
       if (!meta.guest) return res.status(400).json({ error: 'Enlace inválido.' });
       pagado = session.payment_status === 'paid';
@@ -84,8 +89,11 @@ module.exports = async function handler(req, res) {
       /* La cuenta la deja lista stripe-capture o el webhook; aquí solo
          se busca. Debe ser la del correo de ESTE pago. */
       const email = limpia((session.customer_details && session.customer_details.email) || session.customer_email);
+      /* el user_id de una compra de invitado solo lo escribe el servidor
+         (lib/invitado); con él la cuenta es la suya aunque ya haya
+         corregido el correo */
       user = (meta.user_id && await usuarioPorId(meta.user_id)) || await buscaPorCorreo(email);
-      if (!user || limpia(user.email) !== email) return res.status(409).json({ error: 'Tu pago se está activando. Intenta de nuevo en unos segundos.', reintenta: true });
+      if (!user) return res.status(409).json({ error: 'Tu pago se está activando. Intenta de nuevo en unos segundos.', reintenta: true });
     } else if (via === 'mp') {
       const u = String(body.u || '');
       if (!/^[0-9a-f-]{36}$/i.test(u) || !body.k) return res.status(400).json({ error: 'Enlace inválido.' });
@@ -131,9 +139,32 @@ module.exports = async function handler(req, res) {
     if (password.length > 72) return res.status(400).json({ error: 'Tu contraseña es demasiado larga.' });
     if (!TEL.test(telefono)) return res.status(400).json({ error: 'Escribe un teléfono válido.' });
 
-    await fijaCuenta(user.id, { password, telefono });
-    console.log('crear-cuenta: cuenta lista', user.id, via);
-    return res.status(200).json({ ok: true, email: user.email });
+    /* ---- correo corregido ---- */
+    const correo = via === 'stripe' && body.email ? limpia(body.email) : limpia(user.email);
+    const cambia = correo !== limpia(user.email);
+    const OCUPADO = { error: 'Ese correo ya tiene cuenta. Escribe otro, o mándanos mensaje en Instagram (@dattip.ai) y pasamos tu compra a esa cuenta.' };
+    if (via === 'stripe') {
+      const mal = await rechazoDe(correo);
+      if (mal) return res.status(400).json({ error: mal });
+    }
+    if (cambia) {
+      if (await buscaPorCorreo(correo)) return res.status(409).json(OCUPADO);
+      /* Primero Stripe: la sesión debe apuntar a la cuenta por id (ya no
+         va a coincidir por correo) y el cliente de Stripe lleva el correo
+         nuevo, que es como se le encuentra para cancelar. Si algo de esto
+         falla, no se cambia nada y el cliente reintenta. */
+      if ((sesion.metadata || {}).user_id !== user.id) await stripe.checkout.sessions.update(sesion.id, { metadata: { user_id: user.id } });
+      const cus = typeof sesion.customer === 'string' ? sesion.customer : (sesion.customer && sesion.customer.id);
+      if (cus) await stripe.customers.update(cus, { email: correo });
+    }
+
+    try { await fijaCuenta(user.id, { password, telefono, email: cambia ? correo : undefined }); }
+    catch (e) {
+      if (cambia && (e.code === 'email_exists' || /already been registered/i.test(e.message || ''))) return res.status(409).json(OCUPADO);
+      throw e;
+    }
+    console.log('crear-cuenta: cuenta lista', user.id, via, cambia ? '(correo corregido)' : '');
+    return res.status(200).json({ ok: true, email: correo });
   } catch (e) {
     console.error('crear-cuenta:', e);
     const debil = /password/i.test((e && e.message) || '');
