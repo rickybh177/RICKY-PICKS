@@ -662,7 +662,7 @@ function pintaOpciones(p) {
     html += tarjeta({ id: paq.id, n: 2, nombre: 'NFL + NBA', sub: 'Las dos ligas', precio: money(paq.price),
       ancla: ahorroPaq ? money(paq.anchor) : null, rojo: true, periodo: 'hoy', flag: 'Paquete',
       facts: [{ t: 'Luego ' + money(paq.then) + ' al mes' }].concat(ahorroPaq ? [{ t: 'Ahorras ' + money(ahorroPaq), ok: true }] : []),
-      bullets: ['NFL: temporada, playoffs y Super Bowl', 'NBA: todos los partidos', 'Props de jugador', 'Hoy ' + money(paq.price) + '. Después ' + money(paq.then) + ' al mes por NBA', 'Cancelas cuando quieras · se paga con tarjeta'] });
+      bullets: ['NFL: temporada, playoffs y Super Bowl', 'NBA: todos los partidos', 'Props de jugador', 'Hoy ' + money(paq.price) + '. Después ' + money(paq.then) + ' al mes por NBA', 'Cancelas cuando quieras'] });
   }
   /* Tres y cinco: si al cliente le toca precio especial, se pinta ESE y
      se tacha el de lista. El cobro lo vuelve a decidir el servidor. */
