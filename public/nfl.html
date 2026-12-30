@@ -472,7 +472,7 @@ src="https://www.facebook.com/tr?id=1031713479672830&ev=PageView&noscript=1"
   <div class="wrap">
     <div class="txt">¿Vienes solo por el pick gratis o a ganar en serio?<small>Un modelo, tres a elegir o todos. Cancela cuando quieras.</small></div>
     <div class="acts">
-      <a class="founder" href="/producto.html?m=nfl">NFL<span data-precio="solo"></span></a>
+      <a class="founder" href="/producto.html?m=nfl"><span data-etq>NFL</span><span data-precio="solo"></span></a>
     </div>
   </div>
 </div>
@@ -649,7 +649,7 @@ const T = {
   pricePase: (p, d) => {
     const n = d && d.moneda === 'USD' && p.price_usd != null ? '$' + p.price_usd + ' USD'
       : p.price == null ? null : '$' + Number(p.price).toLocaleString('es-MX');
-    return n ? { largo: n + ' · resto de la temporada', corto: n, solo: n } : null;
+    return n ? { largo: n + ' · resto de la temporada', corto: n, solo: n, etq: 'Resto de NFL' } : null;
   },
   moreH: 'Más partidos de la semana',
   moreP: (n, arriba) => (arriba ? 'Tu pick gratis está arriba. ' : '') + (n === 1 ? 'Este se abre con tu plan.' : 'Estos ' + n + ' se abren con tu plan.'),
@@ -711,6 +711,8 @@ function precioNFL() {
 function hidratarPrecio() {
   precioNFL().then(px => {
     if (!px) return;
+    /* con el pase, el botón de la barra dice "Resto de NFL $499" */
+    if (px.etq) document.querySelectorAll('[data-etq]').forEach(e => { e.textContent = px.etq; });
     document.querySelectorAll('[data-precio]').forEach(e => { e.textContent = e.dataset.precio === 'largo' ? '\u00a0· ' + px.largo : '\u00a0' + px[e.dataset.precio]; });
   });
 }
