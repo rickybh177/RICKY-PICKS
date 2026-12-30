@@ -919,6 +919,7 @@ let ligaActual = 'nfl';
   function pinta() {
     const m = LIGAS[i].m;
     ligaActual = m;
+    if (window.repintaPlanes) window.repintaPlanes();   // los planes siguen a la liga del hero
     track.style.transform = 'translateX(calc(' + (-i * 100) + '% - ' + (i * 16) + 'px))';
     prev.classList.toggle('off', i === 0);
     next.classList.toggle('off', i >= slides.length - 1);
@@ -1061,8 +1062,7 @@ let ligaActual = 'nfl';
   }
   function tarjeta(o) {
     const segs = Array.from({ length: N }, (_, k) => '<i' + (k < o.n ? ' class="on"' : '') + '></i>').join('');
-    return '<a class="pl' + (o.flag ? ' hot' : '') + '" href="' + '/en/producto.html?m=' + (o.liga || (o.otra ? 'nba' : 'nfl')) + '&plan=' + o.plan + '" data-plan="' + o.plan + '"' +
-        (o.liga ? ' data-liga="' + o.liga + '"' : '') + (o.otra ? ' data-otra="1"' : '') + '>' +
+    return '<a class="pl' + (o.flag ? ' hot' : '') + '" href="' + '/en/producto.html?m=' + encodeURIComponent(o.liga) + '&plan=' + o.plan + '" data-plan="' + o.plan + '">' +
       '<div class="pl-top"><span class="pl-name">' + o.nombre + '<small>' + o.sub + '</small></span>' +
         '<span class="pl-price">' + (o.antes ? '<s>' + fmt(o.antes) + '</s>' : '') + fmt(o.precio) + '<i class="cur">USD</i><small>' + (o.periodo || 'per month') + '</small></span></div>' +
       '<div class="pl-bar" aria-hidden="true"><span class="segs">' + segs + '</span><b>' + o.n + ' of ' + N + '</b></div>' +
@@ -1071,53 +1071,67 @@ let ligaActual = 'nfl';
         '<span class="pl-go">Choose →</span></div>' +
     '</a>';
   }
+  /* Las tarjetas dependen de la liga que se ve en el hero (29-dic-2026):
+     - NFL y NBA: la liga sola y el paquete NFL + NBA. Ahí no se ofrecen
+       los planes de 3, 5 y todos.
+     - Las demás: los cuatro planes de siempre.
+     Se repintan cada vez que cambia la liga. */
+  let lista = null;
+  function pinta() {
+    if (!lista) return;
+    const liga = ligaActual || 'nfl';
+    const por = id => lista.find(p => p && p.id === id && p.price_usd != null) || null;
+    const unos = lista.filter(p => p && p.recurring && p.price_usd != null && /_mensual$/.test(p.id) && !p.choose && !/^(tres|cinco|todo)_/.test(p.id));
+    const precioUno = unos.length ? Math.min.apply(null, unos.map(p => p.price_usd)) : null;
+    const paq = (liga === 'nfl' || liga === 'nba') ? por('nfl_nba') : null;
+    const filas = [];
+    if (paq) {
+      /* NFL sola: el resto de la temporada en un pago, con el precio de
+         antes tachado. NBA sola: su mensualidad. */
+      const pase = liga === 'nfl' ? (p => p && !p.recurring ? p : null)(por('nfl_temporada')) : null;
+      if (pase) {
+        const precio = pase.price_usd, antes = pase.anchor_usd || 0;
+        const ahorro = antes > precio ? Math.round((antes - precio) * 100) / 100 : 0;
+        filas.push({ plan: 'uno', n: 1, nombre: 'NFL', sub: 'Rest of the season', precio, antes: ahorro ? antes : null, periodo: 'one-time',
+          facts: [{ t: 'Through the Super Bowl' }].concat(ahorro ? [{ t: 'You save ' + fmt(ahorro), ok: true }] : []) });
+      } else if (precioUno != null) {
+        const precio = precioUno, n = 1;
+        filas.push({ plan: 'uno', n, nombre: liga.toUpperCase(), sub: 'One model', precio, facts: [{ t: fmt(Math.round(precio / n * 100) / 100) + ' per model' }] });
+      }
+      const precio = paq.price_usd, antes = paq.anchor_usd || 0, luego = paq.then_usd;
+      const ahorro = antes > precio ? Math.round((antes - precio) * 100) / 100 : 0;
+      filas.push({ plan: paq.id, n: 2, nombre: 'NFL + NBA', sub: 'Both leagues', precio, antes: ahorro ? antes : null, periodo: 'today', flag: 'Bundle',
+        facts: [{ t: 'Then ' + fmt(luego) + ' a month' }].concat(ahorro ? [{ t: 'You save ' + fmt(ahorro), ok: true }] : []) });
+    } else {
+      if (precioUno != null) {
+        const precio = precioUno, n = 1;
+        filas.push({ plan: 'uno', n, nombre: 'One model', sub: 'Any league you want', precio, facts: [{ t: fmt(Math.round(precio / n * 100) / 100) + ' per model' }] });
+      }
+      [['tres_mensual', 3, true], ['cinco_mensual', 5, false]].forEach(([id, k, hot]) => {
+        const p = por(id); if (!p) return;
+        const n = p.choose || k, precio = p.price_usd;
+        filas.push({ plan: id, n, nombre: n + ' models', sub: 'You pick which', precio, flag: hot ? 'Most popular' : null, facts: [{ t: fmt(Math.round(precio / n * 100) / 100) + ' per model' }] });
+      });
+      const p = por('todo_mensual');
+      if (p) {
+        const n = N, precio = p.price_usd, ahorro = p.anchor_usd ? Math.round((p.anchor_usd - precio) * 100) / 100 : 0;
+        filas.push({ plan: p.id, n, nombre: 'All models', sub: 'All ' + n + ', no picking', precio,
+          facts: [{ t: fmt(Math.round(precio / n * 100) / 100) + ' per model' }].concat(ahorro > 0 ? [{ t: 'You save ' + fmt(ahorro) + ' a month', ok: true }] : []) });
+      }
+    }
+    filas.forEach(f => { f.liga = liga; });
+    if (filas.length) box.innerHTML = filas.map(tarjeta).join('');
+    return precioUno;
+  }
+  window.repintaPlanes = pinta;
   fetch('/api/plans-public?lang=en', { cache: 'no-store' })
     .then(r => r.ok ? r.json() : null)
     .then(d => {
       const plans = d && d.plans;
       if (!plans) return;
-      const lista = Array.isArray(plans) ? plans : Object.values(plans);
-      const por = id => lista.find(p => p && p.id === id && p.price_usd != null) || null;
-      const unos = lista.filter(p => p && p.recurring && p.price_usd != null && /_mensual$/.test(p.id) && !p.choose && !/^(tres|cinco|todo)_/.test(p.id));
-      const filas = [];
-      /* NFL (29-dic-2026): con la temporada por acabar se vende el resto
-         en un solo pago, con el precio de antes tachado. Va primero y
-         siempre lleva a la página de NFL. */
-      const pase = (p => p && !p.recurring ? p : null)(por('nfl_temporada'));
-      if (pase) {
-        const p = pase, precio = p.price_usd, antes = p.anchor_usd || 0;
-        const ahorro = antes > precio ? Math.round((antes - precio) * 100) / 100 : 0;
-        filas.push({ plan: 'uno', liga: 'nfl', n: 1, nombre: 'NFL', sub: 'Rest of the season', precio, antes: ahorro ? antes : null, periodo: 'one-time',
-          facts: [{ t: 'Through the Super Bowl' }].concat(ahorro ? [{ t: 'You save ' + fmt(ahorro), ok: true }] : []) });
-      }
-      if (unos.length) {
-        const precio = Math.min.apply(null, unos.map(p => p.price_usd)), n = 1;
-        /* con la NFL aparte, "un modelo" al mes es cualquier otra liga */
-        filas.push({ plan: 'uno', otra: !!pase, n, nombre: 'One model', sub: pase ? 'Any other league' : 'Any league you want', precio, facts: [{ t: fmt(Math.round(precio / n * 100) / 100) + ' per model' }] });
-      }
-      /* Los planes de 5 modelos y de todos están ESCONDIDOS de momento
-         (29-dic-2026, lo pidió el dueño). Siguen en el catálogo y quien
-         los tiene los conserva; para regresarlos, volver a pintarlos. */
-      [['tres_mensual', 3, true]].forEach(([id, k, hot]) => {
-        const p = por(id); if (!p) return;
-        const n = p.choose || k, precio = p.price_usd;
-        filas.push({ plan: id, n, nombre: n + ' models', sub: 'You pick which', precio, flag: hot ? 'Most popular' : null, facts: [{ t: fmt(Math.round(precio / n * 100) / 100) + ' per model' }] });
-      });
-      pintaPaga((filas.find(f => f.plan === 'uno' && !f.liga) || {}).precio);
-      if (!filas.length) return;
-      box.style.setProperty('--pl-cols', filas.length === 3 ? 3 : 2);
-      box.innerHTML = filas.map(tarjeta).join('');
-      /* La liga se decide al tocar: la que esté viendo en el hero. La
-         tarjeta de NFL siempre va a NFL, y la de "un modelo" al mes nunca
-         (ahí la NFL se vende aparte). */
-      box.querySelectorAll('.pl').forEach(a => {
-        const fija = () => {
-          let liga = a.dataset.liga || ligaActual || 'nfl';
-          if (a.dataset.otra && liga === 'nfl') liga = 'nba';
-          a.href = '/en/producto.html?m=' + encodeURIComponent(liga) + '&plan=' + a.dataset.plan;
-        };
-        ['pointerdown', 'focus', 'click'].forEach(ev => a.addEventListener(ev, fija));
-      });
+      lista = Array.isArray(plans) ? plans : Object.values(plans);
+      pintaPaga(pinta());
+      if (!box.children.length) return;
       sec.hidden = false;
     })
     .catch(() => { /* sin catálogo, sin sección */ });

@@ -20,7 +20,7 @@
 const Stripe = require('stripe');
 const { grantEntitlement } = require('../lib/supabaseAdmin');
 const { cancelOtherRecurring, cancelCoveredRecurring } = require('../lib/cancel-recurring');
-const { FULL_PASS_PLANS, isSubscription } = require('../lib/plans');
+const { FULL_PASS_PLANS, isSubscription, extraDeMeta } = require('../lib/plans');
 const { avisa } = require('../lib/cobros');
 const { duenoDeSesion, cuentaPorCorreo } = require('../lib/invitado');
 
@@ -77,6 +77,13 @@ module.exports = async function handler(req, res) {
           const nueva = typeof s.subscription === 'string' ? s.subscription
             : (s.subscription && s.subscription.id) || null;
           await cancelCoveredRecurring(meta.user_id, email, meta.plan, { stripeSubId: nueva, products: granted && granted.products });
+        }
+        /* Paquete (NFL + NBA): el pase cobrado en esta misma compra. */
+        const paq = extraDeMeta(meta);
+        if (paq) {
+          await grantEntitlement(meta.user_id, paq.extra);
+          if (FULL_PASS_PLANS.includes(paq.extra)) await cancelCoveredRecurring(meta.user_id, email, paq.extra);
+          console.log('stripe-webhook: paquete', meta.user_id, paq.paquete, '→', paq.extra);
         }
       }
     } else if (event.type === 'invoice.payment_failed') {

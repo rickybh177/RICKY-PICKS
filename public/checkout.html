@@ -618,6 +618,20 @@ const PLANS = {
       'Se renueva solo cada mes · cancela cuando quieras',
     ],
   },
+  /* Paquete NFL + NBA (29-dic-2026): no es un plan, es NBA mensual +
+     el pase de NFL en el primer cobro. Los importes salen del catálogo. */
+  nfl_nba: {
+    name: 'NFL + NBA',
+    price: '$699',
+    currency: 'MXN',
+    period: 'Hoy pagas esto · después $349 al mes',
+    features: [
+      'NFL: temporada, playoffs y Super Bowl',
+      'NBA: todos los partidos',
+      'Props de jugador',
+      'Después del primer pago sigue solo NBA. Cancelas cuando quieras',
+    ],
+  },
   nba_mensual: {
     name: 'Modelo NBA — Suscripción mensual',
     price: '$349',
@@ -1069,6 +1083,21 @@ function pintaPrecios(){
     : conMoneda(paga);
   const periodo = document.getElementById('planPeriod');
   if(periodo && nota) periodo.textContent = nota;
+  /* Paquete: el primer pago es distinto de los siguientes. Se dice junto
+     al precio y en el resumen, en la moneda elegida. */
+  const paq = catalogo && catalogo[planId] && catalogo[planId].paquete ? catalogo[planId] : null;
+  const luego = paq ? (MONEDA === 'USD' ? paq.then_usd : paq.then) : null;
+  if(luego != null){
+    if(periodo) periodo.textContent = 'Hoy pagas esto · después ' + conMoneda(luego) + ' al mes';
+    let ln = document.getElementById('summaryThen');
+    const caja = document.getElementById('summaryBox');
+    if(!ln && caja){
+      ln = document.createElement('div'); ln.id = 'summaryThen';
+      ln.style.cssText = 'margin-top:10px;font-size:0.8rem;line-height:1.45;color:var(--muted)';
+      caja.appendChild(ln);
+    }
+    if(ln) ln.textContent = 'Hoy ' + conMoneda(paga) + '. Después ' + conMoneda(luego) + ' al mes por NBA. Cancelas cuando quieras.';
+  }
   pintaMoneda();
   pintaMp();
   /* El "✓ Código aplicado: pagas X" también cambia de moneda: si se
@@ -1139,6 +1168,20 @@ function pintaMoneda(){
 function pintaMp(){
   const btn = document.getElementById('mpBtn');
   if(!btn) return;
+  /* Paquete: solo con tarjeta (Mercado Pago no permite un primer cobro
+     distinto al de los meses siguientes). */
+  if(catalogo && catalogo[planId] && catalogo[planId].solo_tarjeta){
+    btn.style.display = 'none';
+    const g = document.getElementById('guestMailGroup'); if(g) g.style.display = 'none';
+    const v = document.getElementById('mpNote'); if(v) v.remove();
+    if(!document.getElementById('soloTarjeta')){
+      const n = document.createElement('div'); n.id = 'soloTarjeta';
+      n.style.cssText = 'margin-top:10px;font-size:0.78rem;color:var(--muted);text-align:center;line-height:1.45';
+      n.textContent = 'Este paquete se paga con tarjeta.';
+      btn.insertAdjacentElement('afterend', n);
+    }
+    return;
+  }
   let el = document.getElementById('mpNote');
   const mxn = MONEDA === 'USD' ? (_descuento ? _descuento.price : _oferta ? _oferta.price : listaDe('MXN')) : null;
   if(mxn == null){ if(el) el.remove(); return; }
@@ -1282,10 +1325,11 @@ function pintaReoferta(){
   }
   const uno = /^([a-z0-9]+)_mensual$/.exec(planId || '');
   const solo = uno && ALL_MODELS.includes(uno[1]) ? uno[1] : null;
-  /* De uno se ofrece subir a tres. Los escalones a cinco y a todos están
-     ESCONDIDOS de momento (29-dic-2026, lo pidió el dueño); para
-     regresarlos: ({ tres_mensual: 'cinco_mensual', cinco_mensual: 'todo_mensual' })[planId]. */
-  const destId = solo ? 'tres_mensual' : null;
+  /* Escalera de siempre: de uno a tres, de tres a cinco, de cinco a
+     todos. NFL y NBA solas no ofrecen subir (29-dic-2026): ahí ya no se
+     vende el plan de tres, se vende el paquete NFL + NBA. */
+  const destId = solo ? (solo === 'nfl' || solo === 'nba' ? null : 'tres_mensual')
+    : ({ tres_mensual: 'cinco_mensual', cinco_mensual: 'todo_mensual' })[planId];
   const dest = destId && catalogo && catalogo[destId];
   const hoy = listaDe(MONEDA);
   const px = dest ? (MONEDA === 'USD' ? dest.price_usd : dest.price) : null;
@@ -1536,6 +1580,7 @@ const EURO = ['epl','laliga','bundesliga','ucl'];
 const NUEVOS = ['seriea','ligue1','mls','uel','uecl','nhl']; // 11-nov-2026
 function productsOf(p){
   p = p || '';
+  if(p === 'nfl_nba') return ['nfl','nba'];   // paquete
   if(p === 'circulo_fundador' || p === 'combo_total' || p === 'combo_2026' || p === 'combo_mensual') return ['mlb','mx','nfl'];
   if(p.startsWith('combo_')) return ['mlb','mx'];
   if(p.startsWith('mlb_')) return ['mlb'];

@@ -26,7 +26,7 @@
    Europa en beta privada) tampoco sale: el front deduce "próximamente"
    de su ausencia, nunca de un precio que no se puede cobrar.
    ============================================================ */
-const { PLANS, MONEDA_DEFAULT, MONEDAS } = require('../lib/plans');
+const { PLANS, PAQUETES, paquetePublico, MONEDA_DEFAULT, MONEDAS } = require('../lib/plans');
 
 module.exports = async function handler(req, res) {
   require('../lib/en').wrap(req, res); // sitio en inglés: ?lang=en traduce la respuesta
@@ -67,6 +67,13 @@ module.exports = async function handler(req, res) {
       choose: p.choose || null,   // "a elegir": cuántos modelos escoge el cliente
       recurring: !!p.recurring,
     };
+  }
+  /* Paquetes (NFL + NBA): una mensualidad más un pase cobrado una vez.
+     `price` = lo de hoy, `then` = lo de cada mes después. Solo salen si
+     sus dos piezas siguen a la venta. */
+  for (const id of Object.keys(PAQUETES)) {
+    const q = paquetePublico(id);
+    if (q) out[id] = q;
   }
   /* Cache corto: los precios cambian poco, pero cuando cambian no
      queremos que una CDN los sirva viejos por horas. */

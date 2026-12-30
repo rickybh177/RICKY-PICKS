@@ -183,6 +183,18 @@ const C = quiet(call);
   r = await C('stripe-capture.js', { method: 'GET', query: { session_id: 'cs_test_5' } });
   t('pago único de invitado: cuenta pendiente + acceso', r.body.ok && r.body.invitado.estado === 'nueva' && grants[0].plan === 'nfl_temporada' && users.length === 3, r);
 
+  // paquete NFL + NBA (29-dic-2026): la mensualidad de NBA más el pase de NFL en el primer cobro
+  sessions.cs_test_6 = { id: 'cs_test_6', payment_status: 'paid', status: 'complete', amount_total: 69900, currency: 'mxn', subscription: 'sub_6', metadata: { guest: '1', plan: 'nba_mensual', paquete: 'nfl_nba', extra: 'nfl_temporada' }, customer_details: { email: 'paquete@correo.mx' } };
+  subs.sub_6 = { id: 'sub_6', metadata: { guest: '1', plan: 'nba_mensual', paquete: 'nfl_nba' } };
+  grants = [];
+  r = await C('stripe-capture.js', { method: 'GET', query: { session_id: 'cs_test_6' } });
+  t('paquete NFL + NBA: da NBA mensual y el pase de NFL a la misma cuenta', r.body.ok && grants.length === 2 && grants[0].plan === 'nba_mensual' && grants[1].plan === 'nfl_temporada' && grants[0].uid === grants[1].uid, [r, grants]);
+  t('paquete NFL + NBA: regresa como paquete y reporta los $699 cobrados', r.body.plan === 'nfl_nba' && r.body.value === 699, r);
+  sessions.cs_test_7 = { id: 'cs_test_7', payment_status: 'paid', amount_total: 34900, currency: 'mxn', subscription: 'sub_2', metadata: { user_id: viejo.id, plan: 'nba_mensual', paquete: 'nfl_nba', extra: 'todo_permanente' }, customer_email: 'viejo@correo.mx' };
+  grants = [];
+  r = await C('stripe-capture.js', { method: 'GET', query: { session_id: 'cs_test_7' } });
+  t('paquete con un extra que no es el suyo: solo da el plan', grants.length === 1 && grants[0].plan === 'nba_mensual' && r.body.plan === 'nba_mensual', [r, grants]);
+
   /* ===== C. crear-cuenta vía tarjeta ===== */
   console.log('C. Crear la cuenta después de pagar con tarjeta');
   r = await C('crear-cuenta.js', { body: { via: 'stripe', session_id: 'cs_test_1' } });
@@ -232,6 +244,18 @@ const C = quiet(call);
   grants = []; stripeCalls = [];
   r = await C('stripe-webhook.js', { body: { id: 'evt_4' } });
   t('renovación de un cliente con cuenta: igual que antes', grants.length === 1 && grants[0].uid === conCuenta.id && stripeCalls.length === 0, grants);
+
+  // paquete NFL + NBA por el aviso de Stripe, y su renovación del mes siguiente
+  reset();
+  sessions.cs_test_10 = { id: 'cs_test_10', payment_status: 'paid', status: 'complete', subscription: 'sub_10', metadata: { guest: '1', plan: 'nba_mensual', paquete: 'nfl_nba', extra: 'nfl_temporada' }, customer_details: { email: 'paquete@aviso.mx' } };
+  subs.sub_10 = { id: 'sub_10', metadata: { guest: '1', plan: 'nba_mensual', paquete: 'nfl_nba' } };
+  stubs._events.evt_5 = { id: 'evt_5', type: 'checkout.session.completed', data: { object: JSON.parse(JSON.stringify(sessions.cs_test_10)) } };
+  r = await C('stripe-webhook.js', { body: { id: 'evt_5' } });
+  t('aviso del paquete: NBA mensual + pase de NFL', r.status === 200 && grants.length === 2 && grants[0].plan === 'nba_mensual' && grants[1].plan === 'nfl_temporada' && grants[1].uid === users[0].id, [r, grants]);
+  stubs._events.evt_6 = { id: 'evt_6', type: 'invoice.paid', data: { object: { id: 'in_6', billing_reason: 'subscription_cycle', subscription: 'sub_10', customer_email: 'paquete@aviso.mx' } } };
+  grants = [];
+  r = await C('stripe-webhook.js', { body: { id: 'evt_6' } });
+  t('renovación del paquete: solo NBA, el pase de NFL no se vuelve a dar', r.status === 200 && grants.length === 1 && grants[0].plan === 'nba_mensual', grants);
 
   /* ===== E. Mercado Pago ===== */
   console.log('E. Mercado Pago con solo el correo');

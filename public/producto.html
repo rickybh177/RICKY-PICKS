@@ -628,13 +628,14 @@ function pintaOpciones(p) {
      catálogo y se pinta "próximamente". La temporada de pago único se
      quitó de esta página el 24-dic-2026. */
   const men = p[cfg.mensual];
-  const tres = p.tres_mensual || null;
-  /* Los planes de 5 modelos y de todos están ESCONDIDOS de momento
-     (29-dic-2026, lo pidió el dueño). Siguen en el catálogo y quien los
-     tiene los conserva; para regresarlos, poner OCULTOS en false. */
-  const OCULTOS = true;
-  const cinco = OCULTOS ? null : (p.cinco_mensual || null);
-  const todo = OCULTOS ? null : (p.todo_mensual || null);
+  /* NFL y NBA (29-dic-2026, lo pidió el dueño): ahí no se ofrecen los
+     planes de 3, 5 y todos; en su lugar va el paquete NFL + NBA. Las
+     demás ligas siguen con sus cuatro planes de siempre. Esos planes
+     siguen en el catálogo: quien los tiene los conserva. */
+  const paq = (M === 'nfl' || M === 'nba') && p.nfl_nba && p.nfl_nba.price != null ? p.nfl_nba : null;
+  const tres = paq ? null : (p.tres_mensual || null);
+  const cinco = paq ? null : (p.cinco_mensual || null);
+  const todo = paq ? null : (p.todo_mensual || null);
   if (!men && cfg.euro) { pintaProximamente(); return; }
   if (!men) { $('opts').innerHTML = '<p class="lede">No pudimos cargar los planes. Recarga la página.</p>'; return; }
   /* NFL (29-dic-2026): con la temporada por acabar, "Solo NFL" es el
@@ -653,6 +654,16 @@ function pintaOpciones(p) {
         bullets: ['Temporada, playoffs y Super Bowl', 'Props de jugador', 'Un solo pago'], usd: pase.price_usd })
     : tarjeta({ id: men.id, n: 1, nombre: 'Solo ' + cfg.nombre, sub: 'Un modelo', precio: money(men.price),
         facts: [porModelo(men.price, 1)], bullets: BULLETS.mensual(M), usd: men.price_usd });
+  /* Paquete NFL + NBA: hoy se paga el resto de NFL y el primer mes de
+     NBA; después sigue solo NBA cada mes. Se tacha lo que costarían por
+     separado. */
+  if (paq) {
+    const ahorroPaq = paq.anchor > paq.price ? Math.round((paq.anchor - paq.price) * 100) / 100 : 0;
+    html += tarjeta({ id: paq.id, n: 2, nombre: 'NFL + NBA', sub: 'Las dos ligas', precio: money(paq.price),
+      ancla: ahorroPaq ? money(paq.anchor) : null, rojo: true, periodo: 'hoy', flag: 'Paquete',
+      facts: [{ t: 'Luego ' + money(paq.then) + ' al mes' }].concat(ahorroPaq ? [{ t: 'Ahorras ' + money(ahorroPaq), ok: true }] : []),
+      bullets: ['NFL: temporada, playoffs y Super Bowl', 'NBA: todos los partidos', 'Props de jugador', 'Hoy ' + money(paq.price) + '. Después ' + money(paq.then) + ' al mes por NBA', 'Cancelas cuando quieras · se paga con tarjeta'] });
+  }
   /* Tres y cinco: si al cliente le toca precio especial, se pinta ESE y
      se tacha el de lista. El cobro lo vuelve a decidir el servidor. */
   [[tres, 3, 'Más elegido'], [cinco, 5, null]].forEach(([plan, k, flag]) => {
@@ -699,9 +710,9 @@ function pintaOpciones(p) {
   if (!elegido) {
     const pedido = new URLSearchParams(location.search).get('plan');
     const id = pedido === 'uno' ? uno.id : pedido;
-    if (id && [uno, tres, cinco, todo].some(x => x && x.id === id)) elegido = id;
+    if (id && [uno, paq, tres, cinco, todo].some(x => x && x.id === id)) elegido = id;
   }
-  elegir(elegido && p[elegido] ? elegido : (tres ? tres.id : uno.id)); // "tres" viene preseleccionado
+  elegir(elegido && p[elegido] ? elegido : (paq ? paq.id : tres ? tres.id : uno.id)); // "tres" viene preseleccionado
 }
 
 function elegir(id) {
@@ -723,8 +734,8 @@ function elegir(id) {
     a.classList.toggle('off', !listo);
     a.textContent = listo ? 'Continuar' : 'Elige ' + ((p && p.choose) || 3) + ' modelos';
   });
-  if (p) $('sTxt').innerHTML = esc(esTres ? p.choose + ' modelos' : (id === cfg.mensual || id === 'nfl_temporada') ? 'Solo ' + cfg.nombre : 'Todos los modelos') +
-    '<small>' + money(p.price) + ' ' + esc(p.currency) + (p.recurring ? ' al mes' : ' · pago único') + '</small>' +
+  if (p) $('sTxt').innerHTML = esc(p.paquete ? p.title : esTres ? p.choose + ' modelos' : (id === cfg.mensual || id === 'nfl_temporada') ? 'Solo ' + cfg.nombre : 'Todos los modelos') +
+    '<small>' + (p.paquete ? money(p.price) + ' ' + esc(p.currency) + ' hoy · luego ' + money(p.then) + ' al mes' : money(p.price) + ' ' + esc(p.currency) + (p.recurring ? ' al mes' : ' · pago único')) + '</small>' +
     (esTres && elegidos.length ? '<small>' + esc(elegidos.map(m => NOMBRE[m]).join(' + ')) + '</small>' : '');
 }
 document.addEventListener('click', e => {

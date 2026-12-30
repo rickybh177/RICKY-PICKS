@@ -10,7 +10,7 @@ const Stripe = require('stripe');
 const { getUserFromToken, getEntitlement, getEntitlements, productsForPlan } = require('../lib/supabaseAdmin');
 const { discountFor, priceWith, labelWith } = require('../lib/discounts');
 const { upgradeCreditFor } = require('../lib/pase-credit');
-const { isSubscription, normalizaMoneda, isUpcoming, isChoosePlan, chooseCount, validChoice, PLANS: SERVER_PLANS, comboPermanentDiscount, monthlyUpgradeFor, precioDe, montoDe, productsAlreadyCovered, FULL_PASS_PLANS } = require('../lib/plans');
+const { isSubscription, normalizaMoneda, isUpcoming, isChoosePlan, chooseCount, validChoice, PLANS: SERVER_PLANS, comboPermanentDiscount, monthlyUpgradeFor, precioDe, montoDe, productsAlreadyCovered, FULL_PASS_PLANS, PAQUETES, paqueteDe, extraDePaquete } = require('../lib/plans');
 const { saveChoice } = require('../lib/choices');
 const { regresoPara, marcaOfertaUsada } = require('../lib/retencion');
 const { perdioFundador } = require('../lib/cancelaciones');
@@ -97,7 +97,14 @@ module.exports = async function handler(req, res) {
     let body = req.body;
     if (typeof body === 'string') { try { body = JSON.parse(body); } catch { body = {}; } }
 
-    const plan = (body && body.plan) || 'torneo';
+    const pedido = (body && body.plan) || 'torneo';
+    /* Paquete (NFL + NBA): se cobra como la mensualidad de su plan base
+       más su pase, una sola vez, en la primera factura (lib/plans.js →
+       PAQUETES). De aquí en adelante `plan` es el plan base. */
+    const esPaquete = Object.prototype.hasOwnProperty.call(PAQUETES, pedido);
+    const paq = esPaquete ? paqueteDe(pedido) : null;
+    if (esPaquete && !paq) return res.status(400).json({ error: 'Ese paquete ya no está a la venta.' });
+    const plan = paq ? paq.base : pedido;
     const def = SERVER_PLANS[plan];
     /* price > 0 también excluye los planes permanentes (price 0): esos
        solo se otorgan por código/soporte, jamás se venden. */
@@ -110,7 +117,8 @@ module.exports = async function handler(req, res) {
       return res.status(400).json({ error: 'Ese plan todavía no está a la venta.' });
     }
     const discountCode = ((body && body.discount_code) || '').toString().trim().toUpperCase();
-    const discount = discountFor(discountCode, plan);
+    /* un paquete ya trae su precio: no se le encima un código */
+    const discount = paq ? null : discountFor(discountCode, plan);
 
     const user = await getUserFromToken(bearer(req));
     /* Sin sesión solo se cobra si el checkout lo pidió como invitado:
@@ -159,6 +167,16 @@ module.exports = async function handler(req, res) {
     const yaCubiertos = productsAlreadyCovered(ents, plan, undefined, models);
     if (yaCubiertos.length && yaCubiertos.length >= (models || productsForPlan(plan)).length) {
       return res.status(400).json({ error: 'Ya tienes todo lo que incluye ese plan con un acceso vigente que dura más. No hace falta comprarlo.', covered: true });
+    }
+
+    /* Paquete: si ya tiene el pase que se le sumaría (NFL hasta el final
+       de la temporada), no se le cobra otra vez. */
+    if (paq) {
+      const delPase = SERVER_PLANS[paq.extra].products || [];
+      const yaPase = productsAlreadyCovered(ents, paq.extra);
+      if (delPase.length && yaPase.length >= delPase.length) {
+        return res.status(400).json({ error: 'Ya tienes NFL hasta el final de la temporada. Elige solo NBA.', covered: true });
+      }
     }
 
     const NOMBRE = { mlb: 'MLB', mx: 'Liga MX', nfl: 'NFL', epl: 'Premier League', laliga: 'LaLiga', bundesliga: 'Bundesliga', ucl: 'Champions League', nba: 'NBA', seriea: 'Serie A', ligue1: 'Ligue 1', mls: 'MLS', uel: 'Europa League', uecl: 'Conference League', nhl: 'NHL' };
@@ -215,7 +233,7 @@ module.exports = async function handler(req, res) {
       /* Oferta de regreso (lib/retencion): mismo plan que se le ofrece →
          su precio de lista como base y un cupón `once` por el descuento, que Stripe
          aplica a UN cobro y después cobra normal. */
-      const regreso = user && body && body.regreso
+      const regreso = !paq && user && body && body.regreso
         ? await regresoPara(user.id, ents, MONEDA).catch(e => { console.error('stripe-create regreso:', e.message); return null; })
         : null;
       const conRegreso = regreso && regreso.plan === plan ? regreso : null;
@@ -237,12 +255,28 @@ module.exports = async function handler(req, res) {
           quantity: 1,
         }],
         // metadata en la suscripción: el webhook la lee en cada renovación
-        subscription_data: { metadata: META },
-        success_url: `${SITE_URL}/checkout.html?plan=${plan}&via=stripe&session_id={CHECKOUT_SESSION_ID}`,
-        cancel_url: `${SITE_URL}/checkout.html?plan=${plan}`,
-        metadata: META,
+        subscription_data: { metadata: paq ? { ...META, paquete: paq.id } : META },
+        success_url: `${SITE_URL}/checkout.html?plan=${pedido}&via=stripe&session_id={CHECKOUT_SESSION_ID}`,
+        cancel_url: `${SITE_URL}/checkout.html?plan=${pedido}`,
+        /* `extra` solo va en la SESIÓN: el pase se otorga una vez, al
+           pagar; las renovaciones (metadata de la suscripción) no lo ven. */
+        metadata: paq ? { ...META, paquete: paq.id, extra: paq.extra } : META,
         ...CORREO,
       };
+      if (paq) {
+        /* El pase va como concepto de UN solo cobro: Stripe lo suma a la
+           primera factura y de ahí en adelante cobra solo la mensualidad. */
+        const extra = extraDePaquete(paq, MONEDA);
+        if (extra == null) return res.status(400).json({ error: 'Ese paquete no está disponible en esa moneda.' });
+        sessionParams.line_items.push({
+          price_data: {
+            currency: p.currency,
+            product_data: { name: PLAN_NAMES[paq.extra] + ' (paquete ' + paq.title + ', un solo cobro)' },
+            unit_amount: Math.round(extra * 100),
+          },
+          quantity: 1,
+        });
+      }
       if (conRegreso) {
         /* monto fijo (no porcentaje): así Stripe cobra EXACTO el precio
            redondeado que se le enseñó (30% de $899 da centavos). */

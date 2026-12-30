@@ -195,6 +195,15 @@ const ok = msg => console.log('  ✓ ' + msg);
     /* 29-dic-2026: la de NFL baja a $499 (resto de la temporada) y tacha los $899 de antes */
     t(TEMPORADAS.every(k => PLANS[k].price === (k === 'nfl_temporada' ? 499 : 899) && !isSubscription(k) && FULL_PASS_PLANS.includes(k)), 'las 13 temporadas: $899 (NFL $499, resto de la temporada), pago único y pase completo (cancelan la mensualidad que cubren)');
     t(PLANS.nfl_temporada.anchor === 899 && PLANS.nfl_temporada.usd === 27.99 && PLANS.nfl_temporada.anchor_usd === 49.99, 'NFL resto de la temporada: tacha $899 y en dólares $27.99 (antes $49.99)');
+    {
+      const { paquetePublico, paqueteDe, extraDePaquete, extraDeMeta } = require('../lib/plans');
+      const q = paquetePublico('nfl_nba');
+      t(q && q.price === 699 && q.then === 349 && q.anchor === 848 && q.price_usd === 39.99 && q.then_usd === 19.99 && q.anchor_usd === 47.98, 'paquete NFL + NBA: $699 hoy y luego $349 al mes ($39.99 y $19.99 en dólares)');
+      t(q && q.recurring && q.solo_tarjeta && q.base === 'nba_mensual' && q.extra === 'nfl_temporada' && !PLANS.nfl_nba, 'paquete NFL + NBA: es NBA mensual + pase de NFL, solo con tarjeta, y no es un plan');
+      t(extraDePaquete(paqueteDe('nfl_nba'), 'MXN') === 350 && extraDePaquete(paqueteDe('nfl_nba'), 'USD') === 20, 'paquete NFL + NBA: el pase suma $350 (o $20 USD) al primer cobro');
+      t(extraDeMeta({ plan: 'nba_mensual', paquete: 'nfl_nba', extra: 'nfl_temporada' }).extra === 'nfl_temporada' && !extraDeMeta({ plan: 'nba_mensual' }) && !extraDeMeta({ plan: 'nfl_mensual', paquete: 'nfl_nba', extra: 'nfl_temporada' }) && !extraDeMeta({ plan: 'nba_mensual', paquete: 'nfl_nba', extra: 'todo_permanente' }), 'paquete: el pase solo se otorga con la combinación exacta');
+      t(!coveredBy('nfl_temporada', 'nba_mensual') && coveredBy('nfl_temporada', 'nfl_mensual'), 'paquete: el pase de NFL cancela el mensual de NFL, nunca el de NBA recién creado');
+    }
     t(PLANS.nfl_mensual.price === 349 && isSubscription('nfl_mensual') && !PLANS.nfl_mensual.retired && PLANS.cinco_mensual.price === 699 && !PLANS.cinco_mensual.retired && !PLANS.todo_mensual.retired, 'los planes escondidos de la pantalla siguen vivos para quien ya los tiene');
     t(TEMPORADAS.every(k => !PLANS[k].anchor || PLANS[k].anchor > PLANS[k].price), 'ninguna temporada tacha un valor menor que su precio');
     t(PLANS.tres_mensual.price === 599 && PLANS.todo_mensual.price === 899 && PLANS.mlb_mensual.price === 349, 'precios: $349 / $599 / $899');

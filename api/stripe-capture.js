@@ -8,7 +8,7 @@
 const Stripe = require('stripe');
 const { grantEntitlement } = require('../lib/supabaseAdmin');
 const { cancelOtherRecurring, cancelCoveredRecurring } = require('../lib/cancel-recurring');
-const { FULL_PASS_PLANS, isSubscription } = require('../lib/plans');
+const { FULL_PASS_PLANS, isSubscription, extraDeMeta } = require('../lib/plans');
 const { duenoDeSesion } = require('../lib/invitado');
 
 const stripe = Stripe(process.env.STRIPE_SECRET_KEY);
@@ -54,11 +54,20 @@ module.exports = async function handler(req, res) {
         : (session.subscription && session.subscription.id) || null;
       await cancelCoveredRecurring(userId, email, plan, { stripeSubId: nueva, products: granted && granted.products });
     }
+    /* Paquete (NFL + NBA): además de la mensualidad, el pase que se cobró
+       en esta misma compra. Se otorga igual que si lo hubiera comprado
+       solo, y cancela la mensualidad que ese pase cubra. */
+    const paq = extraDeMeta(session.metadata);
+    if (paq) {
+      await grantEntitlement(userId, paq.extra);
+      if (FULL_PASS_PLANS.includes(paq.extra)) await cancelCoveredRecurring(userId, email, paq.extra);
+    }
     /* `value` = lo realmente cobrado (Stripe da centavos); solo lo usa
        el Pixel de Meta para reportar la compra. */
     const value = Number.isFinite(session.amount_total) ? session.amount_total / 100 : null;
     const currency = (session.currency || 'mxn').toUpperCase();
-    return res.status(200).json({ ok: true, plan, value, currency, ...(invitado ? { invitado } : {}) });
+    /* con paquete, el checkout regresa a la página del paquete */
+    return res.status(200).json({ ok: true, plan: paq ? paq.paquete : plan, value, currency, ...(invitado ? { invitado } : {}) });
   } catch (e) {
     console.error('stripe-capture:', e);
     return res.status(500).json({ error: 'Error interno: ' + e.message });
