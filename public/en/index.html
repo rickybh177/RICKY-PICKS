@@ -266,6 +266,7 @@ src="https://www.facebook.com/tr?id=1031713479672830&ev=PageView&noscript=1"
   .pl-price { text-align: right; font-weight: 800; font-size: 1.55rem; letter-spacing: -0.03em; color: var(--ink);
     line-height: 1.05; font-variant-numeric: tabular-nums; white-space: nowrap; }
   .pl-price s { display: block; color: #dc2626; font-weight: 700; font-size: 0.88rem; letter-spacing: 0; margin-bottom: 3px; }
+  .pl-price .cur { font-style: normal; font-size: 0.6rem; font-weight: 700; letter-spacing: 0.05em; color: var(--faint, #94a3b8); margin-left: 4px; }
   .pl-price small { display: block; font-weight: 500; font-size: 0.76rem; color: var(--muted); letter-spacing: 0; margin-top: 4px; }
   .pl-bar { display: flex; align-items: center; gap: 10px; margin-top: 15px; }
   .pl-bar .segs { flex: 1; display: flex; gap: 3px; min-width: 0; }
@@ -1063,7 +1064,7 @@ let ligaActual = 'nfl';
     return '<a class="pl' + (o.flag ? ' hot' : '') + '" href="' + '/en/producto.html?m=' + (o.liga || (o.otra ? 'nba' : 'nfl')) + '&plan=' + o.plan + '" data-plan="' + o.plan + '"' +
         (o.liga ? ' data-liga="' + o.liga + '"' : '') + (o.otra ? ' data-otra="1"' : '') + '>' +
       '<div class="pl-top"><span class="pl-name">' + o.nombre + '<small>' + o.sub + '</small></span>' +
-        '<span class="pl-price">' + (o.antes ? '<s>' + fmt(o.antes) + '</s>' : '') + fmt(o.precio) + '<small>' + (o.periodo || 'per month') + '</small></span></div>' +
+        '<span class="pl-price">' + (o.antes ? '<s>' + fmt(o.antes) + '</s>' : '') + fmt(o.precio) + '<i class="cur">USD</i><small>' + (o.periodo || 'per month') + '</small></span></div>' +
       '<div class="pl-bar" aria-hidden="true"><span class="segs">' + segs + '</span><b>' + o.n + ' of ' + N + '</b></div>' +
       '<div class="pl-facts">' + (o.flag ? '<span class="pl-flag">' + o.flag + '</span>' : '') +
         o.facts.map(f => '<i' + (f.ok ? ' class="ok"' : '') + '>' + f.t + '</i>').join('') +

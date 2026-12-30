@@ -166,6 +166,8 @@ src="https://www.facebook.com/tr?id=1031713479672830&ev=PageView&noscript=1"
     color: var(--ink); line-height: 1.05; font-variant-numeric: tabular-nums; white-space: nowrap; }
   .opt-price s { display: block; color: var(--faint); font-weight: 600; font-size: 0.8rem; letter-spacing: 0; margin-bottom: 3px; }
   .opt-price s.rojo { color: #dc2626; font-weight: 700; font-size: 0.88rem; }
+  /* la moneda, en chiquito junto al precio */
+  .opt-price .cur { font-style: normal; font-size: 0.62rem; font-weight: 700; letter-spacing: 0.05em; color: var(--faint); margin-left: 4px; }
   .opt-price small { display: block; font-weight: 500; font-size: 0.76rem; color: var(--muted); letter-spacing: 0; margin-top: 4px; }
   /* La barra: un tramo por modelo; los llenos son los que trae el plan. */
   .opt-bar { display: flex; align-items: center; gap: 10px; margin-top: 15px; }
@@ -191,7 +193,6 @@ src="https://www.facebook.com/tr?id=1031713479672830&ev=PageView&noscript=1"
   .opt-body li { position: relative; padding-left: 24px; font-size: 0.9rem; color: #2c3545;
     font-weight: 500; margin-bottom: 6px; line-height: 1.4; }
   .opt-body li::before { content: '✓'; position: absolute; left: 2px; color: #15803d; font-weight: 800; }
-  .opt-usd { font-size: 0.76rem; color: var(--faint); margin-top: 8px; }
   /* selector de modelos de los planes "a elegir" */
   .pick-lbl { font-weight: 700; font-size: 0.88rem; letter-spacing: -0.01em; color: var(--ink); margin: 13px 0 9px; }
   .picks { display: flex; flex-wrap: wrap; gap: 7px; }
@@ -571,7 +572,7 @@ function tarjeta(o) {
     '<div class="opt-top">' +
       '<span class="radio"></span>' +
       '<span class="opt-name">' + esc(o.nombre) + '<small>' + esc(o.sub) + '</small></span>' +
-      '<span class="opt-price">' + (o.ancla ? '<s' + (o.rojo ? ' class="rojo"' : '') + '>' + esc(o.ancla) + '</s>' : '') + esc(o.precio) + '<small>' + esc(o.periodo || 'al mes') + '</small></span>' +
+      '<span class="opt-price">' + (o.ancla ? '<s' + (o.rojo ? ' class="rojo"' : '') + '>' + esc(o.ancla) + '</s>' : '') + esc(o.precio) + '<i class="cur">MXN</i><small>' + esc(o.periodo || 'al mes') + '</small></span>' +
     '</div>' +
     '<div class="opt-bar" aria-hidden="true"><span class="segs">' + segs + '</span><b>' + o.n + ' de ' + N + '</b></div>' +
     '<div class="opt-facts">' +
@@ -579,7 +580,7 @@ function tarjeta(o) {
       (o.facts || []).map(f => '<i' + (f.ok ? ' class="ok"' : '') + '>' + esc(f.t) + '</i>').join('') +
     '</div>' +
     '<div class="opt-body"><ul>' + o.bullets.map(b => '<li>' + esc(b) + '</li>').join('') + '</ul>' + (o.extra || '') +
-      (o.usd ? '<p class="opt-usd">o ' + esc(dolares(o.usd)) + ' con tarjeta</p>' : '') + '</div>' +
+      '</div>' +
   '</div>';
 }
 
@@ -649,7 +650,7 @@ function pintaOpciones(p) {
     ? tarjeta({ id: pase.id, n: 1, nombre: 'Solo ' + cfg.nombre, sub: 'Resto de la temporada', precio: money(pase.price),
         ancla: ahorroPase ? money(pase.anchor) : null, rojo: true, periodo: 'pago único',
         facts: [{ t: 'Hasta el Super Bowl' }].concat(ahorroPase ? [{ t: 'Ahorras ' + money(ahorroPase), ok: true }] : []),
-        bullets: BULLETS.mensual(M).concat(['Un solo pago: sin cargos mensuales']), usd: pase.price_usd })
+        bullets: ['Temporada, playoffs y Super Bowl', 'Props de jugador', 'Un solo pago'], usd: pase.price_usd })
     : tarjeta({ id: men.id, n: 1, nombre: 'Solo ' + cfg.nombre, sub: 'Un modelo', precio: money(men.price),
         facts: [porModelo(men.price, 1)], bullets: BULLETS.mensual(M), usd: men.price_usd });
   /* Tres y cinco: si al cliente le toca precio especial, se pinta ESE y
