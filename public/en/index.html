@@ -138,100 +138,99 @@ src="https://www.facebook.com/tr?id=1031713479672830&ev=PageView&noscript=1"
   .live-sub { font-family: 'JetBrains Mono', monospace; font-size: 0.64rem; font-weight: 600;
     letter-spacing: 0.06em; color: var(--faint); margin-left: auto; white-space: nowrap; }
 
-  /* ---- LO QUE VES ADENTRO ---- */
-  .wow { display: grid; gap: 14px; padding: 26px 0; border-top: 1px solid var(--line); }
-  .wow:first-of-type { border-top: 0; }
-  .wow-txt b { display: block; font-size: 1.2rem; font-weight: 800; letter-spacing: -0.025em; margin-bottom: 6px; color: var(--ink); }
-  .wow-txt span { color: var(--muted); font-size: 0.95rem; }
-  .wow-card { background: #0e131c; border-radius: 16px; padding: 16px 18px; color: #e9edf4;
-    box-shadow: 0 24px 60px -30px rgba(11,30,63,0.55); }
-  .wc-meta { font-family: 'JetBrains Mono', monospace; font-size: 0.6rem; font-weight: 600; letter-spacing: 0.08em;
-    text-transform: uppercase; color: #8b96a8; margin-bottom: 10px; }
-  .wc-row { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; padding: 8px 0;
-    border-top: 1px solid #1e2634; font-size: 0.9rem; }
-  .wc-row:first-of-type { border-top: 0; }
-  .wc-row span { color: #b9c3d3; }
-  /* Sobre la card oscura los chips van sólidos, como el chip de la card del pick. */
-  .wow-card .vchip { display: inline-block; border: 0; padding: 6px 12px; }
-  .wow-card .vchip.bet { background: #16a34a; color: #04220f; }
-  .wow-card .vchip.maybe { background: #facc15; color: #2b2000; }
-  .wow-card .vchip.skip { background: #f2695c; color: #2b0606; }
-  .wc-row b { font-family: 'JetBrains Mono', monospace; font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
-  .wc-row.hi b { color: #6ea2ff; font-size: 1.15rem; }
-  .wc-bar { position: relative; height: 6px; border-radius: 4px; background: #1e2634; margin: 14px 0 26px; }
-  .wc-bar i { display: block; height: 100%; border-radius: 4px; background: #46536b; }
-  .wc-bar em { position: absolute; top: 10px; transform: translateX(-50%); font-style: normal;
-    font-family: 'JetBrains Mono', monospace; font-size: 0.6rem; color: #8b96a8; }
-  .wc-bar u { position: absolute; top: -5px; width: 16px; height: 16px; border-radius: 50%; background: #2f7bff;
-    transform: translateX(-50%); box-shadow: 0 0 0 4px rgba(47,123,255,0.25); }
-  .wc-pick { display: flex; align-items: center; gap: 10px; background: rgba(22,163,74,0.1);
-    border: 1px solid rgba(22,163,74,0.32); border-radius: 10px; padding: 10px 12px; font-weight: 700; font-size: 0.92rem; }
-  .wc-pick .pk-chip { font-family: 'JetBrains Mono', monospace; font-size: 0.58rem; font-weight: 700; letter-spacing: 0.12em;
-    padding: 4px 8px; border-radius: 6px; background: #16a34a; color: #04220f; }
-  .wc-scores { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 10px; }
-  .wc-scores div { border: 1px solid #1e2634; border-radius: 10px; padding: 10px 6px; text-align: center; }
-  .wc-scores div.on { border-color: #2f7bff; background: rgba(47,123,255,0.12); }
-  .wc-scores b { display: block; font-size: 1.25rem; font-weight: 800; letter-spacing: -0.03em; }
-  .wc-scores span { font-family: 'JetBrains Mono', monospace; font-size: 0.66rem; color: #8b96a8; }
-  .wc-scores div.on span { color: #6ea2ff; }
-  .wc-hist { display: flex; align-items: flex-end; gap: 4px; height: 64px; margin: 4px 0 12px; }
-  .wc-hist i { flex: 1; background: #46536b; border-radius: 2px 2px 0 0; }
-  .wc-hist i.h { background: #2f7bff; }
-  @media (min-width: 700px) { .wow { grid-template-columns: 1fr 1fr; align-items: center; } }
+  /* ---- CÓMO FUNCIONA: la tarjeta del modelo, armada en tres pasos.
+     Las piezas (equipos, regla, pick grande, chips) son las mismas de
+     las páginas de modelo: si allá cambian, se copian aquí. ---- */
+  .how { background: var(--g1); }
+  .how h2 { color: var(--blue); margin-bottom: 0; }
+  .steps { display: grid; gap: 12px; margin-top: 24px; }
+  .step { background: var(--g0); border-radius: 22px; padding: 18px; display: flex; flex-direction: column; gap: 16px; }
+  .step-h { display: flex; align-items: center; gap: 12px; }
+  .step-n { flex: none; width: 30px; height: 30px; border-radius: 50%; background: var(--ink); color: #fff;
+    display: grid; place-items: center; font-family: 'JetBrains Mono', monospace; font-size: 0.8rem; font-weight: 700; }
+  .step-h b { font-size: 1.14rem; font-weight: 800; letter-spacing: -0.02em; line-height: 1.15; color: var(--ink); text-wrap: balance; }
+  .step-f { font-size: 0.84rem; color: var(--muted); line-height: 1.4; }
+  .m-tag { font-family: 'JetBrains Mono', monospace; font-size: 0.62rem; font-weight: 600; letter-spacing: 0.08em;
+    text-transform: uppercase; color: var(--faint); margin-bottom: 10px; }
+  /* equipos en un renglón + quién gana según el modelo */
+  .m-tms { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+  .m-tm { display: flex; align-items: center; gap: 8px; min-width: 0; font-weight: 700; font-size: 1rem; letter-spacing: -0.01em; }
+  .m-tm img { width: 32px; height: 32px; object-fit: contain; flex: none; }
+  .m-tm b { font-family: 'JetBrains Mono', monospace; font-size: 0.9rem; font-weight: 700; color: var(--ink); font-variant-numeric: tabular-nums; }
+  .m-tm.r b { color: var(--blue-deep); }
+  .m-bar { display: flex; gap: 3px; height: 8px; margin-top: 10px; }
+  .m-bar i { display: block; border-radius: 4px; background: var(--ink); }
+  .m-bar i.h { background: var(--blue); }
+  /* la regla: dónde puso la raya la casa y dónde cae el modelo */
+  .m-sc { display: flex; flex-direction: column; }
+  .m-sc-l { font-family: 'JetBrains Mono', monospace; font-size: 0.72rem; color: var(--ink); border-left: 2px solid var(--ink);
+    padding: 0 0 6px 6px; white-space: nowrap; }
+  .m-sc-l.m { border-left: 0; border-right: 2px solid #15803d; color: #15803d; font-weight: 700; padding: 6px 6px 0 0; text-align: right; }
+  .m-sc-t { display: flex; height: 10px; background: #c9f2d8; border-radius: 5px; overflow: hidden; }
+  .m-sc-t i { display: block; height: 100%; }
+  .m-sc-t i.on { background: #15803d; }
+  /* chips sólidos: se leen de lejos */
+  .chip { flex: none; font-family: 'JetBrains Mono', monospace; font-size: 0.69rem; font-weight: 700; letter-spacing: 0.1em;
+    color: #fff; border-radius: 999px; padding: 5px 11px; white-space: nowrap; }
+  .chip.bet { background: #15803d; } .chip.maybe { background: #facc15; color: #2b2000; } .chip.skip { background: #b91c1c; }
+  .m-stack { display: flex; flex-direction: column; gap: 10px; }
+  .m-pick { background: #ecfdf3; border: 1.5px solid #86efac; border-radius: 18px; padding: 16px; display: flex; flex-direction: column; gap: 9px; }
+  .m-pick-h { display: flex; align-items: center; gap: 9px; flex-wrap: wrap; }
+  .m-k { font-family: 'JetBrains Mono', monospace; font-size: 0.69rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #15803d; }
+  .m-pick strong { display: block; font-size: 1.75rem; line-height: 1.05; font-weight: 800; letter-spacing: -0.02em; color: var(--ink); }
+  .m-why { font-size: 0.84rem; font-weight: 600; color: #166534; }
+  .m-row { display: flex; align-items: center; gap: 11px; border-radius: 14px; padding: 12px 14px; min-height: 52px;
+    font-size: 0.92rem; font-weight: 700; line-height: 1.25; }
+  .m-row.maybe { background: #fffbea; color: #854d0e; }
+  .m-row.skip { background: #fdf1f1; color: #7f1d1d; }
 
-  /* ---- Y EL TIPSTER: franja azul marino, el único quiebre de la página ---- */
-  .tipster { background: var(--ink); color: #fff; border-top: 0; }
-  .tipster .eyebrow { color: #8fb3ff; }
-  .tipster h2 { color: #fff; }
-  .tipster .lede { color: #b9c6e0; }
-  .li { display: grid; grid-template-columns: 34px 1fr; gap: 12px; padding: 14px 0; border-top: 1px solid var(--line); }
-  .li:first-of-type { border-top: 0; }
-  .li b { display: block; font-weight: 700; letter-spacing: -0.01em; }
-  .li span { color: var(--muted); font-size: 0.92rem; display: block; }
-  .li span strong { color: var(--text); font-weight: 700; }
-  .li .n { font-family: 'JetBrains Mono', monospace; font-size: 0.78rem; color: var(--blue); font-weight: 700; padding-top: 3px; }
-  .li .x { width: 22px; height: 22px; border-radius: 50%; background: rgba(242,105,92,0.2); color: #ff8a7a;
-    display: grid; place-items: center; font-weight: 800; font-size: 0.8rem; }
-  .tipster .li { border-top-color: rgba(255,255,255,0.12); }
-  .tipster .li .vs { display: block; margin-top: 4px; color: #8fb3ff; font-weight: 600; font-size: 0.92rem; }
+  /* props de jugador: avatar, pick y la barra con la raya de lo que se necesita */
+  .m-sec-h { display: flex; align-items: center; gap: 9px; font-size: 0.88rem; font-weight: 700; color: #166534; }
+  .m-pg { display: flex; gap: 12px; }
+  .m-av { position: relative; overflow: hidden; flex: none; width: 44px; height: 44px; border-radius: 50%; background: #e7ebf1; color: var(--ink);
+    font-size: 0.88rem; font-weight: 800; display: flex; align-items: center; justify-content: center; }
+  .m-av img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; background: #e7ebf1; }
+  .m-pg-b { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 8px; }
+  .m-pg-l { font-size: 0.82rem; font-weight: 700; color: #475066; }
+  .m-pg-l small { font-family: 'JetBrains Mono', monospace; font-size: 0.62rem; font-weight: 500; letter-spacing: 0.06em; color: var(--muted); margin-left: 4px; }
+  .m-pk-t { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+  .m-pk-n { display: flex; align-items: center; gap: 6px; font-size: 0.94rem; font-weight: 700; letter-spacing: -0.01em; line-height: 1.2; min-width: 0; }
+  .m-pk-n svg { flex: none; color: #15803d; }
+  .m-pk-p { font-family: 'JetBrains Mono', monospace; font-size: 0.94rem; font-weight: 700; color: #15803d; font-variant-numeric: tabular-nums; }
+  .m-pb { display: flex; height: 12px; background: #eef1f6; border-radius: 6px; overflow: hidden; }
+  .m-pb i { display: block; height: 100%; }
+  .m-pb .tk { flex: 0 0 3px; background: var(--ink); }
+  .m-pb .f1 { background: #86efac; } .m-pb .f2 { background: #15803d; }
+  .m-pb-l { font-family: 'JetBrains Mono', monospace; font-size: 0.62rem; color: #475066; border-left: 3px solid var(--ink);
+    padding: 0 0 2px 5px; margin-bottom: -1px; white-space: nowrap; }
 
-  /* ---- CÓMO FUNCIONA ---- */
-  .ligas { display: flex; flex-wrap: wrap; gap: 8px; margin: 6px 0 4px; }
-  .liga { border: 1.5px solid var(--line-2); border-radius: 12px; padding: 7px 12px; font-weight: 700;
-    font-size: 0.82rem; color: var(--text); text-decoration: none; transition: border-color .15s, color .15s; }
-  .liga:hover { border-color: var(--blue); color: var(--blue-deep); }
+  /* ---- 7/10: la cifra, en la caja verde del pick grande ---- */
+  .rec-card { background: #ecfdf3; border: 1.5px solid #86efac; border-radius: 22px; padding: 26px 22px 24px;
+    display: flex; flex-direction: column; gap: 16px; }
+  .rec-n { font-size: clamp(5rem, 25vw, 7rem); font-weight: 800; letter-spacing: -0.055em; line-height: 0.86; color: var(--ink); }
+  .rec-n i { font-style: normal; color: #15803d; }
+  .rec-bar { display: flex; gap: 4px; height: 12px; }
+  .rec-bar i { flex: 1; border-radius: 6px; background: #c9f2d8; }
+  .rec-bar i.on { background: #15803d; }
+  .rec-t { font-size: 1.12rem; font-weight: 700; letter-spacing: -0.015em; line-height: 1.25; color: #166534; }
 
-  /* Los mismos chips de veredicto que la página del modelo. */
-  .li .vline { display: flex; align-items: flex-start; gap: 14px; margin-top: 12px; }
-  .vchip { flex: none; font-style: normal; font-family: 'JetBrains Mono', monospace; font-size: 0.6rem; font-weight: 700;
-    letter-spacing: 0.1em; padding: 5px 11px; border-radius: 6px; white-space: nowrap; margin-top: 2px; }
-  .vchip.bet { background: var(--bet-bg); color: var(--bet); border: 1px solid rgba(22,163,74,0.3); }
-  .vchip.maybe { background: var(--maybe-bg); color: var(--maybe); border: 1px solid rgba(202,138,4,0.45); }
-  .vchip.skip { background: var(--skip-bg); color: var(--skip); border: 1px solid rgba(220,38,38,0.25); }
-
-  /* ---- COMPARA ---- */
-  .cmp { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
-  .cmp th { font-family: 'JetBrains Mono', monospace; font-size: 0.64rem; letter-spacing: 0.16em; text-transform: uppercase;
-    text-align: left; padding: 8px 6px; color: var(--muted); border-bottom: 1px solid var(--line); font-weight: 700; }
-  .cmp th.d { color: var(--blue); }
-  .cmp td { padding: 11px 6px; border-bottom: 1px solid var(--line); vertical-align: top; }
-  .cmp td:first-child { color: var(--muted); width: 32%; }
-  .cmp td.d { font-weight: 600; }
-
-  /* ---- RÉCORD + PRECIOS ---- */
-  .big { font-family: 'JetBrains Mono', monospace; font-size: clamp(3.4rem, 14vw, 4.6rem); font-weight: 700;
-    letter-spacing: -0.04em; line-height: 1; color: var(--blue); margin: 0 0 34px; }
-  .big small { font-size: 1rem; color: var(--muted); font-weight: 500; letter-spacing: 0; display: block;
-    margin-top: 8px; font-family: 'Inter Tight', sans-serif; max-width: 34ch; }
-  .price { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 14px 0; border-top: 1px solid var(--line); }
-  .price:first-of-type { border-top: 0; }
-  .price b { display: block; font-weight: 700; }
-  .price span { color: var(--muted); font-size: 0.84rem; }
-  .price .amt { font-family: 'JetBrains Mono', monospace; font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; font-size: 1.05rem; }
-  .price .amt i { font-style: normal; color: var(--muted); font-weight: 500; font-size: 0.72rem; }
-  .price.hot { background: var(--blue-tint); margin: 0 -12px; padding: 14px 12px; border-radius: 12px; border-top: 0; }
-  .price.hot + .price { border-top: 0; }
-  .precios-note { font-family: 'JetBrains Mono', monospace; font-size: 0.7rem; color: var(--muted); margin-top: 12px; letter-spacing: 0.02em; }
+  /* ---- TIPSTER vs DATTIP: dos columnas, la de Dattip resaltada ---- */
+  .vs { position: relative; display: grid; grid-template-columns: 1fr 1fr; background: var(--g1); border-radius: 22px; margin-top: 22px; }
+  .vs::before { content: ''; position: absolute; top: 0; bottom: 0; right: 0; width: 50%; background: var(--g0);
+    border: 1.5px solid var(--blue); border-radius: 22px; box-shadow: 0 18px 40px -24px rgba(47,123,255,0.55); }
+  .vs > div { position: relative; display: flex; align-items: flex-start; gap: 9px; padding: 13px 14px;
+    font-size: 0.92rem; line-height: 1.3; border-top: 1px solid var(--line); }
+  .vs > .d { margin: 0 1.5px; font-weight: 700; color: var(--text); }
+  .vs > .o { color: var(--muted); }
+  .vs > .vs-h { border-top: 0; padding-top: 18px; font-family: 'JetBrains Mono', monospace; font-size: 0.68rem; font-weight: 700;
+    letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted); }
+  .vs > .vs-h.d { font-family: inherit; font-size: 0.95rem; letter-spacing: -0.01em; text-transform: none; color: var(--ink); align-items: center; gap: 0; }
+  .vs .tip { color: var(--blue); }
+  .vs > div:nth-last-child(-n+2) { padding-bottom: 18px; }
+  .vs .ic { flex: none; width: 20px; height: 20px; border-radius: 50%; display: grid; place-items: center;
+    font-size: 0.72rem; font-weight: 800; line-height: 1; margin-top: 1px; }
+  .vs .o .ic { background: #fde8e8; color: #b91c1c; }
+  .vs .d .ic { background: #dcfce7; color: #15803d; }
 
   /* ---- RESEÑAS: capturas de Instagram en carril horizontal ---- */
   .reviews { margin: 0 0 40px; }
@@ -390,7 +389,14 @@ src="https://www.facebook.com/tr?id=1031713479672830&ev=PageView&noscript=1"
        el ancho original en el scroll y la página se desliza a los lados. */
     .reviews { --rvw: min(1060px, 100vw - 40px); width: var(--rvw); margin-left: calc(50% - var(--rvw) / 2); }
     .rv-track img { width: 240px; }
-    .wow { padding: 34px 0; gap: 40px; }
+    /* Cómo funciona: cuadrícula de 2 x 2. */
+    .how .wrap { max-width: 920px; }
+    .steps { grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 32px; }
+    .step { padding: 24px; }
+    .rec-card { padding: 34px 32px 30px; }
+    .rec-t { font-size: 1.3rem; }
+    .step-h b { font-size: 1.25rem; }
+    .vs > div { padding: 15px 20px; font-size: 1rem; }
     .sticky-cta { padding: 0 16px 22px; background: none; pointer-events: none; }
     .sticky-cta .cta { max-width: 380px; padding: 14px 18px; pointer-events: auto;
       box-shadow: 0 16px 40px -12px rgba(11,30,63,0.45); }
@@ -467,140 +473,113 @@ src="https://www.facebook.com/tr?id=1031713479672830&ev=PageView&noscript=1"
   </div>
 </section>
 
-<!-- ============ LO QUE VES ADENTRO ============ -->
-<section id="adentro">
+<!-- ============ CÓMO FUNCIONA: la tarjeta del modelo en tres pasos ============
+     Un solo ejemplo, con las mismas piezas de la página del modelo. Los
+     números son de muestra: no se actualizan solos. -->
+<section class="how" id="como">
   <div class="wrap">
-    <span class="eyebrow reveal">What the model gives you</span>
-    <h2 class="reveal">Everyone watches the game. You see what’s coming.</h2>
+    <h2 class="reveal">How it works</h2>
 
-    <div class="wow reveal">
-      <div class="wow-txt">
-        <b>The exact yards.</b>
-        <span>How many the quarterback throws for, how many the running back runs for. When your book posts the line, you already know which side it lands on.</span>
-      </div>
-      <div class="wow-card">
-        <div class="wc-meta">NFL · QB props</div>
-        <div class="wc-row"><span>Passing yards · Mahomes</span><b>Line 267.5</b></div>
-        <div class="wc-row hi"><span>The model expects</span><b>294</b></div>
-        <div class="wc-bar"><i style="width:58%"></i><em style="left:58%">267.5</em><u style="left:74%"></u></div>
-        <div class="wc-pick"><span class="pk-chip">PICK</span>Over 267.5 yards</div>
-      </div>
-    </div>
-
-    <div class="wow reveal">
-      <div class="wow-txt">
-        <b>The score before kickoff.</b>
-        <span>2–1, 1–0, 0–0. The model plays the match 10,000 times and tells you which scores come up most. You pick yours with the number in hand.</span>
-      </div>
-      <div class="wow-card">
-        <div class="wc-meta">Premier League · Most likely scores</div>
-        <div class="wc-scores">
-          <div class="on"><b>2–1</b><span>13%</span></div>
-          <div><b>1–1</b><span>12%</span></div>
-          <div><b>1–0</b><span>11%</span></div>
-          <div><b>2–0</b><span>9%</span></div>
+    <div class="steps">
+      <div class="step reveal">
+        <div class="step-h"><span class="step-n">1</span><b>The computer plays the game 10,000 times.</b></div>
+        <div>
+          <div class="m-tag">Example · NFL</div>
+          <div class="m-tms">
+            <span class="m-tm"><img src="https://a.espncdn.com/i/teamlogos/nfl/500/buf.png" alt="" width="32" height="32" loading="lazy" onerror="this.remove()">Bills <b>58%</b></span>
+            <span class="m-tm r"><b>42%</b> Chiefs<img src="https://a.espncdn.com/i/teamlogos/nfl/500/kc.png" alt="" width="32" height="32" loading="lazy" onerror="this.remove()"></span>
+          </div>
+          <div class="m-bar" role="img" aria-label="The model gives the Bills 58% and the Chiefs 42%"><i style="flex:58"></i><i class="h" style="flex:42"></i></div>
         </div>
-        <div class="wc-row"><span>Both teams to score</span><b>57%</b></div>
-        <div class="wc-row"><span>Over 2.5 goals</span><b>54%</b></div>
+        <p class="step-f">Before kickoff it already knows what happens most often.</p>
       </div>
-    </div>
 
-    <div class="wow reveal">
-      <div class="wow-txt">
-        <b>The markets your book hides.</b>
-        <span>Corners, spreads, first half, alt totals. Where nobody looks is where books overpay the most. That’s where the model shines.</span>
-      </div>
-      <div class="wow-card">
-        <div class="wc-meta">Premier League · Side markets</div>
-        <div class="wc-row"><span>Corners · over 9.5</span><b><em class="vchip bet">PICK</em></b></div>
-        <div class="wc-row"><span>Double chance · 1X</span><b><em class="vchip maybe">MAYBE</em></b></div>
-        <div class="wc-row"><span>Spread −1.5</span><b><em class="vchip skip">SKIP</em></b></div>
-        <div class="wc-row"><span>First half · under 1.5</span><b><em class="vchip bet">PICK</em></b></div>
-      </div>
-    </div>
-
-    <div class="wow reveal">
-      <div class="wow-txt">
-        <b>10,000 futures in your pocket.</b>
-        <span>Every game gets played ten thousand times on the computer. You see how they land. It’s like having the replay before the game.</span>
-      </div>
-      <div class="wow-card">
-        <div class="wc-meta">NFL · How the points land across 10,000 futures</div>
-        <div class="wc-hist"><i style="height:12%"></i><i style="height:26%"></i><i style="height:48%"></i><i style="height:72%"></i><i style="height:100%"></i><i style="height:88%"></i><i style="height:66%"></i><i class="h" style="height:50%"></i><i class="h" style="height:34%"></i><i class="h" style="height:22%"></i><i class="h" style="height:12%"></i><i class="h" style="height:6%"></i></div>
-        <div class="wc-row"><span>Book line 44.5 · the model</span><b>Over · 56%</b></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ============ CÓMO FUNCIONA ============ -->
-<section id="como">
-  <div class="wrap">
-    <span class="eyebrow reveal">How it works</span>
-    <div class="reveal">
-      <div class="li"><span class="n">01</span><div><b>Pick your league</b><span>Every league has its own model.</span>
-        <div class="ligas">
-          <a class="liga" href="/en/producto.html?m=nfl">NFL</a>
-          <a class="liga" href="/en/producto.html?m=nba">NBA</a>
-          <a class="liga" href="/en/producto.html?m=nhl">NHL</a>
-          <a class="liga" href="/en/producto.html?m=mls">MLS</a>
-          <a class="liga" href="/en/producto.html?m=ucl">Champions</a>
-          <a class="liga" href="/en/producto.html?m=epl">Premier</a>
-          <a class="liga" href="/en/producto.html?m=mx">Liga MX</a>
-          <a class="liga" href="/en/producto.html?m=laliga">LaLiga</a>
-          <a class="liga" href="/en/producto.html?m=bundesliga">Bundesliga</a>
-          <a class="liga" href="/en/producto.html?m=seriea">Serie A</a>
-          <a class="liga" href="/en/producto.html?m=ligue1">Ligue 1</a>
-          <a class="liga" href="/en/producto.html?m=uel">Europa League</a>
-          <a class="liga" href="/en/producto.html?m=uecl">Conference</a>
+      <div class="step reveal">
+        <div class="step-h"><span class="step-n">2</span><b>It compares that with what your book pays.</b></div>
+        <div class="m-sc" role="img" aria-label="Your book set the line at 46.5. The model expects 53.1.">
+          <div class="m-sc-l" style="margin-left:37.5%">Your book 46.5</div>
+          <div class="m-sc-t"><i style="flex:37.5"></i><i class="on" style="flex:25"></i><i style="flex:37.5"></i></div>
+          <div class="m-sc-l m" style="width:62.5%">Model 53.1</div>
         </div>
-      </div></div>
-      <div class="li"><span class="n">02</span><div><b>The computer plays every game 10,000 times</b><span>Using each team’s form, injuries and schedule. Not what somebody said on social.</span></div></div>
-      <div class="li"><span class="n">03</span><div><b>It tells you:</b>
-        <span class="vline"><em class="vchip bet">PICK</em>Your book pays more than it should. Take it.</span>
-        <span class="vline"><em class="vchip maybe">MAYBE</em>The odds match what it pays. Your call.</span>
-        <span class="vline"><em class="vchip skip">SKIP</em>Your book pays less than it should. Pass.</span>
-      </div></div>
+        <p class="step-f">Your book set the line at 46.5 points. The model expects 53.</p>
+      </div>
+
+      <div class="step s3 reveal">
+        <div class="step-h"><span class="step-n">3</span><b>It tells you what to do, with a color.</b></div>
+        <div class="m-stack">
+          <div class="m-pick">
+            <div class="m-pick-h"><span class="chip bet">PICK</span><span class="m-k">Best of the game</span></div>
+            <strong>Over 46.5 points</strong>
+            <span class="m-why">Hits 67 times out of 100. Your book pays more than it should.</span>
+          </div>
+          <div class="m-row maybe"><span class="chip maybe">MAYBE</span>It’s even. Your call.</div>
+          <div class="m-row skip"><span class="chip skip">SKIP</span>Not worth it. Pass.</div>
+        </div>
+      </div>
+
+      <div class="step reveal">
+        <div class="step-h"><span class="step-n">4</span><b>It also gives you every player’s props.</b></div>
+        <div class="m-stack" style="gap:14px">
+          <div class="m-sec-h"><span class="chip bet">PICK</span>Worth it</div>
+          <div class="m-pg">
+            <span class="m-av" aria-hidden="true">PM<img src="https://a.espncdn.com/i/headshots/nfl/players/full/3139477.png" alt="" loading="lazy" onerror="this.remove()"></span>
+            <div class="m-pg-b">
+              <span class="m-pg-l">Patrick Mahomes <small>QB · KC</small></span>
+              <div class="m-pk-t"><span class="m-pk-n"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"></path></svg>Over 267.5 passing yards</span><span class="m-pk-p">63%</span></div>
+              <div>
+                <div class="m-pb-l" style="margin-left:calc(52% - 3px)">what you need</div>
+                <div class="m-pb" role="img" aria-label="Hits 63 times out of 100. You need 52."><i class="f1" style="flex:52"></i><i class="tk"></i><i class="f2" style="flex:11"></i><i style="flex:37"></i></div>
+              </div>
+            </div>
+          </div>
+          <div class="m-pg">
+            <span class="m-av" aria-hidden="true">TK<img src="https://a.espncdn.com/i/headshots/nfl/players/full/15847.png" alt="" loading="lazy" onerror="this.remove()"></span>
+            <div class="m-pg-b">
+              <span class="m-pg-l">Travis Kelce <small>TE · KC</small></span>
+              <div class="m-pk-t"><span class="m-pk-n"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"></path></svg>Over 5.5 receptions</span><span class="m-pk-p">60%</span></div>
+              <div class="m-pb" role="img" aria-label="Hits 60 times out of 100. You need 53."><i class="f1" style="flex:53"></i><i class="tk"></i><i class="f2" style="flex:7"></i><i style="flex:40"></i></div>
+            </div>
+          </div>
+        </div>
+      </div>
     </div>
   </div>
 </section>
 
-<!-- ============ Y EL TIPSTER ============ -->
-<section class="tipster" id="tipster">
+<!-- ============ 7/10 ============ -->
+<section id="cobran">
   <div class="wrap">
-    <h2 class="reveal">Cappers are the past. Data is now.</h2>
-    <p class="lede reveal">A capper is a person with an opinion. This is stats and hard data.</p>
-    <div class="reveal">
-      <div class="li"><span class="x">×</span><div><b>Has opinions</b><span class="vs">Dattip counts.</span></div></div>
-      <div class="li"><span class="x">×</span><div><b>Tells you who</b><span class="vs">Dattip tells you what it’s worth.</span></div></div>
-      <div class="li"><span class="x">×</span><div><b>Charges for the VIP group</b><span class="vs">Dattip costs less than dinner out.</span></div></div>
-      <div class="li"><span class="x">×</span><div><b>Never tells you no</b><span class="vs">Dattip says SKIP when it’s not worth it.</span></div></div>
+    <div class="rec-card reveal">
+      <div class="rec-n"><i>7</i>/10</div>
+      <div class="rec-bar" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i></div>
+      <p class="rec-t">of the model’s picks cash.</p>
     </div>
   </div>
 </section>
 
-<!-- ============ COMPARA ============ -->
-<section id="compara">
+<!-- ============ TIPSTER vs DATTIP ============ -->
+<section id="tipster">
   <div class="wrap">
-    <span class="eyebrow reveal">Compare</span>
-    <h2 class="reveal">Two ways to decide.</h2>
-    <table class="cmp reveal">
-      <thead><tr><th></th><th>Capper</th><th class="d">Dattip</th></tr></thead>
-      <tbody>
-        <tr><td>Decides with</td><td>What he thinks</td><td class="d">10,000 games played</td></tr>
-        <tr><td>Tells you why</td><td>No</td><td class="d">Yes, with the number</td></tr>
-        <tr><td>Games</td><td>The ones that suit him</td><td class="d">All of them, every week</td></tr>
-        <tr><td>Tells you when NOT to</td><td>Never</td><td class="d">SKIP on every game</td></tr>
-        <tr><td>Price</td><td>VIP group, $99+/mo</td><td class="d" id="cmpPrecio">From $19.99</td></tr>
-      </tbody>
-    </table>
+    <h2 class="reveal">Cappers are the past.</h2>
+    <p class="lede reveal" style="margin-bottom:0">A capper is a person with an opinion. This is hard data.</p>
+    <div class="vs reveal">
+      <div class="vs-h o">Capper</div>
+      <div class="vs-h d">DAT<i class="dt-dot"></i><span class="tip">TIP</span></div>
+      <div class="o"><span class="ic" aria-hidden="true">×</span>What he thinks</div>
+      <div class="d"><span class="ic" aria-hidden="true">✓</span>10,000 games played</div>
+      <div class="o"><span class="ic" aria-hidden="true">×</span>The games that suit him</div>
+      <div class="d"><span class="ic" aria-hidden="true">✓</span>All of them, every week</div>
+      <div class="o"><span class="ic" aria-hidden="true">×</span>Never tells you no</div>
+      <div class="d"><span class="ic" aria-hidden="true">✓</span>Tells you SKIP</div>
+      <div class="o"><span class="ic" aria-hidden="true">×</span>VIP group, $99+/mo</div>
+      <div class="d"><span class="ic" aria-hidden="true">✓</span><span id="cmpPrecio">From $19.99</span></div>
+    </div>
   </div>
 </section>
 
-<!-- ============ RÉCORD + PRECIOS ============ -->
-<section id="precios">
+<!-- ============ RESEÑAS ============ -->
+<section class="proof" id="prueba">
   <div class="wrap">
-    <p class="big reveal">7/10<small>of the model’s picks cash.</small></p>
     <!-- Reseñas reales: capturas de las historias destacadas de Instagram.
          Van en /img/reviews/1.jpg, 2.jpg, … (formato vertical 9:16). Una
          imagen que no exista se esconde sola. -->
