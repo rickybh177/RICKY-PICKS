@@ -232,6 +232,37 @@ src="https://www.facebook.com/tr?id=1031713479672830&ev=PageView&noscript=1"
   .vs .o .ic { background: #fde8e8; color: #b91c1c; }
   .vs .d .ic { background: #dcfce7; color: #15803d; }
 
+  /* ---- PLANES: las mismas tarjetas de producto.html (nombre, precio,
+     barra de un tramo por modelo y a cuánto sale cada uno). Aquí cada
+     tarjeta es un enlace a la página de planes con ese plan ya elegido. ---- */
+  .planes { background: var(--g1); }
+  .planes .lede { margin-bottom: 0; }
+  .pls { display: grid; gap: 10px; margin-top: 22px; }
+  .pl { display: block; text-decoration: none; color: inherit; background: var(--g0); border: 1px solid var(--line-2);
+    border-radius: 20px; padding: 17px 18px; transition: border-color .15s ease, box-shadow .15s ease, transform .15s ease; }
+  .pl:hover { border-color: var(--blue-deep); box-shadow: 0 14px 34px -22px rgba(29,78,216,0.55); transform: translateY(-1px); }
+  .pl.hot { border-color: var(--blue-deep); box-shadow: 0 0 0 1px var(--blue-deep); }
+  .pl-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+  .pl-name { font-weight: 800; font-size: 1.16rem; letter-spacing: -0.025em; color: var(--ink); line-height: 1.15; }
+  .pl-name small { display: block; font-weight: 500; font-size: 0.82rem; letter-spacing: 0; color: var(--muted); margin-top: 3px; }
+  .pl-price { text-align: right; font-weight: 800; font-size: 1.55rem; letter-spacing: -0.03em; color: var(--ink);
+    line-height: 1.05; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .pl-price small { display: block; font-weight: 500; font-size: 0.76rem; color: var(--muted); letter-spacing: 0; margin-top: 4px; }
+  .pl-bar { display: flex; align-items: center; gap: 10px; margin-top: 15px; }
+  .pl-bar .segs { flex: 1; display: flex; gap: 3px; min-width: 0; }
+  .pl-bar .segs i { flex: 1; height: 8px; border-radius: 4px; background: #e3e8f0; }
+  .pl-bar .segs i.on { background: var(--ink); }
+  .pl.hot .pl-bar .segs i.on { background: var(--blue-deep); }
+  .pl-bar b { font-family: 'JetBrains Mono', monospace; font-size: 0.66rem; font-weight: 700; letter-spacing: 0.04em;
+    color: var(--muted); white-space: nowrap; }
+  .pl-facts { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 12px; }
+  .pl-facts i { font-style: normal; font-size: 0.78rem; font-weight: 600; color: #3d4759; background: var(--g2);
+    border-radius: 980px; padding: 5px 11px; white-space: nowrap; }
+  .pl-facts i.ok { background: #dcfce7; color: #166534; }
+  .pl-flag { font-family: 'JetBrains Mono', monospace; font-size: 0.6rem; font-weight: 700; letter-spacing: 0.1em;
+    text-transform: uppercase; background: var(--blue-deep); color: #fff; border-radius: 980px; padding: 6px 11px; white-space: nowrap; }
+  .pl-go { margin-left: auto; font-size: 0.86rem; font-weight: 700; color: var(--blue-deep); white-space: nowrap; }
+
   /* ---- RESEÑAS: capturas de Instagram en carril horizontal ---- */
   .reviews { margin: 0 0 40px; }
   .rv-title { color: var(--blue); }
@@ -397,6 +428,10 @@ src="https://www.facebook.com/tr?id=1031713479672830&ev=PageView&noscript=1"
     .rec-t { font-size: 1.3rem; }
     .step-h b { font-size: 1.25rem; }
     .vs > div { padding: 15px 20px; font-size: 1rem; }
+    /* Planes: cuadrícula de 2 x 2, igual que "Cómo funciona". */
+    .planes .wrap { max-width: 920px; }
+    .pls { grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 30px; }
+    .pl { padding: 22px 24px; }
     .sticky-cta { padding: 0 16px 22px; background: none; pointer-events: none; }
     .sticky-cta .cta { max-width: 380px; padding: 14px 18px; pointer-events: auto;
       box-shadow: 0 16px 40px -12px rgba(11,30,63,0.45); }
@@ -574,6 +609,17 @@ src="https://www.facebook.com/tr?id=1031713479672830&ev=PageView&noscript=1"
       <div class="o"><span class="ic" aria-hidden="true">×</span>Grupo VIP, $1,500+</div>
       <div class="d"><span class="ic" aria-hidden="true">✓</span><span id="cmpPrecio">Desde $349</span></div>
     </div>
+  </div>
+</section>
+
+<!-- ============ PLANES ============
+     Las tarjetas las pinta el JS con /api/plans-public (precios nunca a
+     mano). Sin catálogo la sección no se muestra. -->
+<section class="planes" id="planes" hidden>
+  <div class="wrap">
+    <h2 class="reveal">Elige tu plan</h2>
+    <p class="lede reveal">Sin contrato. Cancelas cuando quieras.</p>
+    <div class="pls reveal" id="pls"></div>
   </div>
 </section>
 
@@ -931,6 +977,65 @@ let ligaActual = 'nfl';
       /* Sin catálogo no se inventa ningún número. */
       document.getElementById('cmpPrecio').textContent = 'Menos que un grupo VIP';
     });
+})();
+
+/* ============================================================
+   PLANES — las cuatro tarjetas de arriba de las reseñas. Mismos planes
+   y mismos números que producto.html, del catálogo público. Cada una
+   abre la página de planes de la liga que se está viendo en el hero,
+   con ese plan ya elegido (?plan=). Sin catálogo la sección se queda
+   escondida: no se inventa ningún precio.
+   ============================================================ */
+(function () {
+  const sec = document.getElementById('planes'), box = document.getElementById('pls');
+  if (!sec || !box) return;
+  const fmt = n => '$' + Number(n).toLocaleString('en-US');
+  const N = LIGAS.length;   // un tramo de la barra por modelo a la venta
+  function tarjeta(o) {
+    const segs = Array.from({ length: N }, (_, k) => '<i' + (k < o.n ? ' class="on"' : '') + '></i>').join('');
+    return '<a class="pl' + (o.flag ? ' hot' : '') + '" href="' + '/producto.html?m=' + 'nfl&plan=' + o.plan + '" data-plan="' + o.plan + '">' +
+      '<div class="pl-top"><span class="pl-name">' + o.nombre + '<small>' + o.sub + '</small></span>' +
+        '<span class="pl-price">' + fmt(o.precio) + '<small>al mes</small></span></div>' +
+      '<div class="pl-bar" aria-hidden="true"><span class="segs">' + segs + '</span><b>' + o.n + ' de ' + N + '</b></div>' +
+      '<div class="pl-facts">' + (o.flag ? '<span class="pl-flag">' + o.flag + '</span>' : '') +
+        o.facts.map(f => '<i' + (f.ok ? ' class="ok"' : '') + '>' + f.t + '</i>').join('') +
+        '<span class="pl-go">Elegir →</span></div>' +
+    '</a>';
+  }
+  fetch('/api/plans-public', { cache: 'no-store' })
+    .then(r => r.ok ? r.json() : null)
+    .then(d => {
+      const plans = d && d.plans;
+      if (!plans) return;
+      const lista = Array.isArray(plans) ? plans : Object.values(plans);
+      const por = id => lista.find(p => p && p.id === id && p.price != null) || null;
+      const unos = lista.filter(p => p && p.recurring && p.price != null && /_mensual$/.test(p.id) && !p.choose && !/^(tres|cinco|todo)_/.test(p.id));
+      const filas = [];
+      if (unos.length) {
+        const precio = Math.min.apply(null, unos.map(p => p.price)), n = 1;
+        filas.push({ plan: 'uno', n, nombre: 'Un modelo', sub: 'La liga que tú quieras', precio, facts: [{ t: '$' + Math.round(precio / n).toLocaleString('en-US') + ' por modelo' }] });
+      }
+      [['tres_mensual', 3, true], ['cinco_mensual', 5, false]].forEach(([id, k, hot]) => {
+        const p = por(id); if (!p) return;
+        const n = p.choose || k, precio = p.price;
+        filas.push({ plan: id, n, nombre: n + ' modelos', sub: 'Tú eliges cuáles', precio, flag: hot ? 'Más elegido' : null, facts: [{ t: '$' + Math.round(precio / n).toLocaleString('en-US') + ' por modelo' }] });
+      });
+      const p = por('todo_mensual');
+      if (p) {
+        const n = N, precio = p.price, ahorro = p.anchor ? p.anchor - precio : 0;
+        filas.push({ plan: p.id, n, nombre: 'Todos los modelos', sub: 'Los ' + n + ', sin elegir', precio,
+          facts: [{ t: '$' + Math.round(precio / n).toLocaleString('en-US') + ' por modelo' }].concat(ahorro > 0 ? [{ t: 'Ahorras ' + fmt(ahorro) + ' al mes', ok: true }] : []) });
+      }
+      if (!filas.length) return;
+      box.innerHTML = filas.map(tarjeta).join('');
+      /* La liga se decide al tocar: la que esté viendo en el hero. */
+      box.querySelectorAll('.pl').forEach(a => {
+        const fija = () => { a.href = '/producto.html?m=' + encodeURIComponent(ligaActual || 'nfl') + '&plan=' + a.dataset.plan; };
+        ['pointerdown', 'focus', 'click'].forEach(ev => a.addEventListener(ev, fija));
+      });
+      sec.hidden = false;
+    })
+    .catch(() => { /* sin catálogo, sin sección */ });
 })();
 
 /* ============================================================

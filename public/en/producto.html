@@ -787,6 +787,13 @@ function pintaOpciones(p) {
     b.addEventListener('click', () => elegir(b.dataset.plan));
     b.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); elegir(b.dataset.plan); } });
   });
+  /* ?plan= (lo manda el landing): abre con ese plan ya elegido. "uno" es
+     el mensual de esta liga. Solo cuenta la primera vez. */
+  if (!elegido) {
+    const pedido = new URLSearchParams(location.search).get('plan');
+    const id = pedido === 'uno' ? men.id : pedido;
+    if (id && [men, tres, cinco, todo].some(x => x && x.id === id)) elegido = id;
+  }
   elegir(elegido && p[elegido] ? elegido : (tres ? tres.id : men.id)); // "tres" viene preseleccionado
 }
 
