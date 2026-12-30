@@ -1100,6 +1100,15 @@ let ligaActual = 'nfl';
       const ahorro = antes > precio ? Math.round((antes - precio) * 100) / 100 : 0;
       filas.push({ plan: paq.id, n: 2, nombre: 'NFL + NBA', sub: 'Las dos ligas', precio, antes: ahorro ? antes : null, periodo: 'hoy', flag: 'Paquete',
         facts: [{ t: 'Luego ' + fmt(luego) + ' al mes' }].concat(ahorro ? [{ t: 'Ahorras ' + fmt(ahorro), ok: true }] : []) });
+      /* Tercera tarjeta (29-dic-2026, lo pidió el dueño): que se vea que
+         hay más deportes. Lleva a la página de planes de la primera de
+         las otras ligas, donde están los cuatro planes de siempre. */
+      const otras = LIGAS.filter(l => l.m !== 'nfl' && l.m !== 'nba');
+      if (otras.length && precioUno != null) {
+        filas.push({ plan: 'uno', liga: otras[0].m, n: 1, nombre: 'Más deportes',
+          sub: otras.slice(0, 4).map(l => l.nombre).join(', ') + (otras.length > 4 ? ' y más' : ''),
+          precio: precioUno, facts: [{ t: otras.length + ' ligas más' }] });
+      }
     } else {
       if (precioUno != null) {
         const precio = precioUno, n = 1;
@@ -1117,7 +1126,8 @@ let ligaActual = 'nfl';
           facts: [{ t: '$' + Math.round(precio / n).toLocaleString('en-US') + ' por modelo' }].concat(ahorro > 0 ? [{ t: 'Ahorras ' + fmt(ahorro) + ' al mes', ok: true }] : []) });
       }
     }
-    filas.forEach(f => { f.liga = liga; });
+    filas.forEach(f => { f.liga = f.liga || liga; });
+    box.style.setProperty('--pl-cols', filas.length === 3 ? 3 : 2);
     if (filas.length) box.innerHTML = filas.map(tarjeta).join('');
     return precioUno;
   }
