@@ -625,7 +625,7 @@ function distChart(m, g) {
 Tarjeta.setup({
   sport: 'nba', unit: 'slate', plan: 'nba_mensual', unlockHref: '/en/checkout.html?plan=nba_mensual',
   games: $('games'), meta: metaRow, full: moreDetails, auth: authHeader,
-  /* picks de jugador: bajo demanda (cuestan momios), al tocar "Ver todos los picks" */
+  /* picks de jugador: bajo demanda (cuestan momios), al tocar "Ver props de jugador" */
   props: g => {
     if (!g.env || g.state === 'post') return null;
     const q = new URLSearchParams({ game: g.id, lang: 'en' });

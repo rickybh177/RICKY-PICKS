@@ -66,7 +66,7 @@
     also: 'Also worth it', worth: 'Worth it', maybeH: 'Priced about right. Your call',
     skipN: n => n + ' not worth it', noLineN: n => n + ' with no line yet',
     noLine: 'No line posted yet.', modelOnly: 'Model line only: compare it with your book.', expects: 'Model projects',
-    all: 'See all picks', allNoProps: 'See the full analysis', less: 'See less', players: 'Player picks',
+    all: 'See all picks', allProps: 'See player props', allNoProps: 'See the full analysis', less: 'See less', players: 'Player picks',
     loadingP: 'Loading player picks…', noConn: 'No connection.', propsErr: 'Couldn\'t run the player picks.',
     propsLock: 'This game\'s player picks come with your plan.', noPlayers: 'No players with enough history.',
     td: 'Scores a touchdown', yn: (l, no) => l + (no ? ': no' : ''), q: 'Questionable', newTeam: 'New team',
@@ -112,7 +112,7 @@
     also: 'También valen la pena', worth: 'Valen la pena', maybeH: 'Está parejo. Tú decides',
     skipN: n => n + (n === 1 ? ' que no vale la pena' : ' que no valen la pena'), noLineN: n => n + ' sin línea todavía',
     noLine: 'Las casas aún no ponen línea.', modelOnly: 'Solo la línea del modelo: compárala con tu casa.', expects: 'El modelo espera',
-    all: 'Ver todos los picks', allNoProps: 'Ver todo el análisis', less: 'Ver menos', players: 'Picks de jugadores',
+    all: 'Ver todos los picks', allProps: 'Ver props de jugador', allNoProps: 'Ver todo el análisis', less: 'Ver menos', players: 'Picks de jugadores',
     loadingP: 'Cargando picks de jugadores…', noConn: 'Sin conexión.', propsErr: 'No se pudieron calcular los picks de jugadores.',
     propsLock: 'Los picks de jugadores de este partido están en tu plan.', noPlayers: 'Sin jugadores con historial suficiente.',
     td: 'Anota touchdown', yn: (l, no) => l + (no ? ': no' : ''), q: 'Questionable', newTeam: 'Nuevo equipo',
@@ -670,6 +670,11 @@
     return '<a href="' + esc(CFG.unlockHref || '#') + '">' + T.unlock[CFG.unit] + '<span data-precio="largo"></span></a>';
   }
 
+  /* El botón que abre la tarjeta dice lo que trae (30-dic-2026): con
+     picks de jugador, "Ver props de jugador", igual que en NFL; con
+     mercados secundarios, "Ver todos los picks"; si no, el análisis. */
+  function openLabel(k) { return k === 'j' ? T.allProps : k ? T.all : T.allNoProps; }
+
   function card(g, i, opts) {
     opts = opts || {};
     const id = String(g.id);
@@ -686,7 +691,7 @@
       (opts.isFree && opts.flag !== false ? '<span class="freeflag">' + T.freeFlag(CFG.unit, g.state === 'post', !!opts.pre) + '</span>' : '') +
       (CFG.meta ? CFG.meta(g) : '') + teamsHTML(g) +
       '<div class="pk-zone">' + zone + '</div>' + playedNote +
-      (zone ? '<button type="button" class="allbtn" data-game="' + esc(id) + '" data-props="' + (more ? '1' : '') + '" aria-expanded="false">' + (more ? T.all : T.allNoProps) + '</button>' +
+      (zone ? '<button type="button" class="allbtn" data-game="' + esc(id) + '" data-props="' + (propsUrl ? 'j' : more ? '1' : '') + '" aria-expanded="false">' + openLabel(propsUrl ? 'j' : more ? '1' : '') + '</button>' +
         '<div class="full" hidden>' + extra + '<div class="pl-zone" data-jug></div>' + full +
         '<button type="button" class="lessbtn" data-game="' + esc(id) + '">' + T.less + '</button></div>' : full) +
     '</div>';
@@ -755,7 +760,7 @@
     st.open = !st.open;
     const full = el.querySelector('.full'), btn = el.querySelector('.allbtn');
     if (full) full.hidden = !st.open;
-    if (btn) { btn.textContent = st.open ? T.less : (btn.dataset.props ? T.all : T.allNoProps); btn.setAttribute('aria-expanded', String(st.open)); }
+    if (btn) { btn.textContent = st.open ? T.less : openLabel(btn.dataset.props); btn.setAttribute('aria-expanded', String(st.open)); }
     const url = st.open && !st.props && !st.loading && !st.noProps && CFG.props ? CFG.props(st.g) : null;
     if (url) {
       st.loading = true; st.err = null; redrawPlayers(id);
