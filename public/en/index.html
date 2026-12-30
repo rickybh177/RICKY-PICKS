@@ -233,17 +233,12 @@ src="https://www.facebook.com/tr?id=1031713479672830&ev=PageView&noscript=1"
   .vs .d .ic { background: #dcfce7; color: #15803d; }
 
   /* ---- MES GRATIS: la cuenta de un parlay contra el precio del mes,
-     en la caja verde del pick grande y con la barra de la raya. Los
-     botones cambian cuántos picks lleva el parlay. ---- */
+     en la caja verde del pick grande y con la barra de la raya. ---- */
   .paga h2 { font-size: clamp(3.5rem, 18vw, 5rem); letter-spacing: -0.055em; line-height: 0.9; margin-bottom: 14px; }
   .paga h2 i { font-style: normal; color: #15803d; }
   .paga .lede { margin-bottom: 0; }
-  .pay-card { background: #ecfdf3; border: 1.5px solid #86efac; border-radius: 22px; padding: 18px 22px 24px;
+  .pay-card { background: #ecfdf3; border: 1.5px solid #86efac; border-radius: 22px; padding: 12px 22px 24px;
     display: flex; flex-direction: column; margin-top: 22px; }
-  .pay-seg { display: flex; gap: 4px; background: #d3f3de; border-radius: 14px; padding: 4px; }
-  .pay-seg button { flex: 1; border: 0; background: none; font: inherit; font-size: 0.92rem; font-weight: 700; color: #166534;
-    padding: 10px 0; border-radius: 11px; cursor: pointer; -webkit-tap-highlight-color: transparent; }
-  .pay-seg button.on { background: #fff; color: var(--ink); box-shadow: 0 1px 3px rgba(22,101,52,0.2); }
   .pay-row { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 14px 0;
     border-bottom: 1px solid #bbf7d0; font-size: 1rem; font-weight: 600; color: #166534; }
   .pay-row b { font-size: 1.6rem; font-weight: 800; letter-spacing: -0.03em; line-height: 1; color: var(--ink);
@@ -251,16 +246,9 @@ src="https://www.facebook.com/tr?id=1031713479672830&ev=PageView&noscript=1"
   .pay-row b.g { color: #15803d; }
   .pay-bar { margin: 22px 0 16px; }
   .pay-bar .m-pb { background: #c9f2d8; }
-  .pay-bar .m-pb i.f2 { flex: none; transition: width .25s ease; }
+  .pay-bar .m-pb i.f2 { flex: none; }
   .pay-bar .m-pb i.f1 { flex: 1; }
   .pay-nota { font-size: 0.8rem; color: #3f7a56; margin-top: 8px; }
-  /* cuando el parlay no alcanza a pagar el mes: amarillo y la raya al final */
-  .pay-card.corto .pay-row b.g { color: #a16207; }
-  .pay-card.corto .rec-t { color: #854d0e; }
-  .pay-card.corto .m-pb i.f2 { background: #eab308; }
-  .pay-card.corto .m-pb i.f1 { background: transparent; order: 2; }
-  .pay-card.corto .m-pb .tk { order: 3; }
-  .pay-card.corto .m-pb-l { width: max-content; margin-left: auto; border-left: 0; border-right: 3px solid var(--ink); padding: 0 5px 2px 0; }
 
   /* ---- PLANES: las mismas tarjetas de producto.html (nombre, precio,
      barra de un tramo por modelo y a cuánto sale cada uno). Aquí cada
@@ -652,11 +640,6 @@ src="https://www.facebook.com/tr?id=1031713479672830&ev=PageView&noscript=1"
     <h2 class="reveal"><i>Free</i> month</h2>
     <p class="lede reveal">Hit one <span id="payBetL">$10</span> parlay and your month is free.</p>
     <div class="pay-card reveal">
-      <div class="pay-seg" role="group" aria-label="How many picks in the parlay">
-        <button type="button" data-n="2" aria-pressed="false">2 picks</button>
-        <button type="button" data-n="3" aria-pressed="true" class="on">3 picks</button>
-        <button type="button" data-n="4" aria-pressed="false">4 picks</button>
-      </div>
       <div class="pay-row"><span id="payRow"></span><b id="payBet"></b></div>
       <div class="pay-row"><span>You win</span><b class="g" id="payWin"></b></div>
       <div class="pay-row"><span>The month costs</span><b id="payMes"></b></div>
@@ -664,7 +647,7 @@ src="https://www.facebook.com/tr?id=1031713479672830&ev=PageView&noscript=1"
         <div class="m-pb-l" id="payLbl"></div>
         <div class="m-pb"><i class="f2" id="payF"></i><i class="tk"></i><i class="f1"></i></div>
       </div>
-      <p class="rec-t" id="payT" aria-live="polite"></p>
+      <p class="rec-t" id="payT"></p>
       <p class="pay-nota" id="payNota"></p>
     </div>
   </div>
@@ -1053,35 +1036,27 @@ let ligaActual = 'nfl';
   const N = LIGAS.length;   // un tramo de la barra por modelo a la venta
 
   /* "Mes gratis": un parlay a momio normal (-110, o sea 1.909 cada pick)
-     contra el precio de un modelo. Los botones cambian cuántos picks
-     lleva. Si el de 3 picks ya no paga el mes, la sección no se muestra. */
+     contra el precio de un modelo. El parlay es de 3 picks. Si ya no
+     alcanza a pagar el mes, la sección no se muestra. */
   function pintaPaga(precio) {
     const s = document.getElementById('paga');
     if (!s || !(precio > 0)) return;
-    const APUESTA = 10, MOMIO = 1.909;
+    const n = 3, APUESTA = 10, MOMIO = 1.909;
     const red = x => Math.round(x * 100) / 100;
-    const gana = n => red(APUESTA * (Math.pow(MOMIO, n) - 1));
-    if (!(gana(3) > precio)) return;
-    const el = id => document.getElementById(id), card = s.querySelector('.pay-card');
-    const btns = [...s.querySelectorAll('.pay-seg button')];
-    function pinta(n) {
-      const g = gana(n), paga = g >= precio, dif = red(Math.abs(g - precio));
-      const pct = Math.round((paga ? precio / g : g / precio) * 1000) / 10;
-      card.classList.toggle('corto', !paga);
-      el('payRow').textContent = n + '-pick parlay';
-      el('payBet').textContent = fmt(APUESTA);
-      el('payWin').textContent = '+' + fmt(g);
-      el('payMes').textContent = fmt(precio);
-      el('payLbl').textContent = fmt(precio);
-      el('payLbl').style.marginLeft = paga ? pct + '%' : '';
-      el('payF').style.width = pct + '%';
-      el('payT').textContent = paga ? 'Your month is free and you keep ' + fmt(dif) + '.' : 'You are ' + fmt(dif) + ' short of the month.';
-      el('payNota').textContent = 'If ' + (n === 2 ? 'both' : 'all ' + n) + ' picks hit, at -110 each.';
-      btns.forEach(b => { const on = +b.dataset.n === n; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
-    }
-    btns.forEach(b => b.addEventListener('click', () => pinta(+b.dataset.n)));
+    const g = red(APUESTA * (Math.pow(MOMIO, n) - 1)), dif = red(g - precio);
+    if (!(dif > 0)) return;
+    const el = id => document.getElementById(id);
+    const pct = Math.round(precio / g * 1000) / 10;
+    el('payRow').textContent = n + '-pick parlay';
+    el('payBet').textContent = fmt(APUESTA);
+    el('payWin').textContent = '+' + fmt(g);
+    el('payMes').textContent = fmt(precio);
+    el('payLbl').textContent = fmt(precio);
+    el('payLbl').style.marginLeft = pct + '%';
+    el('payF').style.width = pct + '%';
+    el('payT').textContent = 'Your month is free and you keep ' + fmt(dif) + '.';
+    el('payNota').textContent = 'If ' + (n === 2 ? 'both' : 'all ' + n) + ' picks hit, at -110 each.';
     el('payBetL').textContent = fmt(APUESTA);
-    pinta(3);
     s.hidden = false;
   }
   function tarjeta(o) {
