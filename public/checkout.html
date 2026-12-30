@@ -508,15 +508,14 @@ const PLANS = {
     ],
   },
   nfl_temporada: {
-    name: 'Modelo NFL — Temporada 26-27 completa',
-    price: '$899',
+    name: 'Modelo NFL — Resto de la temporada',
+    price: '$499',
     currency: 'MXN',
-    period: 'De la jornada 1 al Super Bowl · pago único',
+    period: 'De hoy al Super Bowl · pago único',
     features: [
-      'Temporada regular completa + playoffs + Super Bowl',
-      'Extra por entrar ahora: la pretemporada completa, gratis',
+      'Lo que queda de temporada regular + playoffs + Super Bowl',
       'Un solo pago: sin renovaciones ni cargos mensuales',
-      'Mes a mes saldría en $2,094 MXN — ahorras $1,195 MXN',
+      'Antes $899 MXN — ahorras $400 MXN',
     ],
   },
 
@@ -1282,7 +1281,10 @@ function pintaReoferta(){
   }
   const uno = /^([a-z0-9]+)_mensual$/.exec(planId || '');
   const solo = uno && ALL_MODELS.includes(uno[1]) ? uno[1] : null;
-  const destId = solo ? 'tres_mensual' : ({ tres_mensual: 'cinco_mensual', cinco_mensual: 'todo_mensual' })[planId];
+  /* De uno se ofrece subir a tres. Los escalones a cinco y a todos están
+     ESCONDIDOS de momento (29-dic-2026, lo pidió el dueño); para
+     regresarlos: ({ tres_mensual: 'cinco_mensual', cinco_mensual: 'todo_mensual' })[planId]. */
+  const destId = solo ? 'tres_mensual' : null;
   const dest = destId && catalogo && catalogo[destId];
   const hoy = listaDe(MONEDA);
   const px = dest ? (MONEDA === 'USD' ? dest.price_usd : dest.price) : null;

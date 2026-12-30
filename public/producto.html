@@ -165,6 +165,7 @@ src="https://www.facebook.com/tr?id=1031713479672830&ev=PageView&noscript=1"
   .opt-price { text-align: right; font-weight: 800; font-size: 1.55rem; letter-spacing: -0.03em;
     color: var(--ink); line-height: 1.05; font-variant-numeric: tabular-nums; white-space: nowrap; }
   .opt-price s { display: block; color: var(--faint); font-weight: 600; font-size: 0.8rem; letter-spacing: 0; margin-bottom: 3px; }
+  .opt-price s.rojo { color: #dc2626; font-weight: 700; font-size: 0.88rem; }
   .opt-price small { display: block; font-weight: 500; font-size: 0.76rem; color: var(--muted); letter-spacing: 0; margin-top: 4px; }
   /* La barra: un tramo por modelo; los llenos son los que trae el plan. */
   .opt-bar { display: flex; align-items: center; gap: 10px; margin-top: 15px; }
@@ -326,11 +327,11 @@ src="https://www.facebook.com/tr?id=1031713479672830&ev=PageView&noscript=1"
            sin precio no se muestra. -->
       <section class="live" id="paga" hidden>
         <h2 class="pay-h">Mes <i>gratis</i></h2>
-        <p class="pay-lede">Con un parlay de <span id="payBetL">$100</span>, el mes te sale gratis.</p>
+        <p class="pay-lede" id="payLede">Con un parlay de <span id="payBetL">$100</span>, el mes te sale gratis.</p>
         <div class="pay-card">
           <div class="pay-row"><span id="payRow"></span><b id="payBet"></b></div>
           <div class="pay-row"><span>Cobras de ganancia</span><b class="g" id="payWin"></b></div>
-          <div class="pay-row"><span>El mes cuesta</span><b id="payMes"></b></div>
+          <div class="pay-row"><span id="payMesL">El mes cuesta</span><b id="payMes"></b></div>
           <div class="pay-bar" aria-hidden="true">
             <div class="pay-raya" id="payLbl"></div>
             <div class="pay-pista"><i class="f2" id="payF"></i><i class="tk"></i><i class="f1"></i></div>
@@ -570,7 +571,7 @@ function tarjeta(o) {
     '<div class="opt-top">' +
       '<span class="radio"></span>' +
       '<span class="opt-name">' + esc(o.nombre) + '<small>' + esc(o.sub) + '</small></span>' +
-      '<span class="opt-price">' + (o.ancla ? '<s>' + esc(o.ancla) + '</s>' : '') + esc(o.precio) + '<small>al mes</small></span>' +
+      '<span class="opt-price">' + (o.ancla ? '<s' + (o.rojo ? ' class="rojo"' : '') + '>' + esc(o.ancla) + '</s>' : '') + esc(o.precio) + '<small>' + esc(o.periodo || 'al mes') + '</small></span>' +
     '</div>' +
     '<div class="opt-bar" aria-hidden="true"><span class="segs">' + segs + '</span><b>' + o.n + ' de ' + N + '</b></div>' +
     '<div class="opt-facts">' +
@@ -627,14 +628,30 @@ function pintaOpciones(p) {
      quitó de esta página el 24-dic-2026. */
   const men = p[cfg.mensual];
   const tres = p.tres_mensual || null;
-  const cinco = p.cinco_mensual || null;
-  const todo = p.todo_mensual || null;
+  /* Los planes de 5 modelos y de todos están ESCONDIDOS de momento
+     (29-dic-2026, lo pidió el dueño). Siguen en el catálogo y quien los
+     tiene los conserva; para regresarlos, poner OCULTOS en false. */
+  const OCULTOS = true;
+  const cinco = OCULTOS ? null : (p.cinco_mensual || null);
+  const todo = OCULTOS ? null : (p.todo_mensual || null);
   if (!men && cfg.euro) { pintaProximamente(); return; }
   if (!men) { $('opts').innerHTML = '<p class="lede">No pudimos cargar los planes. Recarga la página.</p>'; return; }
-  pintaMesGratis(men.price);
+  /* NFL (29-dic-2026): con la temporada por acabar, "Solo NFL" es el
+     resto de la temporada en un pago, con el precio de antes tachado en
+     rojo. El mensual de NFL sigue vivo para quien ya lo tiene, pero aquí
+     ya no se ofrece. */
+  const pase = M === 'nfl' && p.nfl_temporada && !p.nfl_temporada.recurring && p.nfl_temporada.price != null ? p.nfl_temporada : null;
+  const uno = pase || men;
+  pintaMesGratis(uno.price, !!pase);
   const porModelo = (precio, n) => ({ t: money(Math.round(precio / n)) + ' por modelo' });
-  let html = tarjeta({ id: men.id, n: 1, nombre: 'Solo ' + cfg.nombre, sub: 'Un modelo', precio: money(men.price),
-    facts: [porModelo(men.price, 1)], bullets: BULLETS.mensual(M), usd: men.price_usd });
+  const ahorroPase = pase && pase.anchor > pase.price ? Math.round((pase.anchor - pase.price) * 100) / 100 : 0;
+  let html = pase
+    ? tarjeta({ id: pase.id, n: 1, nombre: 'Solo ' + cfg.nombre, sub: 'Resto de la temporada', precio: money(pase.price),
+        ancla: ahorroPase ? money(pase.anchor) : null, rojo: true, periodo: 'pago único',
+        facts: [{ t: 'Hasta el Super Bowl' }].concat(ahorroPase ? [{ t: 'Ahorras ' + money(ahorroPase), ok: true }] : []),
+        bullets: BULLETS.mensual(M).concat(['Un solo pago: sin cargos mensuales']), usd: pase.price_usd })
+    : tarjeta({ id: men.id, n: 1, nombre: 'Solo ' + cfg.nombre, sub: 'Un modelo', precio: money(men.price),
+        facts: [porModelo(men.price, 1)], bullets: BULLETS.mensual(M), usd: men.price_usd });
   /* Tres y cinco: si al cliente le toca precio especial, se pinta ESE y
      se tacha el de lista. El cobro lo vuelve a decidir el servidor. */
   [[tres, 3, 'Más elegido'], [cinco, 5, null]].forEach(([plan, k, flag]) => {
@@ -680,10 +697,10 @@ function pintaOpciones(p) {
      el mensual de esta liga. Solo cuenta la primera vez. */
   if (!elegido) {
     const pedido = new URLSearchParams(location.search).get('plan');
-    const id = pedido === 'uno' ? men.id : pedido;
-    if (id && [men, tres, cinco, todo].some(x => x && x.id === id)) elegido = id;
+    const id = pedido === 'uno' ? uno.id : pedido;
+    if (id && [uno, tres, cinco, todo].some(x => x && x.id === id)) elegido = id;
   }
-  elegir(elegido && p[elegido] ? elegido : (tres ? tres.id : men.id)); // "tres" viene preseleccionado
+  elegir(elegido && p[elegido] ? elegido : (tres ? tres.id : uno.id)); // "tres" viene preseleccionado
 }
 
 function elegir(id) {
@@ -705,7 +722,7 @@ function elegir(id) {
     a.classList.toggle('off', !listo);
     a.textContent = listo ? 'Continuar' : 'Elige ' + ((p && p.choose) || 3) + ' modelos';
   });
-  if (p) $('sTxt').innerHTML = esc(esTres ? p.choose + ' modelos' : id === cfg.mensual ? 'Solo ' + cfg.nombre : 'Todos los modelos') +
+  if (p) $('sTxt').innerHTML = esc(esTres ? p.choose + ' modelos' : (id === cfg.mensual || id === 'nfl_temporada') ? 'Solo ' + cfg.nombre : 'Todos los modelos') +
     '<small>' + money(p.price) + ' ' + esc(p.currency) + (p.recurring ? ' al mes' : ' · pago único') + '</small>' +
     (esTres && elegidos.length ? '<small>' + esc(elegidos.map(m => NOMBRE[m]).join(' + ')) + '</small>' : '');
 }
@@ -725,7 +742,7 @@ fetch('/api/plans-public', { cache: 'no-store' })
    Un parlay de 3 picks a momio normal (-110, o sea 1.909 cada pick)
    contra el precio de este modelo, que viene del catálogo. Si el parlay
    ya no alcanza a pagar el mes, el bloque no se muestra. */
-function pintaMesGratis(precio) {
+function pintaMesGratis(precio, esPase) {
   const s = $('paga');
   if (!s || !(precio > 0)) return;
   const n = 3, APUESTA = 100, MOMIO = 1.909;
@@ -733,7 +750,11 @@ function pintaMesGratis(precio) {
   const g = red(APUESTA * (Math.pow(MOMIO, n) - 1)), dif = red(g - precio);
   if (!(dif > 0)) return;
   const raya = Math.round(precio / g * 1000) / 10;
-  $('payBetL').textContent = money(APUESTA);
+  if ($('payBetL')) $('payBetL').textContent = money(APUESTA);
+  if (esPase) {
+    $('payLede').textContent = 'Con un parlay de ' + money(APUESTA) + ', el resto de la temporada te sale gratis.';
+    $('payMesL').textContent = 'Resto de la temporada';
+  }
   $('payRow').textContent = 'Parlay de ' + n + ' picks';
   $('payBet').textContent = money(APUESTA);
   $('payWin').textContent = '+' + money(g);
@@ -741,7 +762,8 @@ function pintaMesGratis(precio) {
   $('payLbl').textContent = money(precio);
   $('payLbl').style.marginLeft = raya + '%';
   $('payF').style.width = raya + '%';
-  $('payT').textContent = 'El mes te sale gratis y te sobran ' + money(dif) + '.';
+  $('payT').textContent = esPase ? 'Te sale gratis y te sobran ' + money(dif) + '.'
+    : 'El mes te sale gratis y te sobran ' + money(dif) + '.';
   $('payNota').textContent = 'Si los ' + n + ' picks cobran, con momio de -110 cada uno.';
   s.hidden = false;
 }

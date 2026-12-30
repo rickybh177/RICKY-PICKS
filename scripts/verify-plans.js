@@ -192,7 +192,10 @@ const ok = msg => console.log('  ✓ ' + msg);
     const sobran = enVenta.filter(k => !esperados.includes(k) && !['mexico', 'torneo', 'final'].includes(k));
     t(!faltan.length && !sobran.length, `a la venta exactamente los 3 tiers (14 × un modelo, tres, todos) + 13 temporadas${faltan.length ? ' — faltan ' + faltan : ''}${sobran.length ? ' — sobran ' + sobran : ''}`);
     t(enVenta.every(k => isSubscription(k) || TEMPORADAS.includes(k) || ['mexico', 'torneo', 'final'].includes(k)), 'lo único de pago único a la venta son las temporadas');
-    t(TEMPORADAS.every(k => PLANS[k].price === 899 && !isSubscription(k) && FULL_PASS_PLANS.includes(k)), 'las 13 temporadas: $899, pago único y pase completo (cancelan la mensualidad que cubren)');
+    /* 29-dic-2026: la de NFL baja a $499 (resto de la temporada) y tacha los $899 de antes */
+    t(TEMPORADAS.every(k => PLANS[k].price === (k === 'nfl_temporada' ? 499 : 899) && !isSubscription(k) && FULL_PASS_PLANS.includes(k)), 'las 13 temporadas: $899 (NFL $499, resto de la temporada), pago único y pase completo (cancelan la mensualidad que cubren)');
+    t(PLANS.nfl_temporada.anchor === 899 && PLANS.nfl_temporada.usd === 27.99 && PLANS.nfl_temporada.anchor_usd === 49.99, 'NFL resto de la temporada: tacha $899 y en dólares $27.99 (antes $49.99)');
+    t(PLANS.nfl_mensual.price === 349 && isSubscription('nfl_mensual') && !PLANS.nfl_mensual.retired && PLANS.cinco_mensual.price === 699 && !PLANS.cinco_mensual.retired && !PLANS.todo_mensual.retired, 'los planes escondidos de la pantalla siguen vivos para quien ya los tiene');
     t(TEMPORADAS.every(k => !PLANS[k].anchor || PLANS[k].anchor > PLANS[k].price), 'ninguna temporada tacha un valor menor que su precio');
     t(PLANS.tres_mensual.price === 599 && PLANS.todo_mensual.price === 899 && PLANS.mlb_mensual.price === 349, 'precios: $349 / $599 / $899');
   }

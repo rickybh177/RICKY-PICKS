@@ -40,7 +40,7 @@
     mx_semana: 249,
     mx_apertura: 899,
     nfl_semana: 249,
-    nfl_temporada: 899,
+    nfl_temporada: 499,
     combo_2026: 1199,
     /* Escalera de tres tiers (8-sep-2026): Un modelo $349 · Tres a
        elegir $599 · Todos $899 (lib/plans.js manda). */

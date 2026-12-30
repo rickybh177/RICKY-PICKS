@@ -645,6 +645,12 @@ const T = {
     const n = '$' + Number(p.price).toLocaleString('es-MX');
     return { largo: n + ' al mes', corto: n + '/mes', solo: n };
   },
+  /* NFL sola = resto de la temporada en un pago (29-dic-2026). */
+  pricePase: (p, d) => {
+    const n = d && d.moneda === 'USD' && p.price_usd != null ? '$' + p.price_usd + ' USD'
+      : p.price == null ? null : '$' + Number(p.price).toLocaleString('es-MX');
+    return n ? { largo: n + ' · resto de la temporada', corto: n, solo: n } : null;
+  },
   moreH: 'Más partidos de la semana',
   moreP: (n, arriba) => (arriba ? 'Tu pick gratis está arriba. ' : '') + (n === 1 ? 'Este se abre con tu plan.' : 'Estos ' + n + ' se abren con tu plan.'),
   freeFlag: (pre, played) => 'Pick gratis de la ' + (pre ? 'pretemporada' : 'semana') + (played ? ' · ya se jugó' : ''),
@@ -695,7 +701,11 @@ function lockedCard(g, i) {
 let _precio = null;
 function precioNFL() {
   if (!_precio) _precio = fetch('/api/plans-public').then(r => (r.ok ? r.json() : null))
-    .then(d => { const p = d && d.plans && d.plans.nfl_mensual; return p ? T.price(p, d) : null; }).catch(() => null);
+    .then(d => {
+      const pl = (d && d.plans) || {}, pase = pl.nfl_temporada;
+      if (pase && !pase.recurring) { const px = T.pricePase(pase, d); if (px) return px; }
+      const p = pl.nfl_mensual; return p ? T.price(p, d) : null;
+    }).catch(() => null);
   return _precio;
 }
 function hidratarPrecio() {

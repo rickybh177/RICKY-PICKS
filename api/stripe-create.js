@@ -38,7 +38,7 @@ const PLAN_NAMES = {
   mx_apertura:    'Modelo Liga MX — Apertura 2026 completo',
   nfl_semana:     'Modelo NFL — Semana de prueba',
   nfl_fundador:   'Modelo NFL — Mensual Fundador',
-  nfl_temporada:  'Modelo NFL — Temporada 26-27 completa',
+  nfl_temporada:  'Modelo NFL — Resto de la temporada 26-27',
   circulo_fundador: 'Círculo Fundador — todo + línea directa',
   /* Pricing por suscripción (28-ago-2026) */
   mlb_mensual:   'Modelo MLB — Suscripción mensual',

@@ -265,6 +265,7 @@ src="https://www.facebook.com/tr?id=1031713479672830&ev=PageView&noscript=1"
   .pl-name small { display: block; font-weight: 500; font-size: 0.82rem; letter-spacing: 0; color: var(--muted); margin-top: 3px; }
   .pl-price { text-align: right; font-weight: 800; font-size: 1.55rem; letter-spacing: -0.03em; color: var(--ink);
     line-height: 1.05; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .pl-price s { display: block; color: #dc2626; font-weight: 700; font-size: 0.88rem; letter-spacing: 0; margin-bottom: 3px; }
   .pl-price small { display: block; font-weight: 500; font-size: 0.76rem; color: var(--muted); letter-spacing: 0; margin-top: 4px; }
   .pl-bar { display: flex; align-items: center; gap: 10px; margin-top: 15px; }
   .pl-bar .segs { flex: 1; display: flex; gap: 3px; min-width: 0; }
@@ -450,7 +451,7 @@ src="https://www.facebook.com/tr?id=1031713479672830&ev=PageView&noscript=1"
     .pay-row b { font-size: 1.8rem; }
     /* Planes: cuadrícula de 2 x 2, igual que "Cómo funciona". */
     .planes .wrap { max-width: 920px; }
-    .pls { grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 30px; }
+    .pls { grid-template-columns: repeat(var(--pl-cols, 2), minmax(0, 1fr)); gap: 14px; margin-top: 30px; }
     .pl { padding: 22px 24px; }
     .sticky-cta { padding: 0 16px 22px; background: none; pointer-events: none; }
     .sticky-cta .cta { max-width: 380px; padding: 14px 18px; pointer-events: auto;
@@ -1059,9 +1060,10 @@ let ligaActual = 'nfl';
   }
   function tarjeta(o) {
     const segs = Array.from({ length: N }, (_, k) => '<i' + (k < o.n ? ' class="on"' : '') + '></i>').join('');
-    return '<a class="pl' + (o.flag ? ' hot' : '') + '" href="' + '/en/producto.html?m=' + 'nfl&plan=' + o.plan + '" data-plan="' + o.plan + '">' +
+    return '<a class="pl' + (o.flag ? ' hot' : '') + '" href="' + '/en/producto.html?m=' + (o.liga || (o.otra ? 'nba' : 'nfl')) + '&plan=' + o.plan + '" data-plan="' + o.plan + '"' +
+        (o.liga ? ' data-liga="' + o.liga + '"' : '') + (o.otra ? ' data-otra="1"' : '') + '>' +
       '<div class="pl-top"><span class="pl-name">' + o.nombre + '<small>' + o.sub + '</small></span>' +
-        '<span class="pl-price">' + fmt(o.precio) + '<small>a month</small></span></div>' +
+        '<span class="pl-price">' + (o.antes ? '<s>' + fmt(o.antes) + '</s>' : '') + fmt(o.precio) + '<small>' + (o.periodo || 'per month') + '</small></span></div>' +
       '<div class="pl-bar" aria-hidden="true"><span class="segs">' + segs + '</span><b>' + o.n + ' of ' + N + '</b></div>' +
       '<div class="pl-facts">' + (o.flag ? '<span class="pl-flag">' + o.flag + '</span>' : '') +
         o.facts.map(f => '<i' + (f.ok ? ' class="ok"' : '') + '>' + f.t + '</i>').join('') +
@@ -1077,27 +1079,42 @@ let ligaActual = 'nfl';
       const por = id => lista.find(p => p && p.id === id && p.price_usd != null) || null;
       const unos = lista.filter(p => p && p.recurring && p.price_usd != null && /_mensual$/.test(p.id) && !p.choose && !/^(tres|cinco|todo)_/.test(p.id));
       const filas = [];
+      /* NFL (29-dic-2026): con la temporada por acabar se vende el resto
+         en un solo pago, con el precio de antes tachado. Va primero y
+         siempre lleva a la página de NFL. */
+      const pase = (p => p && !p.recurring ? p : null)(por('nfl_temporada'));
+      if (pase) {
+        const p = pase, precio = p.price_usd, antes = p.anchor_usd || 0;
+        const ahorro = antes > precio ? Math.round((antes - precio) * 100) / 100 : 0;
+        filas.push({ plan: 'uno', liga: 'nfl', n: 1, nombre: 'NFL', sub: 'Rest of the season', precio, antes: ahorro ? antes : null, periodo: 'one-time',
+          facts: [{ t: 'Through the Super Bowl' }].concat(ahorro ? [{ t: 'You save ' + fmt(ahorro), ok: true }] : []) });
+      }
       if (unos.length) {
         const precio = Math.min.apply(null, unos.map(p => p.price_usd)), n = 1;
-        filas.push({ plan: 'uno', n, nombre: 'One model', sub: 'Any league you want', precio, facts: [{ t: fmt(Math.round(precio / n * 100) / 100) + ' per model' }] });
+        /* con la NFL aparte, "un modelo" al mes es cualquier otra liga */
+        filas.push({ plan: 'uno', otra: !!pase, n, nombre: 'One model', sub: pase ? 'Any other league' : 'Any league you want', precio, facts: [{ t: fmt(Math.round(precio / n * 100) / 100) + ' per model' }] });
       }
-      [['tres_mensual', 3, true], ['cinco_mensual', 5, false]].forEach(([id, k, hot]) => {
+      /* Los planes de 5 modelos y de todos están ESCONDIDOS de momento
+         (29-dic-2026, lo pidió el dueño). Siguen en el catálogo y quien
+         los tiene los conserva; para regresarlos, volver a pintarlos. */
+      [['tres_mensual', 3, true]].forEach(([id, k, hot]) => {
         const p = por(id); if (!p) return;
         const n = p.choose || k, precio = p.price_usd;
         filas.push({ plan: id, n, nombre: n + ' models', sub: 'You pick which', precio, flag: hot ? 'Most popular' : null, facts: [{ t: fmt(Math.round(precio / n * 100) / 100) + ' per model' }] });
       });
-      const p = por('todo_mensual');
-      if (p) {
-        const n = N, precio = p.price_usd, ahorro = p.anchor_usd ? p.anchor_usd - precio : 0;
-        filas.push({ plan: p.id, n, nombre: 'All models', sub: 'All ' + n + ', no picking', precio,
-          facts: [{ t: fmt(Math.round(precio / n * 100) / 100) + ' per model' }].concat(ahorro > 0 ? [{ t: 'You save ' + fmt(ahorro) + ' a month', ok: true }] : []) });
-      }
-      pintaPaga((filas.find(f => f.plan === 'uno') || {}).precio);
+      pintaPaga((filas.find(f => f.plan === 'uno' && !f.liga) || {}).precio);
       if (!filas.length) return;
+      box.style.setProperty('--pl-cols', filas.length === 3 ? 3 : 2);
       box.innerHTML = filas.map(tarjeta).join('');
-      /* La liga se decide al tocar: la que esté viendo en el hero. */
+      /* La liga se decide al tocar: la que esté viendo en el hero. La
+         tarjeta de NFL siempre va a NFL, y la de "un modelo" al mes nunca
+         (ahí la NFL se vende aparte). */
       box.querySelectorAll('.pl').forEach(a => {
-        const fija = () => { a.href = '/en/producto.html?m=' + encodeURIComponent(ligaActual || 'nfl') + '&plan=' + a.dataset.plan; };
+        const fija = () => {
+          let liga = a.dataset.liga || ligaActual || 'nfl';
+          if (a.dataset.otra && liga === 'nfl') liga = 'nba';
+          a.href = '/en/producto.html?m=' + encodeURIComponent(liga) + '&plan=' + a.dataset.plan;
+        };
         ['pointerdown', 'focus', 'click'].forEach(ev => a.addEventListener(ev, fija));
       });
       sec.hidden = false;
