@@ -241,6 +241,25 @@ src="https://www.facebook.com/tr?id=1031713479672830&ev=PageView&noscript=1"
         <a class="mc-cta" id="ctaUcl" href="/europa.html?liga=ucl">Abrir modelo →</a>
       </div>
 
+      <div class="model-card">
+        <div class="mc-top">
+          <span class="mc-ico">🇪🇸</span>
+          <span class="mc-chip" id="chipLaliga">Sin acceso</span>
+        </div>
+        <h2>Modelo LaLiga</h2>
+        <p>Las 38 jornadas de LaLiga, cada partido resuelto marcador por marcador, con veredicto claro contra los momios reales. Temporada 2026-27.</p>
+        <a class="mc-cta" id="ctaLaliga" href="/europa.html?liga=laliga">Abrir modelo →</a>
+      </div>
+      <div class="model-card">
+        <div class="mc-top">
+          <span class="mc-ico">🏴󠁧󠁢󠁥󠁮󠁧󠁿</span>
+          <span class="mc-chip" id="chipEpl">Sin acceso</span>
+        </div>
+        <h2>Modelo Premier League</h2>
+        <p>Las 38 jornadas de Premier League, cada partido resuelto marcador por marcador, con veredicto claro contra los momios reales. Temporada 2026-27.</p>
+        <a class="mc-cta" id="ctaEpl" href="/europa.html?liga=epl">Abrir modelo →</a>
+      </div>
+
       <div class="model-card" id="cardNhl">
         <div class="mc-top">
           <span class="mc-ico">🏒</span>
@@ -262,24 +281,6 @@ src="https://www.facebook.com/tr?id=1031713479672830&ev=PageView&noscript=1"
 
       <!-- Ligas europeas: cuatro modelos, cuatro tarjetas (cada liga
            tiene su propio acceso: epl / laliga / bundesliga / ucl). -->
-      <div class="model-card">
-        <div class="mc-top">
-          <span class="mc-ico">🏴󠁧󠁢󠁥󠁮󠁧󠁿</span>
-          <span class="mc-chip" id="chipEpl">Sin acceso</span>
-        </div>
-        <h2>Modelo Premier League</h2>
-        <p>Las 38 jornadas de Premier League, cada partido resuelto marcador por marcador, con veredicto claro contra los momios reales. Temporada 2026-27.</p>
-        <a class="mc-cta" id="ctaEpl" href="/europa.html?liga=epl">Abrir modelo →</a>
-      </div>
-      <div class="model-card">
-        <div class="mc-top">
-          <span class="mc-ico">🇪🇸</span>
-          <span class="mc-chip" id="chipLaliga">Sin acceso</span>
-        </div>
-        <h2>Modelo LaLiga</h2>
-        <p>Las 38 jornadas de LaLiga, cada partido resuelto marcador por marcador, con veredicto claro contra los momios reales. Temporada 2026-27.</p>
-        <a class="mc-cta" id="ctaLaliga" href="/europa.html?liga=laliga">Abrir modelo →</a>
-      </div>
       <div class="model-card">
         <div class="mc-top">
           <span class="mc-ico">🇩🇪</span>
@@ -559,7 +560,7 @@ async function boot(){
    El servidor (api/swap-model.js) decide todo; aquí solo se ofrece
    quitar uno de los tres y meter otro. */
 const NOMBRE = { mlb:'MLB', mx:'Liga MX', nfl:'NFL', epl:'Premier League', laliga:'LaLiga', bundesliga:'Bundesliga', ucl:'Champions League', nba:'NBA', seriea:'Serie A', ligue1:'Ligue 1', uel:'Europa League', uecl:'Conference League', mls:'MLS', nhl:'NHL' };
-const TODOS = ['nfl','nba','mx','ucl','nhl','mls','epl','laliga','bundesliga','seriea','ligue1','uel','uecl'];   // sin MLB: fuera de temporada
+const TODOS = ['nfl','nba','mx','ucl','laliga','epl','nhl','mls','bundesliga','seriea','ligue1','uel','uecl'];   // sin MLB: fuera de temporada
 const fechaMX = iso => { try { return new Date(iso).toLocaleDateString('es-MX', { day:'numeric', month:'long' }); } catch(e){ return ''; } };
 const selModelo = (id, opts) => '<select id="' + id + '" style="font:inherit;font-size:0.85rem;padding:9px 12px;border-radius:10px;border:1px solid var(--line);background:#fff;color:var(--ink)">' +
   opts.map(p => '<option value="' + p + '">' + NOMBRE[p] + '</option>').join('') + '</select>';
