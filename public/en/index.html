@@ -232,6 +232,22 @@ src="https://www.facebook.com/tr?id=1031713479672830&ev=PageView&noscript=1"
   .vs .o .ic { background: #fde8e8; color: #b91c1c; }
   .vs .d .ic { background: #dcfce7; color: #15803d; }
 
+  /* ---- SE PAGA SOLO: la cuenta de un parlay contra el precio del mes,
+     en la caja verde del pick grande y con la barra de la raya. ---- */
+  .paga h2 { margin-bottom: 0; }
+  .pay-card { background: #ecfdf3; border: 1.5px solid #86efac; border-radius: 22px; padding: 12px 22px 24px;
+    display: flex; flex-direction: column; margin-top: 22px; }
+  .pay-row { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 14px 0;
+    border-bottom: 1px solid #bbf7d0; font-size: 1rem; font-weight: 600; color: #166534; }
+  .pay-row b { font-size: 1.6rem; font-weight: 800; letter-spacing: -0.03em; line-height: 1; color: var(--ink);
+    font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .pay-row b.g { color: #15803d; }
+  .pay-bar { margin: 22px 0 16px; }
+  .pay-bar .m-pb { background: #c9f2d8; }
+  .pay-bar .m-pb i.f2 { flex: none; }
+  .pay-bar .m-pb i.f1 { flex: 1; }
+  .pay-nota { font-size: 0.8rem; color: #3f7a56; margin-top: 8px; }
+
   /* ---- PLANES: las mismas tarjetas de producto.html (nombre, precio,
      barra de un tramo por modelo y a cuánto sale cada uno). Aquí cada
      tarjeta es un enlace a la página de planes con ese plan ya elegido. ---- */
@@ -428,6 +444,8 @@ src="https://www.facebook.com/tr?id=1031713479672830&ev=PageView&noscript=1"
     .rec-t { font-size: 1.3rem; }
     .step-h b { font-size: 1.25rem; }
     .vs > div { padding: 15px 20px; font-size: 1rem; }
+    .pay-card { padding: 16px 32px 30px; }
+    .pay-row b { font-size: 1.8rem; }
     /* Planes: cuadrícula de 2 x 2, igual que "Cómo funciona". */
     .planes .wrap { max-width: 920px; }
     .pls { grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 30px; }
@@ -608,6 +626,26 @@ src="https://www.facebook.com/tr?id=1031713479672830&ev=PageView&noscript=1"
       <div class="d"><span class="ic" aria-hidden="true">✓</span>Tells you SKIP</div>
       <div class="o"><span class="ic" aria-hidden="true">×</span>VIP group, $99+/mo</div>
       <div class="d"><span class="ic" aria-hidden="true">✓</span><span id="cmpPrecio">From $19.99</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SE PAGA SOLO ============
+     La cuenta la llena el JS de los planes con el precio del catálogo.
+     Sin catálogo la sección no se muestra. -->
+<section class="paga" id="paga" hidden>
+  <div class="wrap">
+    <h2 class="reveal">One parlay that hits pays for the month.</h2>
+    <div class="pay-card reveal">
+      <div class="pay-row"><span>3-pick parlay</span><b id="payBet"></b></div>
+      <div class="pay-row"><span>You win</span><b class="g" id="payWin"></b></div>
+      <div class="pay-row"><span>The month costs</span><b id="payMes"></b></div>
+      <div class="pay-bar" aria-hidden="true">
+        <div class="m-pb-l" id="payLbl"></div>
+        <div class="m-pb"><i class="f2" id="payF"></i><i class="tk"></i><i class="f1"></i></div>
+      </div>
+      <p class="rec-t" id="payT"></p>
+      <p class="pay-nota">If all 3 picks hit, at -110 each.</p>
     </div>
   </div>
 </section>
@@ -993,6 +1031,27 @@ let ligaActual = 'nfl';
   if (!sec || !box) return;
   const fmt = n => '$' + Number(n).toLocaleString('en-US', { minimumFractionDigits: Number(n) % 1 ? 2 : 0, maximumFractionDigits: 2 });
   const N = LIGAS.length;   // un tramo de la barra por modelo a la venta
+
+  /* La cuenta de arriba de los planes: un parlay de 3 picks a momio
+     normal (-110, o sea 1.909 cada uno) contra el precio de un modelo.
+     Si el precio sube tanto que el parlay ya no lo paga, no se muestra. */
+  function pintaPaga(precio) {
+    const s = document.getElementById('paga');
+    if (!s || !(precio > 0)) return;
+    const APUESTA = 10, PICKS = 3, MOMIO = 1.909;
+    const red = x => Math.round(x * 100) / 100;
+    const gana = red(APUESTA * (Math.pow(MOMIO, PICKS) - 1)), sobra = red(gana - precio);
+    if (!(sobra > 0)) return;
+    const pct = Math.round(precio / gana * 1000) / 10;
+    document.getElementById('payBet').textContent = fmt(APUESTA);
+    document.getElementById('payWin').textContent = '+' + fmt(gana);
+    document.getElementById('payMes').textContent = fmt(precio);
+    document.getElementById('payLbl').textContent = fmt(precio);
+    document.getElementById('payLbl').style.marginLeft = pct + '%';
+    document.getElementById('payF').style.width = pct + '%';
+    document.getElementById('payT').textContent = 'You pay for the month and keep ' + fmt(sobra) + '.';
+    s.hidden = false;
+  }
   function tarjeta(o) {
     const segs = Array.from({ length: N }, (_, k) => '<i' + (k < o.n ? ' class="on"' : '') + '></i>').join('');
     return '<a class="pl' + (o.flag ? ' hot' : '') + '" href="' + '/en/producto.html?m=' + 'nfl&plan=' + o.plan + '" data-plan="' + o.plan + '">' +
@@ -1028,6 +1087,7 @@ let ligaActual = 'nfl';
         filas.push({ plan: p.id, n, nombre: 'All models', sub: 'All ' + n + ', no picking', precio,
           facts: [{ t: fmt(Math.round(precio / n * 100) / 100) + ' per model' }].concat(ahorro > 0 ? [{ t: 'You save ' + fmt(ahorro) + ' a month', ok: true }] : []) });
       }
+      pintaPaga((filas.find(f => f.plan === 'uno') || {}).precio);
       if (!filas.length) return;
       box.innerHTML = filas.map(tarjeta).join('');
       /* La liga se decide al tocar: la que esté viendo en el hero. */
