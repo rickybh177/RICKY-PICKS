@@ -194,11 +194,11 @@ const ok = msg => console.log('  ✓ ' + msg);
     t(enVenta.every(k => isSubscription(k) || TEMPORADAS.includes(k) || ['mexico', 'torneo', 'final'].includes(k)), 'lo único de pago único a la venta son las temporadas');
     /* 29-dic-2026: la de NFL baja a $499 (resto de la temporada) y tacha los $899 de antes */
     t(TEMPORADAS.every(k => PLANS[k].price === (k === 'nfl_temporada' ? 499 : 899) && !isSubscription(k) && FULL_PASS_PLANS.includes(k)), 'las 13 temporadas: $899 (NFL $499, resto de la temporada), pago único y pase completo (cancelan la mensualidad que cubren)');
-    t(PLANS.nfl_temporada.anchor === 899 && PLANS.nfl_temporada.usd === 27.99 && PLANS.nfl_temporada.anchor_usd === 49.99, 'NFL resto de la temporada: tacha $899 y en dólares $27.99 (antes $49.99)');
+    t(PLANS.nfl_temporada.anchor === 899 && PLANS.nfl_temporada.usd === 24.99 && PLANS.nfl_temporada.anchor_usd === 49.99, 'NFL resto de la temporada: tacha $899 y en dólares $24.99 (antes $49.99)');
     {
       const { paquetePublico, paqueteDe, extraDePaquete, extraDeMeta } = require('../lib/plans');
       const q = paquetePublico('nfl_nba');
-      t(q && q.price === 699 && q.then === 349 && q.anchor === 848 && q.price_usd === 39.99 && q.then_usd === 19.99 && q.anchor_usd === 47.98, 'paquete NFL + NBA: $699 hoy y luego $349 al mes ($39.99 y $19.99 en dólares)');
+      t(q && q.price === 699 && q.then === 349 && q.anchor === 999 && q.price_usd === 39.99 && q.then_usd === 19.99 && q.anchor_usd === 59.99, 'paquete NFL + NBA: $699 hoy y luego $349 al mes ($39.99 y $19.99 en dólares); tacha $999 y $59.99');
       t(q && q.recurring && q.solo_tarjeta && q.base === 'nba_mensual' && q.extra === 'nfl_temporada' && !PLANS.nfl_nba, 'paquete NFL + NBA: es NBA mensual + pase de NFL, solo con tarjeta, y no es un plan');
       t(extraDePaquete(paqueteDe('nfl_nba'), 'MXN') === 350 && extraDePaquete(paqueteDe('nfl_nba'), 'USD') === 20, 'paquete NFL + NBA: el pase suma $350 (o $20 USD) al primer cobro');
       t(extraDeMeta({ plan: 'nba_mensual', paquete: 'nfl_nba', extra: 'nfl_temporada' }).extra === 'nfl_temporada' && !extraDeMeta({ plan: 'nba_mensual' }) && !extraDeMeta({ plan: 'nfl_mensual', paquete: 'nfl_nba', extra: 'nfl_temporada' }) && !extraDeMeta({ plan: 'nba_mensual', paquete: 'nfl_nba', extra: 'todo_permanente' }), 'paquete: el pase solo se otorga con la combinación exacta');

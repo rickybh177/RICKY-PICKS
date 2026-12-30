@@ -191,6 +191,9 @@ src="https://www.facebook.com/tr?id=1031713479672830&ev=PageView&noscript=1"
   .plans-banner .acts { display: flex; gap: 8px; white-space: nowrap; }
   .plans-banner .acts a { display: inline-block; text-decoration: none; font-weight: 700; font-size: 0.82rem; padding: 11px 16px; border-radius: 10px; }
   .plans-banner a.founder { background: var(--beta); color: #fff; }
+  /* precio de antes tachado y "pago único" dentro de los botones de precio */
+  [data-precio] s { opacity: 0.65; font-weight: 600; margin-left: 2px; }
+  [data-precio] i { font-style: normal; font-weight: 600; opacity: 0.9; margin-left: 4px; }
   @media (max-width: 620px) {
     .plans-banner .wrap { flex-direction: column; align-items: stretch; gap: 9px; }
     .plans-banner .txt { font-size: 0.82rem; text-align: center; }
@@ -643,7 +646,14 @@ const T = {
   lockT: 'This game\'s picks come with your plan', unlock: 'Unlock NFL',
   price: p => (p.price_usd == null ? null : { largo: '$' + p.price_usd + '/mo', corto: '$' + p.price_usd + '/mo', solo: '$' + p.price_usd }),
   /* NFL sola = resto de la temporada en un pago (29-dic-2026). */
-  pricePase: p => (p.price_usd == null ? null : { largo: '$' + p.price_usd + ' · rest of the season', corto: '$' + p.price_usd, solo: '$' + p.price_usd, etq: 'Rest of NFL' }),
+  pricePase: p => {
+    if (p.price_usd == null) return null;
+    const n = '$' + p.price_usd;
+    /* el precio de antes, tachado: "NFL $24.99 $49.99 one-time" */
+    const t = Number(p.anchor_usd) > Number(p.price_usd) ? ' <s>$' + Number(p.anchor_usd) + '</s>' : '';
+    return { largo: n + ' · one-time', corto: n, solo: n, etq: 'NFL', desb: 'NFL',
+      html: { largo: n + t + ' <i>one-time</i>', solo: n + t } };
+  },
   moreH: 'More games this week',
   moreP: (n, arriba) => (arriba ? 'Your free pick is up top. ' : '') + (n === 1 ? 'This one opens with your plan.' : 'These ' + n + ' open with your plan.'),
   freeFlag: (pre, played) => 'Free pick of the ' + (pre ? 'preseason' : 'week') + (played ? ' · already played' : ''),
@@ -683,7 +693,7 @@ function lockedCard(g, i) {
       '<div class="lz-c">' +
         '<span class="lz-k" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">' + ICO.lock + '</svg></span>' +
         '<div class="lz-t">' + T.lockT + '</div>' +
-        '<a href="/en/producto.html?m=nfl">' + T.unlock + '<span data-precio="largo"></span></a>' +
+        '<a href="/en/producto.html?m=nfl">' + '<span data-desb>' + T.unlock + '</span><span data-precio="largo"></span></a>' +
       '</div>' +
     '</div>' +
   '</div>';
@@ -706,7 +716,13 @@ function hidratarPrecio() {
     if (!px) return;
     /* con el pase, el botón de la barra dice "Resto de NFL $499" */
     if (px.etq) document.querySelectorAll('[data-etq]').forEach(e => { e.textContent = px.etq; });
-    document.querySelectorAll('[data-precio]').forEach(e => { e.textContent = e.dataset.precio === 'largo' ? '\u00a0· ' + px.largo : '\u00a0' + px[e.dataset.precio]; });
+    /* con el pase el botón ya no dice "Desbloquear": "NFL $499 $899 pago único" */
+    if (px.desb) document.querySelectorAll('[data-desb]').forEach(e => { e.textContent = px.desb; });
+    document.querySelectorAll('[data-precio]').forEach(e => {
+      const k = e.dataset.precio, h = px.html && px.html[k];
+      if (h) { e.innerHTML = '\u00a0' + h; return; }   // números del catálogo, nunca texto del usuario
+      e.textContent = k === 'largo' ? '\u00a0· ' + px.largo : '\u00a0' + px[k];
+    });
   });
 }
 
@@ -965,7 +981,7 @@ function gameCard(g, i, isFree) {
      completo, donde vive el resto de la semana */
   const playedNote = (isFree && g.state === 'post')
     ? '<div class="played"><div>' + T.playedT + '</div>' +
-      '<a href="/en/producto.html?m=nfl">' + T.unlock + '<span data-precio="largo"></span></a></div>'
+      '<a href="/en/producto.html?m=nfl">' + '<span data-desb>' + T.unlock + '</span><span data-precio="largo"></span></a></div>'
     : '';
   const zone = zoneHTML(g);
   return '<div class="card" id="g-' + esc(g.id) + '" style="--i:' + i + '">' +
