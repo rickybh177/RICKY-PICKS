@@ -524,7 +524,6 @@ src="https://www.facebook.com/tr?id=1031713479672830&ev=PageView&noscript=1"
 
 
     <a class="cta" id="ctaHero" style="margin-top:22px" href="/nfl.html">Ver NFL</a>
-    <p class="under" id="underHero">Sin contrato · Cancelas cuando quieras</p>
   </div>
 </section>
 
@@ -1009,7 +1008,6 @@ let ligaActual = 'nfl';
       const mensuales = lista.filter(p => p && p.recurring && /_mensual$/.test(p.id) && !p.choose && !/^(tres|todo)_/.test(p.id));
       const uno = mensuales.length ? Math.min.apply(null, mensuales.map(p => p.price)) : null;
             if (uno != null) {
-        document.getElementById('underHero').textContent = 'Desde ' + money(uno) + ' al mes · Sin contrato · Cancelas cuando quieras';
         document.getElementById('cmpPrecio').textContent = 'Desde ' + money(uno);
         document.getElementById('finalLede').textContent = 'El de hoy es gratis. Los de tu liga, desde ' + money(uno) + ' al mes.';
       }
