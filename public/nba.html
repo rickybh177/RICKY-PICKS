@@ -491,6 +491,7 @@ function renderBoard(bd) {
   }
   $('games').innerHTML = html;
   Tarjeta.prices();
+  Tarjeta.preload();
 }
 
 function metaRow(g) {
@@ -596,6 +597,13 @@ Tarjeta.setup({
   props: g => {
     if (!g.env || g.state === 'post') return null;
     const q = new URLSearchParams({ game: g.id });
+    const as = _params.get('as'); if (as) q.set('as', as);
+    return '/api/nba-props?' + q.toString();
+  },
+  /* los mismos picks, de todos los partidos de un jalón, en cuanto se
+     pinta la cartelera: al tocar el botón ya están (Tarjeta.preload) */
+  propsAll: ids => {
+    const q = new URLSearchParams({ previo: ids.join(',') });
     const as = _params.get('as'); if (as) q.set('as', as);
     return '/api/nba-props?' + q.toString();
   },

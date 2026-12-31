@@ -614,6 +614,7 @@ function renderWeek(wk) {
   });
   $('games').innerHTML = html;
   hidratarPrecio();
+  preloadProps();
 }
 
 /* ============================================================
@@ -973,16 +974,16 @@ function zoneHTML(g) {
   return heroHTML(hero) + sectionsHTML(team.filter(x => x !== hero), hero && hero.verdict === 'bet' ? T.also : T.worth);
 }
 /* Los picks de jugador: van DEBAJO del botón, en su propio bloque. */
-function playersHTML(st) {
-  if (st.loading) return '<div class="state-s">' + T.loadingP + '</div>';
+function playersHTML(st, ya) {
+  if (st.loading && !(ya && st.props)) return '<div class="state-s">' + T.loadingP + '</div>';
   if (st.err) return '<div class="state-s">' + esc(st.err) + '</div>';
   if (!st.props) return '';
   return '<div class="pl-h">' + T.players + '</div>' + sectionsHTML(playerItems(st.props), T.worth);
 }
-function redraw(id) {
+function redraw(id, ya) {
   const st = CARDS.get(id), card = document.getElementById('g-' + id);
   const zone = card && card.querySelector('.pl-zone');
-  if (st && zone) zone.innerHTML = playersHTML(st);
+  if (st && zone) zone.innerHTML = playersHTML(st, ya);
 }
 
 function gameCard(g, i, isFree) {
@@ -1090,6 +1091,32 @@ async function fetchProps(st) {
   if (!d.players || !d.players.length) { st.err = d.note || T.noPlayers; st.noProps = true; return; }
   st.props = d;
 }
+/* CARGA ADELANTADA (31-dic-2026): en cuanto se pinta la semana se piden
+   de un jalón los picks de jugador de los partidos abiertos y se
+   guardan en cada tarjeta. Así, al tocar el botón ya están y salen de
+   inmediato. El servidor solo manda los que no cuestan momios nuevos;
+   los que falten se piden al tocar, como siempre. */
+async function preloadProps() {
+  const ids = [];
+  CARDS.forEach((st, id) => { if (!st.props && !st.noProps && st.g.env && st.g.state !== 'post') ids.push(id); });
+  if (!ids.length || currentST === 1) return;
+  const q = new URLSearchParams({ previo: ids.join(','), st: currentST, week: currentWeek });
+  if (T.lang) q.set('lang', T.lang);
+  let d;
+  try {
+    const res = await fetch('/api/nfl-props?' + q.toString(), { headers: await authHeader() });
+    if (!res.ok) return;
+    d = await res.json();
+  } catch (e) { return; }
+  const pre = (d && d.previo) || {};
+  Object.keys(pre).forEach(id => {
+    const st = CARDS.get(id), v = pre[id];
+    if (!st || st.props || !v || !v.players || !v.players.length) return;
+    st.props = v;
+    /* lo abrió mientras llegaba: se pinta ya, sin esperar su propio pedido */
+    if (st.open) { st.err = null; redraw(id, true); }
+  });
+}
 async function toggleCard(id) {
   const st = CARDS.get(id), card = document.getElementById('g-' + id);
   if (!st || !card) return;
@@ -1102,7 +1129,7 @@ async function toggleCard(id) {
     await fetchProps(st);
     st.loading = false;
     if (CARDS.get(id) === st) redraw(id); // la semana pudo cambiar mientras llegaba
-  }
+  } else if (st.open && st.props) redraw(id, true); // ya estaban (carga adelantada): se pintan al abrir
 }
 $('games').addEventListener('click', e => {
   const b = e.target.closest && e.target.closest('.allbtn, .lessbtn');

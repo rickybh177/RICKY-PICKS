@@ -33,6 +33,7 @@
      Tarjeta.locked(g, i)               partido con candado
      Tarjeta.moreHead(n, hayAbiertos)   título antes de los candados
      Tarjeta.prices()                   pone el precio del catálogo
+     Tarjeta.preload()                  adelanta los picks de jugador (CFG.propsAll)
      Tarjeta.update(id, { verdicts, odds, badge })   momios del cliente
    ============================================================ */
 (function (root) {
@@ -654,16 +655,16 @@
     return items.length ? '<div class="pl-zone"><div class="pl-h">' + T.moreMk + '</div>' + sectionsHTML(items, T.worth) + '</div>' : '';
   }
   /* Los picks de jugador: van DEBAJO del botón, en su propio bloque. */
-  function playersHTML(st) {
-    if (st.loading) return '<div class="state-s">' + T.loadingP + '</div>';
+  function playersHTML(st, ya) {
+    if (st.loading && !(ya && st.props)) return '<div class="state-s">' + T.loadingP + '</div>';
     if (st.err) return '<div class="state-s">' + esc(st.err) + '</div>';
     if (!st.props) return '';
     return '<div class="pl-h">' + T.players + '</div>' + sectionsHTML(playerItems(st.props), T.worth);
   }
   const cardEl = id => document.getElementById('g-' + id);
-  function redrawPlayers(id) {
+  function redrawPlayers(id, ya) {
     const st = CARDS.get(id), card = cardEl(id), zone = card && card.querySelector('.pl-zone[data-jug]');
-    if (st && zone) zone.innerHTML = playersHTML(st);
+    if (st && zone) zone.innerHTML = playersHTML(st, ya);
   }
 
   function unlockLink() {
@@ -757,6 +758,33 @@
     if (!d.players || !d.players.length) { st.err = d.note || T.noPlayers; st.noProps = true; return; }
     st.props = d;
   }
+  /* CARGA ADELANTADA (31-dic-2026): en cuanto la página pinta la
+     cartelera pide de un jalón los picks de jugador de los partidos
+     abiertos (CFG.propsAll arma la dirección) y los guarda en cada
+     tarjeta. Así, al tocar el botón ya están y salen de inmediato. El
+     servidor solo manda los que no cuestan momios nuevos; los que
+     falten se piden al tocar, como siempre. */
+  async function preload() {
+    if (!CFG.props || !CFG.propsAll) return;
+    const ids = [];
+    CARDS.forEach((st, id) => { if (!st.props && !st.noProps && CFG.props(st.g)) ids.push(id); });
+    if (!ids.length) return;
+    let d;
+    try {
+      const headers = CFG.auth ? await CFG.auth() : {};
+      const res = await fetch(CFG.propsAll(ids), { headers });
+      if (!res.ok) return;
+      d = await res.json();
+    } catch (e) { return; }
+    const pre = (d && d.previo) || {};
+    Object.keys(pre).forEach(id => {
+      const st = CARDS.get(id), v = pre[id];
+      if (!st || st.props || !v || !v.players || !v.players.length) return;
+      st.props = v;
+      /* lo abrió mientras llegaba: se pinta ya, sin esperar su propio pedido */
+      if (st.open) { st.err = null; redrawPlayers(id, true); }
+    });
+  }
   async function toggle(id) {
     const st = CARDS.get(id), el = cardEl(id);
     if (!st || !el) return;
@@ -770,7 +798,7 @@
       await fetchProps(st, url);
       st.loading = false;
       if (CARDS.get(id) === st) redrawPlayers(id); // la página pudo repintarse mientras llegaba
-    }
+    } else if (st.open && st.props) redrawPlayers(id, true); // ya estaban (carga adelantada): se pintan al abrir
   }
   function onClick(e) {
     const b = e.target.closest && e.target.closest('.allbtn, .lessbtn');
@@ -800,5 +828,5 @@
     if (CFG.games && CFG.games !== prev) CFG.games.addEventListener('click', onClick);
   }
 
-  root.Tarjeta = { setup, reset: () => CARDS.clear(), legend, card, locked, moreHead, prices, update, T, VCHIP };
+  root.Tarjeta = { setup, reset: () => CARDS.clear(), legend, card, locked, moreHead, prices, preload, update, T, VCHIP };
 })(window);
