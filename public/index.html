@@ -91,6 +91,9 @@ src="https://www.facebook.com/tr?id=1031713479672830&ev=PageView&noscript=1"
   .nav-btn { font-size: 0.82rem; font-weight: 600; color: var(--text); border: 1px solid var(--line-2);
     padding: 9px 15px; border-radius: 10px; white-space: nowrap; transition: border-color .15s; text-decoration: none; }
   .nav-btn:hover { border-color: var(--blue); }
+  /* En celular los tres botones del menú (con la bandera) deben caber junto al logo. */
+  @media (max-width: 480px) { .nav-actions { gap: 6px; } .nav-btn { padding: 8px 9px; } }
+  @media (max-width: 350px) { nav .brand-word { display: none; } }
 
   /* ---- SECCIONES ---- */
   section { padding: 64px 0; }
@@ -478,7 +481,7 @@ src="https://www.facebook.com/tr?id=1031713479672830&ev=PageView&noscript=1"
   <div class="wrap">
     <a href="/" class="logo" aria-label="Dattip"><span class="mark"><i class="dt-dot"></i></span><span class="brand-word">DAT<i class="dt-dot"></i><span class="tip">TIP</span></span></a>
     <div class="nav-actions">
-      <a class="nav-btn" data-lang="en" href="/en/" aria-label="View in English">EN</a>
+      <a class="nav-btn" data-lang="en" href="/en/" aria-label="View in English" style="display:inline-flex;align-items:center;gap:6px;text-decoration:none"><svg viewBox="0 0 18 13" width="18" height="13" aria-hidden="true" style="flex:none;border-radius:2.5px;box-shadow:0 0 0 .5px rgba(0,0,0,.18)"><path fill="#006847" d="M0 0h6v13H0z"/><path fill="#fff" d="M6 0h6v13H6z"/><path fill="#ce1126" d="M12 0h6v13h-6z"/><circle cx="9" cy="6.5" r="1.5" fill="#9c6b30"/></svg>ES</a>
       <a class="nav-btn" href="/mis-modelos.html">Mis modelos</a>
       <button class="nav-btn" id="authBtn">Entrar</button>
     </div>

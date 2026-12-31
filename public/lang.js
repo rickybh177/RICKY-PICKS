@@ -1,6 +1,10 @@
 /* ============================================================
    IDIOMA — el botón ES / EN del menú (22-dic-2026).
 
+   El botón enseña el idioma en el que ESTÁS, con su bandera (30-dic-2026):
+   en español dice ES con la de México, en inglés EN con la de USA. Al
+   tocarlo te lleva al otro. La bandera va dibujada dentro de cada página.
+
    El sitio vive en dos carpetas: español en la raíz y inglés en /en/.
    Cualquier enlace con data-lang="es" o data-lang="en" lleva a la
    MISMA página en el otro idioma (con su ?query) y guarda la elección
