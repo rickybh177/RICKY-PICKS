@@ -19,6 +19,10 @@
    cuyos momios siguen guardados. El juego del pick gratis sí se calcula
    siempre (es uno solo y es el que abre casi todo mundo). Los demás se
    piden al tocar, como antes.
+   También se calculan siempre los partidos por empezar SIN pick de
+   equipo: su tarjeta enseña el mejor pick de jugador en lugar de "se
+   deja pasar" (lo pidió el dueño; son 6 créditos por partido cada 4 h,
+   y solo cuando entra alguien con el modelo completo).
 
    La respuesta ya calculada de cada juego se guarda 15 min en el KV
    compartido: un lambda recién despertado no tiene que rehacer nada.
@@ -232,7 +236,12 @@ module.exports = async function handler(req, res) {
         const g = juego(id);
         if (!g || g.error || g.state === 'post' || !g.env) return;
         try {
-          const v = await propsDe(g, { sinGastar: id !== destacado });
+          /* Se piden momios nuevos solo donde hacen falta para pintar la
+             tarjeta: el pick gratis, y los partidos por empezar en los
+             que el modelo no trae pick de equipo (ahí el pick grande es
+             de jugador). Los demás, solo si ya están guardados. */
+          const gastar = id === destacado || (g.state === 'pre' && !g.main_pick);
+          const v = await propsDe(g, { sinGastar: !gastar });
           if (v) out[id] = v;
         } catch (e) { console.error('nba-props previo', id, e.message); }
       }));

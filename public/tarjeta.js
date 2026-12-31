@@ -47,6 +47,8 @@
     best: 'Best of the game', closest: 'Closest call of the game', closed: 'locked at tip-off',
     noPickK: 'No pick in this game', noPickT: 'Your book is underpaying across the board. Let it go.',
     letPass: 'Let this one go', noPick: 'No pick',
+    propBest: 'Best player pick', propClosest: 'Closest player pick', propMore: 'More player picks',
+    propNote: 'No pick on the final score. The value is in the players.',
     over: 'Over', under: 'Under',
     u: { pts: 'points', goals: 'goals', corners: 'corners' },
     tag: { pts: 'PTS', goals: 'GLS', corners: 'CRN', draw: 'X' },
@@ -93,6 +95,8 @@
     best: 'La mejor del partido', closest: 'La más cercana del partido', closed: 'se cerró al inicio',
     noPickK: 'Sin pick en este partido', noPickT: 'Tu casa paga de menos en todo. Déjalo pasar.',
     letPass: 'Este partido se deja pasar', noPick: 'Sin pick',
+    propBest: 'El mejor pick de jugador', propClosest: 'El pick de jugador más cercano', propMore: 'Más picks de jugador',
+    propNote: 'En el marcador no hay pick. Lo bueno está en los jugadores.',
     over: 'Más de', under: 'Menos de',
     u: { pts: 'puntos', goals: 'goles', corners: 'córneres' },
     tag: { pts: 'PTS', goals: 'GOL', corners: 'CÓR', draw: 'X' },
@@ -432,7 +436,7 @@
 
   const SPORTS = {
     nfl: { items: (g, c) => itemsPoints(g, c, { tt: [0.60, 0.55], h1w: [0.62, 0.56], spreadMin: 8, totalMin: 8, halfMin: 6 }) },
-    nba: { items: (g, c) => itemsPoints(g, c, { soft: true, tt: [1.01, 0.58], h1w: [1.01, 0.62], q1: [1.01, 0.60], q1t: [1.01, 0.56], spreadMin: 8, totalMin: 12, halfMin: 8 }), serverPick: true },
+    nba: { items: (g, c) => itemsPoints(g, c, { soft: true, tt: [1.01, 0.58], h1w: [1.01, 0.62], q1: [1.01, 0.60], q1t: [1.01, 0.56], spreadMin: 8, totalMin: 12, halfMin: 8 }), serverPick: true, propHero: true },
     nhl: { items: itemsHockey, serverPick: true },
     /* futbol trae muchos mercados secundarios sin momio: arriba van solo
        los cuatro que el modelo juzga de lleno; los demás, al abrir */
@@ -587,6 +591,39 @@
       '<h2>' + esc(it.hero) + '</h2>' + scaleHTML(it.scale) + '<span class="why">' + esc(why) + '</span></div>';
   }
 
+  /* PARTIDO SIN PICK DE EQUIPO → PICK DE JUGADOR (NBA, 31-dic-2026).
+     El dueño no quiere tarjetas que solo digan "se deja pasar": si el
+     modelo no encuentra nada en el marcador, el pick grande es el mejor
+     de jugador (el que más rebasa su raya), y debajo van otros dos de
+     jugadores distintos. Solo antes de empezar y solo con línea real:
+     si no hay ninguno en verde ni en amarillo, se queda el recuadro
+     gris de siempre. Los props llegan con la carga adelantada. */
+  function propPicks(st) {
+    if (!SPORTS[CFG.sport].propHero || !st.props || st.g.state !== 'pre') return null;
+    const items = playerItems(st.props).filter(i => i.p != null && i.raya != null);
+    for (const v of ['bet', 'maybe']) {
+      const c = sortItems(items.filter(i => i.verdict === v));
+      if (!c.length) continue;
+      const more = [], vistos = new Set([String(c[0].player.id)]);
+      if (v === 'bet') c.slice(1).forEach(x => { const k = String(x.player.id); if (more.length < 2 && !vistos.has(k)) { vistos.add(k); more.push(x); } });
+      return { hero: c[0], more };
+    }
+    return null;
+  }
+  function propHeroHTML(pp) {
+    const it = pp.hero, v = it.verdict === 'maybe' ? 'maybe' : 'bet', pl = it.player;
+    const titulo = (it.dir ? (it.dir === 'down' ? T.under : T.over) + ' ' : '') + it.title;
+    const h = '<div class="hero ' + v + '">' +
+      '<div class="hero-h"><span class="chip ' + v + '">' + VCHIP[v] + '</span><span class="hero-k">' + (v === 'bet' ? T.propBest : T.propClosest) + '</span></div>' +
+      '<div class="hero-pl">' + avatar(it) + '<span class="pg-l">' + esc(pl.name) + ' <small>' + esc(pl.pos || '') + (pl.pos && pl.team ? ' · ' : '') + esc(pl.team || '') + '</small></span></div>' +
+      '<h2>' + esc(titulo) + '</h2>' +
+      '<div class="hero-b">' + barHTML(it, { done: false }) + '</div>' +
+      '<span class="why">' + T.passes(Math.round(it.p * 100)) + ' ' + (v === 'bet' ? T.paysMore : T.even) + '</span>' +
+      '<span class="hero-n">' + T.propNote + '</span></div>';
+    return h + (pp.more.length
+      ? '<div class="sec"><div class="sec-h bet"><span class="chip bet">' + VCHIP.bet + '</span>' + T.propMore + '</div>' + listHTML(pp.more, { done: false }) + '</div>' : '');
+  }
+
   /* Equipos en un renglón. Abierto: el % de ganar del modelo y su barra.
      Bloqueado: solo el récord (el % es parte de lo que se paga). Con el
      juego empezado, el marcador va en lugar del %. En futbol el local
@@ -646,8 +683,9 @@
     const items = itemsOf(st).main;
     if (!items.length) return '';
     const hero = pickHero(st.g, items);
+    const pp = hero ? null : propPicks(st); // sin pick de equipo: el de jugador
     return (st.over && st.over.badge ? '<span class="ubadge">' + T.yourOdds + '</span>' : '') +
-      heroHTML(st.g, hero) + sectionsHTML(items.filter(x => x !== hero), hero && hero.verdict !== 'maybe' ? T.also : T.worth);
+      (pp ? propHeroHTML(pp) : heroHTML(st.g, hero)) + sectionsHTML(items.filter(x => x !== hero), hero && hero.verdict !== 'maybe' ? T.also : T.worth);
   }
   /* Mercados secundarios (futbol): al abrir, en su propio bloque. */
   function extraHTML(st) {
@@ -662,6 +700,13 @@
     return '<div class="pl-h">' + T.players + '</div>' + sectionsHTML(playerItems(st.props), T.worth);
   }
   const cardEl = id => document.getElementById('g-' + id);
+  /* Llegaron los props de un partido sin pick de equipo: el recuadro gris
+     se cambia por el pick de jugador. */
+  function redrawZone(id) {
+    const st = CARDS.get(id), card = cardEl(id), zone = card && card.querySelector('.pk-zone');
+    if (!st || !zone || !SPORTS[CFG.sport].propHero || zone.querySelector('.hero.bet, .hero.maybe')) return;
+    if (propPicks(st)) zone.innerHTML = zoneHTML(st);
+  }
   function redrawPlayers(id, ya) {
     const st = CARDS.get(id), card = cardEl(id), zone = card && card.querySelector('.pl-zone[data-jug]');
     if (st && zone) zone.innerHTML = playersHTML(st, ya);
@@ -781,6 +826,7 @@
       const st = CARDS.get(id), v = pre[id];
       if (!st || st.props || !v || !v.players || !v.players.length) return;
       st.props = v;
+      redrawZone(id);
       /* lo abrió mientras llegaba: se pinta ya, sin esperar su propio pedido */
       if (st.open) { st.err = null; redrawPlayers(id, true); }
     });
@@ -797,7 +843,7 @@
       st.loading = true; st.err = null; redrawPlayers(id);
       await fetchProps(st, url);
       st.loading = false;
-      if (CARDS.get(id) === st) redrawPlayers(id); // la página pudo repintarse mientras llegaba
+      if (CARDS.get(id) === st) { redrawPlayers(id); redrawZone(id); } // la página pudo repintarse mientras llegaba
     } else if (st.open && st.props) redrawPlayers(id, true); // ya estaban (carga adelantada): se pintan al abrir
   }
   function onClick(e) {
