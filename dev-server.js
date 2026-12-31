@@ -58,8 +58,13 @@ function buildRes(nodeRes) {
       nodeRes.writeHead(statusCode, { 'Content-Type': 'application/json' });
       nodeRes.end(body);
     },
+    /* respuesta por partes (la IA escribe mientras piensa) */
+    write(data) {
+      if (!nodeRes.headersSent) nodeRes.writeHead(statusCode);
+      return nodeRes.write(data);
+    },
     end(data) {
-      nodeRes.writeHead(statusCode);
+      if (!nodeRes.headersSent) nodeRes.writeHead(statusCode);
       nodeRes.end(data || '');
     },
     send(data) {
