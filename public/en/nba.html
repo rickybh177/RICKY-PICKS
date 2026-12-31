@@ -79,8 +79,6 @@ src="https://www.facebook.com/tr?id=1031713479672830&ev=PageView&noscript=1"
   @keyframes pulse { 50% { opacity: 0.35; } }
   .head h1 { font-weight: 800; letter-spacing: -0.035em; line-height: 1.0; font-size: clamp(1.7rem, 6vw, 2.6rem); text-wrap: balance; }
   .head .lede { color: var(--muted); font-size: 0.96rem; font-weight: 450; margin-top: 12px; max-width: 58ch; }
-  .meta-band { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
-  .meta-chip { font-family: 'JetBrains Mono', monospace; font-size: 0.62rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); background: var(--g1); border: 1px solid var(--line); padding: 6px 11px; border-radius: 8px; }
 
   .games { display: flex; flex-direction: column; gap: 13px; padding: 22px 0 80px; }
   .card { background: var(--g1); border: 1px solid var(--line); border-radius: 14px; padding: 18px; animation: rise .4s ease both; animation-delay: calc(var(--i) * 30ms); }
@@ -227,12 +225,6 @@ src="https://www.facebook.com/tr?id=1031713479672830&ev=PageView&noscript=1"
   .lockbox .alt-links { display: flex; flex-direction: column; gap: 6px; margin-top: 14px; }
   .lockbox .alt-links a { font-size: 0.82rem; color: var(--muted); }
   /* combinada sugerida del día */
-  .parlay { background: var(--g1); border: 1px solid var(--line); border-left: 2px solid var(--bet); border-radius: 14px; padding: 16px 18px; margin-top: 18px; }
-  .parlay .p-lbl { font-family: 'JetBrains Mono', monospace; font-size: 0.58rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--bet); margin-bottom: 8px; }
-  .parlay .leg { display: flex; justify-content: space-between; gap: 10px; padding: 7px 0; border-top: 1px solid var(--line); font-size: 0.88rem; font-weight: 600; }
-  .parlay .leg small { display: block; font-family: 'JetBrains Mono', monospace; font-size: 0.62rem; color: var(--faint); font-weight: 500; }
-  .parlay .joint { margin-top: 10px; font-family: 'JetBrains Mono', monospace; font-size: 0.72rem; color: var(--muted); }
-  .parlay .note { font-size: 0.74rem; color: var(--faint); margin-top: 6px; line-height: 1.45; }
   .day-h { font-family: 'JetBrains Mono', monospace; font-size: 0.64rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--faint); padding: 10px 2px 0; }
   .badge.abs { background: rgba(124,58,237,0.1); color: var(--beta); }
   /* la conclusión del partido: el pick principal, o por qué no hay */
@@ -346,8 +338,6 @@ src="https://www.facebook.com/tr?id=1031713479672830&ev=PageView&noscript=1"
       <a class="mt-opt" role="tab" aria-selected="false" data-liga="uel" href="/en/europa.html?liga=uel">🏆 Europa League</a>
       <a class="mt-opt" role="tab" aria-selected="false" data-liga="uecl" href="/en/europa.html?liga=uecl">🏆 Conference</a>
     </div>
-    <div class="meta-band" id="metaBand"></div>
-    <div id="parlayBox"></div>
   </div>
 </header>
 
@@ -439,8 +429,6 @@ async function load(day, refresh) {
   $('daynav').style.display = 'flex';
   $('curDay').textContent = (bd.days || []).map(dayLabel).join(' · ');
   $('plansBanner').classList.toggle('on', currentAccess === 'guest');
-  renderMeta(bd);
-  renderParlay(bd.parlay);
   renderBoard(bd);
 }
 
@@ -467,25 +455,6 @@ function renderError(msg) {
   $('lockWrap').style.display = 'none';
   $('appWrap').style.display = 'block';
   $('games').innerHTML = '<div class="state"><h2>Something went wrong</h2>' + esc(msg) + '</div>';
-}
-
-function renderMeta(bd) {
-  const chips = [
-    '2026-27 season',
-    'Efficiency × pace, closed form',
-    bd.games_learned > 0 ? 'Ratings updated through ' + bd.games_learned + ' games of 26-27' : 'Preseason ratings (3 seasons, opponent-adjusted)',
-    'Odds: ' + (bd.odds_source === 'the-odds-api' ? 'multi-book consensus' : 'not posted yet'),
-    'Injuries: ESPN injury report',
-  ];
-  $('metaBand').innerHTML = chips.map(c => '<span class="meta-chip">' + esc(c) + '</span>').join('');
-}
-
-function renderParlay(p) {
-  if (!p || !p.legs || p.legs.length < 2 || currentAccess !== 'full') { $('parlayBox').innerHTML = ''; return; }
-  $('parlayBox').innerHTML = '<div class="parlay"><div class="p-lbl">Suggested parlay of the day</div>' +
-    p.legs.map(l => '<div class="leg"><span>' + esc(l.label) + '<small>' + esc(l.match) + ' · ' + pct1(l.prob) + ' · edge ' + (l.edge >= 0 ? '+' : '') + (l.edge * 100).toFixed(1) + '%</small></span></div>').join('') +
-    '<div class="joint">Combined probability ' + pct1(p.joint_prob) + ' · fair odds ' + am(p.fair_odds) + '</div>' +
-    '<div class="note">' + esc(p.note) + '</div></div>';
 }
 
 let lastBd = null;
