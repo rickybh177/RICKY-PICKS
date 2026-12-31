@@ -202,6 +202,7 @@ src="https://www.facebook.com/tr?id=1031713479672830&ev=PageView&noscript=1"
   .plans-banner .acts a { display: inline-block; text-decoration: none; font-weight: 700; font-size: 0.82rem; padding: 11px 16px; border-radius: 10px; }
   .plans-banner a.day { background: var(--g2); color: var(--text); border: 1px solid var(--line-2); }
   .plans-banner a.founder { background: var(--beta); color: #fff; }
+  .plans-banner .acts a:only-child { grid-column: 1 / -1; }
   @media (max-width: 620px) {
     .plans-banner .wrap { flex-direction: column; align-items: stretch; gap: 9px; }
     .plans-banner .txt { font-size: 0.82rem; text-align: center; }
@@ -360,8 +361,7 @@ src="https://www.facebook.com/tr?id=1031713479672830&ev=PageView&noscript=1"
   <div class="wrap">
     <div class="txt">¿Vienes por el pick gratis o por la cartelera completa?<small>Un modelo, tres a elegir o todos. Cancela cuando quieras.</small></div>
     <div class="acts">
-      <a class="day" href="/checkout.html?plan=nba_mensual">Solo NBA<span data-precio="corto"></span></a>
-      <a class="founder" href="/producto.html?m=nba">Ver los planes</a>
+      <a class="founder" href="/producto.html?m=nba">NBA<span data-precio="solo"></span></a>
     </div>
   </div>
 </div>

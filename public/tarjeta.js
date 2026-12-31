@@ -72,7 +72,7 @@
     td: 'Scores a touchdown', yn: (l, no) => l + (no ? ': no' : ''), q: 'Questionable', newTeam: 'New team',
     lockT: 'This game\'s picks come with your plan',
     unlock: { week: 'Unlock the week', slate: 'Unlock the slate', round: 'Unlock the matchday' },
-    price: p => (p.price_usd == null ? null : { largo: '$' + p.price_usd + '/mo', corto: '$' + p.price_usd + '/mo' }),
+    price: p => (p.price_usd == null ? null : { largo: '$' + p.price_usd + '/mo', corto: '$' + p.price_usd + '/mo', solo: '$' + p.price_usd }),
     moreH: { week: 'More games this week', slate: 'More games', round: 'More matches this matchday' },
     moreP: (n, arriba) => (arriba ? 'Your free pick is up top. ' : '') + (n === 1 ? 'This one opens with your plan.' : 'These ' + n + ' open with your plan.'),
     freeFlag: (unit, played, pre) => 'Free pick of the ' + ({ week: pre ? 'preseason' : 'week', slate: 'day', round: 'matchday' })[unit] + (played ? ' · already played' : ''),
@@ -119,10 +119,10 @@
     lockT: 'Los picks de este partido están en tu plan',
     unlock: { week: 'Desbloquear la semana', slate: 'Desbloquear la cartelera', round: 'Desbloquear la jornada' },
     price: (p, d) => {
-      if (d && d.moneda === 'USD' && p.price_usd != null) return { largo: '$' + p.price_usd + ' USD al mes', corto: '$' + p.price_usd + ' USD/mes' };
+      if (d && d.moneda === 'USD' && p.price_usd != null) return { largo: '$' + p.price_usd + ' USD al mes', corto: '$' + p.price_usd + ' USD/mes', solo: '$' + p.price_usd + ' USD' };
       if (p.price == null) return null;
       const n = '$' + Number(p.price).toLocaleString('es-MX');
-      return { largo: n + ' al mes', corto: n + '/mes' };
+      return { largo: n + ' al mes', corto: n + '/mes', solo: n };
     },
     moreH: { week: 'Más partidos de la semana', slate: 'Más partidos', round: 'Más partidos de la jornada' },
     moreP: (n, arriba) => (arriba ? 'Tu pick gratis está arriba. ' : '') + (n === 1 ? 'Este se abre con tu plan.' : 'Estos ' + n + ' se abren con tu plan.'),
@@ -735,7 +735,10 @@
       const p = d && d.plans && d.plans[plan];
       const px = p ? T.price(p, d) : null;
       if (!px) return;
-      document.querySelectorAll('[data-precio]').forEach(e => { e.textContent = e.dataset.precio === 'corto' ? '\u00a0' + px.corto : '\u00a0· ' + px.largo; });
+      document.querySelectorAll('[data-precio]').forEach(e => {
+        const k = e.dataset.precio;   // 'solo' = nada más el número (la barra de abajo de NBA)
+        e.textContent = k === 'largo' ? '\u00a0· ' + px.largo : '\u00a0' + (px[k] || px.corto);
+      });
     });
   }
 
