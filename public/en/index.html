@@ -504,7 +504,7 @@ src="https://www.facebook.com/tr?id=1031713479672830&ev=PageView&noscript=1"
       <button type="button" role="tab" data-m="epl" aria-selected="false">🏴󠁧󠁢󠁥󠁮󠁧󠁿 Premier</button>
       <button type="button" role="tab" data-m="mx" aria-selected="false">⚽ Liga MX</button>
       <button type="button" role="tab" data-m="laliga" aria-selected="false">🇪🇸 LaLiga</button>
-      <button type="button" role="tab" data-m="bundesliga" aria-selected="false">🇩🇪 Bundesliga</button>
+      <button type="button" role="tab" data-m="bundesliga" aria-selected="false">🇩🇪 Bundesleague</button>
       <button type="button" role="tab" data-m="seriea" aria-selected="false">🇮🇹 Serie A</button>
       <button type="button" role="tab" data-m="ligue1" aria-selected="false">🇫🇷 Ligue 1</button>
       <button type="button" role="tab" data-m="uel" aria-selected="false">🏆 Europa League</button>
@@ -797,7 +797,7 @@ const LIGAS = [
   { m: 'epl',        nombre: 'Premier League', api: '/api/euro-free?liga=epl&lang=en', euro: true },
   { m: 'mx',         nombre: 'Liga MX',        api: '/api/mx-free?lang=en' },
   { m: 'laliga',     nombre: 'LaLiga',         api: '/api/euro-free?liga=laliga&lang=en', euro: true },
-  { m: 'bundesliga', nombre: 'Bundesliga',     api: '/api/euro-free?liga=bundesliga&lang=en', euro: true },
+  { m: 'bundesliga', nombre: 'Bundesleague',     api: '/api/euro-free?liga=bundesliga&lang=en', euro: true },
   { m: 'seriea',     nombre: 'Serie A',        api: '/api/euro-free?liga=seriea&lang=en', euro: true },
   { m: 'ligue1',     nombre: 'Ligue 1',        api: '/api/euro-free?liga=ligue1&lang=en', euro: true },
   { m: 'uel',        nombre: 'Europa League',  api: '/api/euro-free?liga=uel&lang=en', euro: true },
@@ -1323,7 +1323,7 @@ function refreshUI(){
    botones que llevan a los planes de ese modelo lo mandan directo a su
    modelo. Sin sesión, o sin ese modelo, todo sigue igual. Lo decide
    /api/my-access, nunca el navegador. */
-const MODEL_NAME = { mlb: 'MLB', mx: 'Liga MX', nfl: 'NFL', nba: 'NBA', epl: 'Premier', laliga: 'LaLiga', bundesliga: 'Bundesliga', ucl: 'Champions', nhl: 'NHL', seriea: 'Serie A', ligue1: 'Ligue 1', uel: 'Europa League', uecl: 'Conference', mls: 'MLS' };
+const MODEL_NAME = { mlb: 'MLB', mx: 'Liga MX', nfl: 'NFL', nba: 'NBA', epl: 'Premier', laliga: 'LaLiga', bundesliga: 'Bundesleague', ucl: 'Champions', nhl: 'NHL', seriea: 'Serie A', ligue1: 'Ligue 1', uel: 'Europa League', uecl: 'Conference', mls: 'MLS' };
 let _acceso = null, _accesoDe = null;
 async function atajosDeCliente(){
   const links = [...document.querySelectorAll('a[href^="/en/producto.html?m="], a[data-plans-href]')];

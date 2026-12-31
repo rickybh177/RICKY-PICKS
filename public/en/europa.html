@@ -26,7 +26,7 @@ src="https://www.facebook.com/tr?id=1031713479672830&ev=PageView&noscript=1"
 <link rel="alternate" hreflang="en" href="https://dattip.com/en/europa.html">
 <link rel="alternate" hreflang="x-default" href="https://dattip.com/europa.html">
 <meta name="robots" content="index, follow, max-image-preview:large">
-<meta name="description" content="Premier League, LaLiga and Bundesliga, match by match: 3-way moneyline, double chance, total goals, both teams to score and corners, with a verdict against the real odds.">
+<meta name="description" content="Premier League, LaLiga and Bundesleague, match by match: 3-way moneyline, double chance, total goals, both teams to score and corners, with a verdict against the real odds.">
 <meta property="og:site_name" content="Dattip">
 <meta property="og:url" content="https://dattip.com/en/europa.html">
 <meta property="og:image" content="https://dattip.com/og-dattip.png">
@@ -34,9 +34,9 @@ src="https://www.facebook.com/tr?id=1031713479672830&ev=PageView&noscript=1"
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://dattip.com/og-dattip.png">
 <!-- título y OG se ajustan por liga en JS (?liga=epl|laliga|bundesliga) -->
-<title>Europe Models — Dattip · Premier League, LaLiga & Bundesliga</title>
+<title>Europe Models — Dattip · Premier League, LaLiga & Bundesleague</title>
 <meta property="og:title" id="ogTitle" content="Europe Models — Dattip">
-<meta property="og:description" id="ogDesc" content="Premier League, LaLiga and Bundesliga, match by match: 3-way moneyline, double chance, total goals, both teams to score and corners, with a verdict against the real odds.">
+<meta property="og:description" id="ogDesc" content="Premier League, LaLiga and Bundesleague, match by match: 3-way moneyline, double chance, total goals, both teams to score and corners, with a verdict against the real odds.">
 <meta property="og:type" content="website">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -198,7 +198,7 @@ src="https://www.facebook.com/tr?id=1031713479672830&ev=PageView&noscript=1"
     .model-toggle { display: flex; width: 100%; }
     .model-toggle .mt-opt { flex: 1 1 30%; padding: 10px 6px; font-size: 0.78rem; }
   }
-  /* sub-toggle de liga: Premier / LaLiga / Bundesliga */
+  /* sub-toggle de liga: Premier / LaLiga / Bundesleague */
 
   /* barra de invitado (freemium) + banner de planes (precios de /api/plans-public) */
   .plans-banner { position: sticky; bottom: 0; z-index: 30; background: rgba(255,255,255,0.9); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border-top: 1px solid var(--line-2); padding: 12px 0 calc(12px + env(safe-area-inset-bottom)); display: none; }
@@ -318,7 +318,7 @@ src="https://www.facebook.com/tr?id=1031713479672830&ev=PageView&noscript=1"
       <a class="mt-opt" role="tab" aria-selected="false" data-liga="epl" href="/en/europa.html?liga=epl">🏴󠁧󠁢󠁥󠁮󠁧󠁿 Premier</a>
       <a class="mt-opt" role="tab" aria-selected="false" href="/en/mx.html">⚽ Liga MX</a>
       <a class="mt-opt" role="tab" aria-selected="false" data-liga="laliga" href="/en/europa.html?liga=laliga">🇪🇸 LaLiga</a>
-      <a class="mt-opt" role="tab" aria-selected="false" data-liga="bundesliga" href="/en/europa.html?liga=bundesliga">🇩🇪 Bundesliga</a>
+      <a class="mt-opt" role="tab" aria-selected="false" data-liga="bundesliga" href="/en/europa.html?liga=bundesliga">🇩🇪 Bundesleague</a>
       <a class="mt-opt" role="tab" aria-selected="false" data-liga="seriea" href="/en/europa.html?liga=seriea">🇮🇹 Serie A</a>
       <a class="mt-opt" role="tab" aria-selected="false" data-liga="ligue1" href="/en/europa.html?liga=ligue1">🇫🇷 Ligue 1</a>
       <a class="mt-opt" role="tab" aria-selected="false" data-liga="uel" href="/en/europa.html?liga=uel">🏆 Europa League</a>
@@ -374,7 +374,7 @@ const VCHIP = { bet: 'PICK', maybe: 'MAYBE', skip: 'SKIP' };
 const LIGAS = {
   epl: { nombre: 'Premier League', corto: 'Premier', pais: 'England', bandera: '🏴󠁧󠁢󠁥󠁮󠁧󠁿' },
   laliga: { nombre: 'LaLiga', corto: 'LaLiga', pais: 'Spain', bandera: '🇪🇸' },
-  bundesliga: { nombre: 'Bundesliga', corto: 'Bundesliga', pais: 'Germany', bandera: '🇩🇪' },
+  bundesliga: { nombre: 'Bundesleague', corto: 'Bundesleague', pais: 'Germany', bandera: '🇩🇪' },
   ucl: { nombre: 'Champions League', corto: 'Champions', pais: 'Europe', bandera: '🏆' },
   /* 11-nov-2026 */
   seriea: { nombre: 'Serie A', corto: 'Serie A', pais: 'Italy', bandera: '🇮🇹' },
@@ -486,7 +486,7 @@ async function load(refresh) {
     showLock(headers.Authorization ? 'This account doesn\'t have access to this model.' : '');
     return;
   }
-  if (res.status === 400) return renderError('That league doesn\'t exist. Pick Premier, LaLiga or Bundesliga above.');
+  if (res.status === 400) return renderError('That league doesn\'t exist. Pick Premier, LaLiga or Bundesleague above.');
   if (!res.ok) return renderError('The model couldn\'t run the matchday. Try refreshing.');
   const bd = await res.json();
   currentAccess = bd.access || 'full';

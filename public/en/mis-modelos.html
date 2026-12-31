@@ -81,7 +81,7 @@ src="https://www.facebook.com/tr?id=1031713479672830&ev=PageView&noscript=1"
   h1 { font-weight: 800; font-size: clamp(1.9rem, 5vw, 2.6rem); letter-spacing: -0.035em; line-height: 1.05; }
   .lede { color: var(--muted); margin-top: 12px; max-width: 54ch; }
 
-  /* TARJETAS DE MODELO (ocho: MLB, Liga MX, NFL, NBA, Premier, LaLiga, Bundesliga y Champions → 2 columnas) */
+  /* TARJETAS DE MODELO (ocho: MLB, Liga MX, NFL, NBA, Premier, LaLiga, Bundesleague y Champions → 2 columnas) */
   .models { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 16px; margin: 32px 0 40px; }
   .model-card { border: 1px solid var(--line); border-radius: 18px; padding: 26px; display: flex; flex-direction: column; background: #fff; transition: box-shadow .18s ease, transform .18s ease, border-color .18s ease; }
   .model-card[hidden] { display: none; }
@@ -286,8 +286,8 @@ src="https://www.facebook.com/tr?id=1031713479672830&ev=PageView&noscript=1"
           <span class="mc-ico">🇩🇪</span>
           <span class="mc-chip" id="chipBundesliga">No access</span>
         </div>
-        <h2>Bundesliga Model</h2>
-        <p>All 34 Bundesliga matchdays, every match worked out score by score, with a clear verdict against the real odds. 2026-27 season.</p>
+        <h2>Bundesleague Model</h2>
+        <p>All 34 Bundesleague matchdays, every match worked out score by score, with a clear verdict against the real odds. 2026-27 season.</p>
         <a class="mc-cta" id="ctaBundesliga" href="/en/europa.html?liga=bundesliga">Open model →</a>
       </div>
       <div class="model-card" id="cardSeriea">
@@ -393,7 +393,7 @@ function showMain(){
 }
 
 const NOMBRE_MODELO = { mlb: 'MLB', mx: 'Liga MX', nfl: 'NFL',
-  epl: 'Premier League', laliga: 'LaLiga', bundesliga: 'Bundesliga', ucl: 'Champions League', nba: 'NBA', seriea: 'Serie A', ligue1: 'Ligue 1', uel: 'Europa League', uecl: 'Conference League', mls: 'MLS', nhl: 'NHL' };
+  epl: 'Premier League', laliga: 'LaLiga', bundesliga: 'Bundesleague', ucl: 'Champions League', nba: 'NBA', seriea: 'Serie A', ligue1: 'Ligue 1', uel: 'Europa League', uecl: 'Conference League', mls: 'MLS', nhl: 'NHL' };
 
 /* Fecha legible, o null si el dato no es de fiar. Blindaje: la vigencia
    se calcula como updated_at + días, así que una fila sin updated_at
@@ -570,7 +570,7 @@ async function boot(){
 /* ---- Plan "Tres modelos a elegir": un cambio por periodo de cobro ----
    El servidor (api/swap-model.js) decide todo; aquí solo se ofrece
    quitar uno de los tres y meter otro. */
-const NOMBRE = { mlb:'MLB', mx:'Liga MX', nfl:'NFL', epl:'Premier League', laliga:'LaLiga', bundesliga:'Bundesliga', ucl:'Champions League', nba:'NBA', seriea:'Serie A', ligue1:'Ligue 1', uel:'Europa League', uecl:'Conference League', mls:'MLS', nhl:'NHL' };
+const NOMBRE = { mlb:'MLB', mx:'Liga MX', nfl:'NFL', epl:'Premier League', laliga:'LaLiga', bundesliga:'Bundesleague', ucl:'Champions League', nba:'NBA', seriea:'Serie A', ligue1:'Ligue 1', uel:'Europa League', uecl:'Conference League', mls:'MLS', nhl:'NHL' };
 const TODOS = ['nfl','nba','nhl','mls','ucl','epl','mx','laliga','bundesliga','seriea','ligue1','uel','uecl'];   // sin MLB: fuera de temporada
 const fechaMX = iso => { try { return new Date(iso).toLocaleDateString('en-US', { day:'numeric', month:'long' }); } catch(e){ return ''; } };
 const selModelo = (id, opts) => '<select id="' + id + '" style="font:inherit;font-size:0.85rem;padding:9px 12px;border-radius:10px;border:1px solid var(--line);background:#fff;color:var(--ink)">' +

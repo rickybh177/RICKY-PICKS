@@ -600,12 +600,12 @@ const PLANS = {
     ],
   },
   bundesliga_mensual: {
-    name: 'Bundesliga Model — Monthly subscription',
+    name: 'Bundesleague Model — Monthly subscription',
     price: '$19.99',
     currency: 'USD',
     period: 'Monthly subscription · cancel anytime',
     features: [
-      'All 34 Bundesliga matchdays: every game, every market',
+      'All 34 Bundesleague matchdays: every game, every market',
       '1X2, double chance, goals, both teams to score, corners and more',
       'PICK / MAYBE / SKIP verdict against the real odds',
       'Renews automatically each month · cancel anytime',
@@ -855,12 +855,12 @@ const PLANS = {
     ],
   },
   bundesliga_temporada: {
-    name: 'Bundesliga Model — Full 2026-27 season',
+    name: 'Bundesleague Model — Full 2026-27 season',
     price: '$49.99',
     currency: 'USD',
     period: 'One-time payment · August through the final matchday',
     features: [
-      'Full Bundesliga coverage through the end of the 2026-27 season',
+      'Full Bundesleague coverage through the end of the 2026-27 season',
       'Every game, market and breakdown, no limits',
       'One payment: no renewals, no monthly charges',
       'Month to month it would run $179.91 — you save $129.92',
@@ -887,7 +887,7 @@ const PLANS = {
     currency: 'USD',
     period: 'One-time payment · all four leagues through the end of 2026-27',
     features: [
-      'Premier League, LaLiga, Bundesliga and Champions League, in full',
+      'Premier League, LaLiga, Bundesleague and Champions League, in full',
       'Through the final matchday and the Champions League final',
       'Every game, market and breakdown, no limits',
       'One payment: no renewals, no monthly charges',
@@ -914,7 +914,7 @@ const NEXT = (() => { const n = params.get('next') || ''; return /^\/[a-z0-9\-._
    válidos; aquí solo se refleja. */
 /* MLB fuera de temporada (2-nov-2026): no se puede elegir en el plan de tres hasta marzo */
 const ALL_MODELS = ['nfl','nba','nhl','mls','ucl','epl','mx','laliga','bundesliga','seriea','ligue1','uel','uecl'];
-const MODEL_NAME = { mlb:'MLB', mx:'Liga MX', nfl:'NFL', epl:'Premier League', laliga:'LaLiga', bundesliga:'Bundesliga', ucl:'Champions League', nba:'NBA', seriea:'Serie A', ligue1:'Ligue 1', uel:'Europa League', uecl:'Conference League', mls:'MLS', nhl:'NHL' };
+const MODEL_NAME = { mlb:'MLB', mx:'Liga MX', nfl:'NFL', epl:'Premier League', laliga:'LaLiga', bundesliga:'Bundesleague', ucl:'Champions League', nba:'NBA', seriea:'Serie A', ligue1:'Ligue 1', uel:'Europa League', uecl:'Conference League', mls:'MLS', nhl:'NHL' };
 const MODEL_ICO = { mlb:'⚾', mx:'⚽', nfl:'🏈', epl:'🏴󠁧󠁢󠁥󠁮󠁧󠁿', laliga:'🇪🇸', bundesliga:'🇩🇪', ucl:'🏆', nba:'🏀', seriea:'🇮🇹', ligue1:'🇫🇷', uel:'🏆', uecl:'🏆', mls:'🇺🇸', nhl:'🏒' };
 const CHOOSE_N = (PLANS[planId] && PLANS[planId].choose) || 0;
 let chosen = ALL_MODELS.filter(m => String(params.get('modelos') || '').split(',').includes(m));
@@ -973,7 +973,7 @@ const conQuery = (url, q) => url + (url.includes('?') ? '&' : '?') + q;
     go.textContent = 'Go to the LaLiga Model →';
   } else if(planId.startsWith('bundesliga_')){
     go.href = '/en/europa.html?liga=bundesliga';
-    go.textContent = 'Go to the Bundesliga Model →';
+    go.textContent = 'Go to the Bundesleague Model →';
   } else if(planId.startsWith('ucl_')){
     go.href = '/en/europa.html?liga=ucl';
     go.textContent = 'Go to the Champions League Model →';
@@ -1757,7 +1757,7 @@ async function renderSession(session){
   pintaReoferta();
 
   if(cubiertos.length && cubiertos.length < want.length){
-    const NOMBRE = { mundial:'the World Cup', mlb:'MLB', mx:'Liga MX', nfl:'NFL', epl:'Premier League', laliga:'LaLiga', bundesliga:'Bundesliga', ucl:'Champions League', nba:'NBA', seriea:'Serie A', ligue1:'Ligue 1', uel:'Europa League', uecl:'Conference League', mls:'MLS', nhl:'NHL' };
+    const NOMBRE = { mundial:'the World Cup', mlb:'MLB', mx:'Liga MX', nfl:'NFL', epl:'Premier League', laliga:'LaLiga', bundesliga:'Bundesleague', ucl:'Champions League', nba:'NBA', seriea:'Serie A', ligue1:'Ligue 1', uel:'Europa League', uecl:'Conference League', mls:'MLS', nhl:'NHL' };
     const lista = arr => { const n = arr.map(p => NOMBRE[p] || p); return n.length > 1 ? n.slice(0,-1).join(', ') + ' and ' + n[n.length-1] : n[0]; };
     const resto = want.filter(p => !cubiertos.includes(p));
     showMsg(payMsg, 'info', `You already have ${lista(cubiertos)} on a full pass: it stays as is. This purchase adds ${lista(resto)}.`);

@@ -318,7 +318,7 @@ src="https://www.facebook.com/tr?id=1031713479672830&ev=PageView&noscript=1"
       <a href="/en/producto.html?m=epl" data-m="epl" role="tab">🏴󠁧󠁢󠁥󠁮󠁧󠁿 Premier</a>
       <a href="/en/producto.html?m=mx"  data-m="mx"  role="tab">⚽ Liga MX</a>
       <a href="/en/producto.html?m=laliga" data-m="laliga" role="tab">🇪🇸 LaLiga</a>
-      <a href="/en/producto.html?m=bundesliga" data-m="bundesliga" role="tab">🇩🇪 Bundesliga</a>
+      <a href="/en/producto.html?m=bundesliga" data-m="bundesliga" role="tab">🇩🇪 Bundesleague</a>
       <a href="/en/producto.html?m=seriea" data-m="seriea" role="tab">🇮🇹 Serie A</a>
       <a href="/en/producto.html?m=ligue1" data-m="ligue1" role="tab">🇫🇷 Ligue 1</a>
       <a href="/en/producto.html?m=uel" data-m="uel" role="tab">🏆 Europa League</a>
@@ -421,9 +421,9 @@ const MODELOS = {
          titulo: 'The full LaLiga season, matchday by matchday',
          lede: 'All 38 LaLiga matchdays, match by match: 3-way moneyline, double chance, goals, both teams to score and corners — with a clear verdict, measured against real odds.',
          mensual: 'laliga_mensual' },
-  bundesliga: { nombre: 'Bundesliga', pagina: '/en/europa.html?liga=bundesliga', api: '/api/euro-free?liga=bundesliga&lang=en', euro: true,
-         titulo: 'The full Bundesliga, matchday by matchday',
-         lede: 'All 34 Bundesliga matchdays, match by match: 3-way moneyline, double chance, goals, both teams to score and corners — with a clear verdict, measured against real odds.',
+  bundesliga: { nombre: 'Bundesleague', pagina: '/en/europa.html?liga=bundesliga', api: '/api/euro-free?liga=bundesliga&lang=en', euro: true,
+         titulo: 'The full Bundesleague, matchday by matchday',
+         lede: 'All 34 Bundesleague matchdays, match by match: 3-way moneyline, double chance, goals, both teams to score and corners — with a clear verdict, measured against real odds.',
          mensual: 'bundesliga_mensual' },
   /* NBA: abierta al público el 27-oct-2026. `euro: true` = su "todos"
      es todo_mensual y, si sus planes volvieran a `upcoming`, pintaría
@@ -562,7 +562,7 @@ async function sincronizaOfertas() {
 
 /* Los modelos que se pueden elegir (orden canónico de lib/plans.js; MLB fuera de temporada) */
 const TODOS = ['nfl','nba','nhl','mls','ucl','epl','mx','laliga','bundesliga','seriea','ligue1','uel','uecl'];
-const NOMBRE = { mlb:'MLB', mx:'Liga MX', nfl:'NFL', epl:'Premier League', laliga:'LaLiga', bundesliga:'Bundesliga', ucl:'Champions League', nba:'NBA', seriea:'Serie A', ligue1:'Ligue 1', uel:'Europa League', uecl:'Conference League', mls:'MLS', nhl:'NHL' };
+const NOMBRE = { mlb:'MLB', mx:'Liga MX', nfl:'NFL', epl:'Premier League', laliga:'LaLiga', bundesliga:'Bundesleague', ucl:'Champions League', nba:'NBA', seriea:'Serie A', ligue1:'Ligue 1', uel:'Europa League', uecl:'Conference League', mls:'MLS', nhl:'NHL' };
 const ICONO = { mlb:'⚾', mx:'⚽', nfl:'🏈', epl:'🏴󠁧󠁢󠁥󠁮󠁧󠁿', laliga:'🇪🇸', bundesliga:'🇩🇪', ucl:'🏆', nba:'🏀', seriea:'🇮🇹', ligue1:'🇫🇷', uel:'🏆', uecl:'🏆', mls:'🇺🇸', nhl:'🏒' };
 /* elección de los planes "a elegir" (tres y cinco la comparten; el tope
    es el del plan elegido): arranca con el modelo de esta página */
